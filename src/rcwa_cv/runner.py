@@ -28,7 +28,8 @@ RUNS = ROOT/".runs"
 def configure():
     path = ROOT/"configs/local.yaml"
     local = (yaml.safe_load(path.read_text(encoding="utf-8")) or {}) if path.exists() else {}
-    for k, env in {"device":"RCWA_CUDA_DEVICE", "lumapi_path":"LUMAPI_PATH"}.items():
+    for k, env in {"device":"RCWA_CUDA_DEVICE", "spectra_device":"RCWA_SPECTRA_DEVICE",
+                   "lumapi_path":"LUMAPI_PATH"}.items():
         if k in local:
             os.environ.setdefault(env, str(local[k]))
 
@@ -36,7 +37,7 @@ def configure():
 def software_versions():
     versions = {"Python": platform.python_version()}
     for name in ("rcwa-cross-validation", "numpy", "scipy", "matplotlib", "PyYAML",
-                 "threadpoolctl", "meent", "grcwa", "torcwa", "torch", "jupyterlab", "ipykernel"):
+                 "threadpoolctl", "meent", "grcwa", "torcwa", "spectra-rcwa", "torch", "jupyterlab", "ipykernel"):
         try:
             versions[name] = version(name)
         except PackageNotFoundError:

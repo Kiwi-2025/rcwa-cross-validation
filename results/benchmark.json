@@ -1,4 +1,29 @@
 {
+  "pending_solvers": {
+    "spectra": {
+      "status": "PENDING_TEST",
+      "label": "\u5f85\u6d4b\u8bd5 / Pending testing",
+      "cases": [
+        "A01",
+        "A02",
+        "A03",
+        "A04",
+        "B01",
+        "B02",
+        "B03",
+        "B04",
+        "B05",
+        "B06",
+        "C01",
+        "C02",
+        "C03",
+        "C04",
+        "C05",
+        "C06"
+      ],
+      "results": null
+    }
+  },
   "profile": "convergence",
   "comparison_reference": "lumerical",
   "point_index": "zero-based",

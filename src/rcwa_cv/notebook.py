@@ -8,7 +8,7 @@ from .models import SolverSettings
 from .reporting.benchmark import DATASET, case_table, compare_certified, solver_label
 from .reporting.tables import BASELINE, comparison_tolerance, markdown_table
 from .runner import configure
-from .solvers import adapter, lumerical
+from .solvers import MODULES, adapter, lumerical
 from .storage import read_json
 from .validation.study import study_solve, version_signature
 
@@ -40,13 +40,15 @@ def show_settings(record):
             rows.append((name, i, ", ".join(f"{k}={v}" for k, v in record["points"][i].items()),
                          sample.get("numerical_mode", "native") if sample else "—",
                          order, settings.get("grid", "—"), settings.get("slices", "—"), status))
+    rows.extend((name, "—", "All points", "—", "—", "—", "—", "待测试 / Pending testing")
+                for name in MODULES if name not in record["solvers"])
     display(Markdown(markdown_table(("Solver", "Point", "Excitation", "Mode", "Half-order", "Grid", "Slices",
                                     "Convergence evidence"), rows)))
 
 
 def solve_sweep(solver, spec, record):
     """Rerun the final settings on points eligible for a paired comparison."""
-    paired = record["comparisons"].values() if solver == BASELINE else [record["comparisons"][solver]]
+    paired = record["comparisons"].values() if solver == BASELINE else [record["comparisons"].get(solver, [])]
     indices = sorted({row["point"] for comparison in paired for row in comparison})
     if not indices:
         return {}
@@ -83,7 +85,7 @@ def show_results(record, results):
     pairs = compare_certified(record, results)
     display(Markdown(case_table(pairs, len(record["points"]), record)))
     if not any(pairs.values()):
-        message = ("No excitation has convergence evidence from all four solvers."
+        message = ("No excitation has convergence evidence from the recorded solver cohort."
                    if record.get("joint_convergence") else "This case has no points with paired convergence evidence.")
         display(Markdown(message))
         return
@@ -117,4 +119,6 @@ def show_versions(record):
     rows = [(name, samples[0]["software"]["version"], samples[0]["software"].get("build", "—"),
              samples[0]["software"].get("gpu", samples[0]["software"]["device"]))
             for name, samples in record["solvers"].items()]
+    rows.extend((name, "待测试 / Pending testing", "—", "—")
+                for name in MODULES if name not in record["solvers"])
     display(Markdown(markdown_table(("Solver", "Version", "Build", "Device"), rows)))

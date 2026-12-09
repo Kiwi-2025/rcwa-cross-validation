@@ -1,2 +1,3 @@
 device: cuda:0
+spectra_device: cuda:0  # Use cpu for SPECTRA-RCWA without CUDA.
 # lumapi_path: 'C:/Program Files/ANSYS Inc/v252/Lumerical/api/python/lumapi.py'

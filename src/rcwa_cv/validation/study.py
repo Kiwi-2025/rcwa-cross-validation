@@ -170,8 +170,14 @@ def publish(cache=CACHE, b_cache=None):
             if source is None:
                 source = ROOT / ".runs" / "b-convergence"
             cache_case(source, spec)
-            solvers = {name: [read_json(source / name / case_id / f"{i:02d}.json")
-                              for i in range(len(canonical))] for name in MODULES}
+            solvers = {}
+            for name in MODULES:
+                paths = [source / name / case_id / f"{i:02d}.json" for i in range(len(canonical))]
+                # Older caches predate SPECTRA-RCWA. Keep their evidence intact;
+                # partial new caches must still be completed before publishing.
+                if name == "spectra" and not any(path.exists() for path in paths):
+                    continue
+                solvers[name] = [read_json(path) for path in paths]
             if case_id == "B03":
                 refine_b03_phase(spec, solvers)
         for name, rows in solvers.items():
@@ -185,7 +191,9 @@ def publish(cache=CACHE, b_cache=None):
         cases.append(record)
     provenance = software_versions()
     for name in MODULES:
-        versions = [entry["software"] for case in cases for entry in case["solvers"][name]]
+        versions = [entry["software"] for case in cases for entry in case["solvers"].get(name, ())]
+        if not versions:
+            continue
         signatures = {version_signature(info) for info in versions}
         if len(signatures) != 1:
             raise ValueError(f"The recorded settings use mixed versions for {name}.")
@@ -215,6 +223,7 @@ def run_benchmark(cache=CACHE, *, fresh_b=False):
     reuse_b = not fresh_b and all(
         (record := published_b.get(spec["id"])) is not None
         and record.get("case_definition", spec) == spec
+        and all(solver in record["solvers"] for solver in MODULES)
         and all(version_signature(row["software"]) == signatures[solver]
                 for solver, rows in record["solvers"].items() for row in rows)
         for spec in map(load_case, catalog("B"))

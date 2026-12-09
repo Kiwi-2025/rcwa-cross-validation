@@ -4,7 +4,30 @@
 
 An agreement row uses only common points with matching propagating orders and convergence evidence from both solvers. Power-only pairs contribute power metrics. Full pairs also contribute complex amplitude and phase. A dash indicates missing paired evidence.
 
-Class C requires all four solvers to certify the same observables at a point. The three comparisons against Lumerical are admitted together.
+Class C requires the four solvers in the published cohort to certify the same observables at a point. The three comparisons against Lumerical are admitted together.
+
+## Pending frameworks
+
+**SPECTRA-RCWA: 待测试 / Pending testing for all 16 cases.** The code is integrated, but no solver calculations, convergence studies or tests were run. Accuracy, runtime and memory results remain pending. Existing figures, coverage counts and conclusions describe only the published meent, torcwa, grcwa and Lumerical cohort.
+
+| Case | SPECTRA-RCWA calculation status |
+| --- | --- |
+| A01 | 待测试 / Pending testing |
+| A02 | 待测试 / Pending testing |
+| A03 | 待测试 / Pending testing |
+| A04 | 待测试 / Pending testing |
+| B01 | 待测试 / Pending testing |
+| B02 | 待测试 / Pending testing |
+| B03 | 待测试 / Pending testing |
+| B04 | 待测试 / Pending testing |
+| B05 | 待测试 / Pending testing |
+| B06 | 待测试 / Pending testing |
+| C01 | 待测试 / Pending testing |
+| C02 | 待测试 / Pending testing |
+| C03 | 待测试 / Pending testing |
+| C04 | 待测试 / Pending testing |
+| C05 | 待测试 / Pending testing |
+| C06 | 待测试 / Pending testing |
 
 ## Case overview
 
@@ -59,6 +82,7 @@ The representative two-dimensional cases use shallow, moderate-contrast structur
 | meent | 14/14 | 14 | 14/14 | 14 | 9.59e-14 | 1.59e-13 | 1.24e-11 |
 | torcwa | 14/14 | 14 | 14/14 | 14 | 9.6e-14 | 1.59e-13 | 1.24e-11 |
 | grcwa | 14/14 | 14 | 14/14 | 14 | 9.63e-14 | 1.59e-13 | 1.24e-11 |
+| spectra | 待测试 / Pending testing | — | 待测试 / Pending testing | — | — | — | — |
 
 <details>
 <summary>Settings, unresolved points and geometry</summary>
@@ -108,6 +132,7 @@ The representative two-dimensional cases use shallow, moderate-contrast structur
 | meent | 5/5 | 5 | 5/5 | 5 | 1.47e-14 | 7.9e-15 | 2.16e-12 |
 | torcwa | 5/5 | 5 | 5/5 | 5 | 1.48e-14 | 8.05e-15 | 1.72e-12 |
 | grcwa | 5/5 | 5 | 5/5 | 5 | 1.52e-14 | 8.49e-15 | 1.65e-12 |
+| spectra | 待测试 / Pending testing | — | 待测试 / Pending testing | — | — | — | — |
 
 <details>
 <summary>Settings, unresolved points and geometry</summary>
@@ -148,6 +173,7 @@ The representative two-dimensional cases use shallow, moderate-contrast structur
 | meent | 5/5 | 5 | 5/5 | 5 | 2.55e-13 | 1.38e-13 | 1.95e-11 |
 | torcwa | 5/5 | 5 | 5/5 | 5 | 2.51e-13 | 1.36e-13 | 1.92e-11 |
 | grcwa | 5/5 | 5 | 5/5 | 5 | 2.53e-13 | 1.36e-13 | 1.92e-11 |
+| spectra | 待测试 / Pending testing | — | 待测试 / Pending testing | — | — | — | — |
 
 <details>
 <summary>Settings, unresolved points and geometry</summary>
@@ -188,6 +214,7 @@ The representative two-dimensional cases use shallow, moderate-contrast structur
 | meent | 3/3 | 3 | 3/3 | 3 | 1.44e-15 | 5.25e-15 | 3.04e-13 |
 | torcwa | 3/3 | 3 | 3/3 | 3 | 1.33e-15 | 5.16e-15 | 2.98e-13 |
 | grcwa | 3/3 | 3 | 3/3 | 3 | 1.55e-15 | 5.19e-15 | 2.99e-13 |
+| spectra | 待测试 / Pending testing | — | 待测试 / Pending testing | — | — | — | — |
 
 <details>
 <summary>Settings, unresolved points and geometry</summary>
@@ -228,6 +255,7 @@ The representative two-dimensional cases use shallow, moderate-contrast structur
 | meent | 4/4 | 4 | 4/4 | 4 | 0.000226 | 0.000816 | 0.159 |
 | torcwa | 4/4 | 4 | 4/4 | 4 | 1.15e-05 | 3.59e-05 | 0.00638 |
 | grcwa | 4/4 | 4 | 4/4 | 4 | 1.15e-05 | 3.59e-05 | 0.00638 |
+| spectra | 待测试 / Pending testing | — | 待测试 / Pending testing | — | — | — | — |
 
 <details>
 <summary>Settings, unresolved points and geometry</summary>
@@ -267,6 +295,7 @@ The representative two-dimensional cases use shallow, moderate-contrast structur
 | meent | 5/5 | 5 | 5/5 | 5 | 1.3e-06 | 2.28e-06 | 0.000159 |
 | torcwa (Li adapter) | 5/5 | 5 | 5/5 | 5 | 5.96e-13 | 3.67e-12 | 3.51e-10 |
 | grcwa (Li adapter) | 5/5 | 5 | 5/5 | 5 | 1.14e-11 | 1.26e-11 | 3.71e-10 |
+| spectra | 待测试 / Pending testing | — | 待测试 / Pending testing | — | — | — | — |
 
 <details>
 <summary>Settings, unresolved points and geometry</summary>
@@ -321,6 +350,7 @@ Within-solver changes at higher default Fourier orders
 | meent | 5/5 | 5 | 5/5 | 5 | 0.000316 | 0.000615 | 0.45 |
 | torcwa | 5/5 | 5 | 5/5 | 5 | 1.03e-11 | 1.65e-11 | 8.02e-09 |
 | grcwa | 5/5 | 5 | 5/5 | 5 | 2.67e-11 | 2.07e-11 | 3.86e-09 |
+| spectra | 待测试 / Pending testing | — | 待测试 / Pending testing | — | — | — | — |
 
 <details>
 <summary>Settings, unresolved points and geometry</summary>
@@ -361,6 +391,7 @@ Within-solver changes at higher default Fourier orders
 | meent | 4/4 | 4 | 4/4 | 4 | 0.000325 | 0.00094 | 0.375 |
 | torcwa | 4/4 | 4 | 4/4 | 4 | 1.27e-05 | 0.000154 | 0.0244 |
 | grcwa | 4/4 | 4 | 4/4 | 4 | 1.27e-05 | 0.000154 | 0.0244 |
+| spectra | 待测试 / Pending testing | — | 待测试 / Pending testing | — | — | — | — |
 
 <details>
 <summary>Settings, unresolved points and geometry</summary>
@@ -408,6 +439,7 @@ Within-solver changes at higher default Fourier orders
 | meent | 3/3 | 3 | 3/3 | 3 | 4.35e-06 | 2.47e-06 | 0.000384 |
 | torcwa (Li adapter) | 3/3 | 3 | 3/3 | 3 | 1.57e-11 | 1.26e-11 | 7.4e-10 |
 | grcwa (Li adapter) | 3/3 | 3 | 3/3 | 3 | 3.03e-11 | 3.22e-11 | 1.86e-09 |
+| spectra | 待测试 / Pending testing | — | 待测试 / Pending testing | — | — | — | — |
 
 <details>
 <summary>Settings, unresolved points and geometry</summary>
@@ -460,6 +492,7 @@ Within-solver changes at higher default Fourier orders
 | meent | 7/7 | 7 | 7/7 | 7 | 5.95e-05 | 7.79e-05 | 0.00534 |
 | torcwa | 7/7 | 7 | 7/7 | 7 | 8.35e-14 | 2.08e-13 | 2.12e-11 |
 | grcwa | 7/7 | 7 | 7/7 | 7 | 8.71e-14 | 1.08e-11 | 2.49e-11 |
+| spectra | 待测试 / Pending testing | — | 待测试 / Pending testing | — | — | — | — |
 
 <details>
 <summary>Settings, unresolved points and geometry</summary>
@@ -506,6 +539,7 @@ Within-solver changes at higher default Fourier orders
 | meent | 3/3 | 3 | 3/3 | 3 | 0.00017 | 0.000493 | 0.137 |
 | torcwa | 3/3 | 3 | 3/3 | 3 | 2.49e-06 | 1.35e-05 | 0.00378 |
 | grcwa | 3/3 | 3 | 3/3 | 3 | 2.49e-06 | 1.35e-05 | 0.00378 |
+| spectra | 待测试 / Pending testing | — | 待测试 / Pending testing | — | — | — | — |
 
 <details>
 <summary>Settings, unresolved points and geometry</summary>
@@ -552,6 +586,7 @@ Certified settings at compared points (half-order / grid)
 | meent | 3/3 | 3 | 3/3 | 3 | 0.000275 | 0.00076 | 0.0437 |
 | torcwa | 3/3 | 3 | 3/3 | 3 | 6e-06 | 1.65e-05 | 0.00095 |
 | grcwa | 3/3 | 3 | 3/3 | 3 | 6e-06 | 1.65e-05 | 0.00095 |
+| spectra | 待测试 / Pending testing | — | 待测试 / Pending testing | — | — | — | — |
 
 <details>
 <summary>Settings, unresolved points and geometry</summary>
@@ -598,6 +633,7 @@ Certified settings at compared points (half-order / grid)
 | meent | 3/3 | 3 | 3/3 | 3 | 0.000175 | 0.000837 | 0.0982 |
 | torcwa | 3/3 | 3 | 3/3 | 3 | 6.31e-06 | 2.97e-05 | 0.00335 |
 | grcwa | 3/3 | 3 | 3/3 | 3 | 6.31e-06 | 2.97e-05 | 0.00335 |
+| spectra | 待测试 / Pending testing | — | 待测试 / Pending testing | — | — | — | — |
 
 <details>
 <summary>Settings, unresolved points and geometry</summary>
@@ -644,6 +680,7 @@ Certified settings at compared points (half-order / grid)
 | meent | 5/5 | 5 | 5/5 | 5 | 0.000217 | 0.000958 | 0.136 |
 | torcwa | 5/5 | 5 | 5/5 | 5 | 1.22e-05 | 5.45e-05 | 0.00786 |
 | grcwa | 5/5 | 5 | 5/5 | 5 | 1.22e-05 | 5.45e-05 | 0.00786 |
+| spectra | 待测试 / Pending testing | — | 待测试 / Pending testing | — | — | — | — |
 
 <details>
 <summary>Settings, unresolved points and geometry</summary>
@@ -694,6 +731,7 @@ Certified settings at compared points (half-order / grid)
 | meent | 9/9 | 9 | 9/9 | 9 | 0.000137 | 0.00058 | 0.0498 |
 | torcwa | 9/9 | 9 | 9/9 | 9 | 3.47e-14 | 1.39e-13 | 1.92e-11 |
 | grcwa | 9/9 | 9 | 9/9 | 9 | 4.94e-14 | 1.7e-13 | 4.69e-11 |
+| spectra | 待测试 / Pending testing | — | 待测试 / Pending testing | — | — | — | — |
 
 <details>
 <summary>Settings, unresolved points and geometry</summary>
@@ -752,6 +790,7 @@ Certified settings at compared points (half-order / grid)
 | meent | 2/2 | 2 | 2/2 | 2 | 0.000179 | 0.000731 | 0.353 |
 | torcwa | 2/2 | 2 | 2/2 | 2 | 3.95e-07 | 0.000133 | 0.235 |
 | grcwa | 2/2 | 2 | 2/2 | 2 | 3.95e-07 | 0.000133 | 0.235 |
+| spectra | 待测试 / Pending testing | — | 待测试 / Pending testing | — | — | — | — |
 
 <details>
 <summary>Settings, unresolved points and geometry</summary>

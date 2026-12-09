@@ -167,7 +167,7 @@ def test_reporting_uses_lumerical_and_requires_a_common_point():
     results["lumerical"] = {0: restored}
     pairs = compare_to_lumerical(manifest, results)
     assert [pair["solvers"] for pair in pairs] == [
-        ["meent", "lumerical"], ["torcwa", "lumerical"], ["grcwa", "lumerical"]]
+        [name, "lumerical"] for name in MODULES if name != "lumerical"]
     assert summarize(manifest, pairs)["status"] == "PASS"
     results["lumerical"] = {}
     pairs = compare_to_lumerical(manifest, results)

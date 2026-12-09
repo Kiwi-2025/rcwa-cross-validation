@@ -12,6 +12,15 @@ from .tables import BASELINE, OPEN_SOLVERS, POWER_METRICS, comparison_tolerance,
 DATASET = ROOT / "results" / "benchmark.json"
 
 
+def published_open_solvers(record):
+    """The solver cohort with recorded runs; untested additions stay separate."""
+    return tuple(name for name in OPEN_SOLVERS if name in record["solvers"])
+
+
+def pending_solvers(record):
+    return tuple(name for name in OPEN_SOLVERS if name not in record["solvers"])
+
+
 def optical_data(result):
     ports = {}
     for i, name in enumerate(("R", "T")):
@@ -43,17 +52,18 @@ def read_sample(sample):
 
 def compare_certified(record, results=None):
     """Compare only independently certified observables at matching orders."""
-    pairs = {name: [] for name in OPEN_SOLVERS}
+    solvers = published_open_solvers(record)
+    pairs = {name: [] for name in solvers}
     tolerance = comparison_tolerance(record["case"])
     references = record["solvers"][BASELINE]
     joint = record.get("joint_convergence", False)
-    aligned = zip(references, *(record["solvers"][name] for name in OPEN_SOLVERS), strict=True)
+    aligned = zip(references, *(record["solvers"][name] for name in solvers), strict=True)
     for index, (base, *entries) in enumerate(aligned):
         if not base["power_converged"]:
             continue
-        candidates = dict(zip(OPEN_SOLVERS, entries, strict=True))
+        candidates = dict(zip(solvers, entries, strict=True))
         eligible = {name: row for name, row in candidates.items() if row["power_converged"]}
-        if not eligible or (joint and len(eligible) != len(OPEN_SOLVERS)):
+        if not eligible or (joint and len(eligible) != len(solvers)):
             continue
         right = read_sample(base["sample"]) if results is None else results.get(BASELINE, {}).get(index)
         if right is None:
@@ -74,7 +84,7 @@ def compare_certified(record, results=None):
                 row.update(amplitude=delta["max_amplitude"], phase_deg=delta["max_phase_deg"],
                            full_pass=meets(delta, tolerance))
             verified[name] = row
-        if not joint or len(verified) == len(OPEN_SOLVERS):
+        if not joint or len(verified) == len(solvers):
             for name, row in verified.items():
                 pairs[name].append(row)
     return pairs
@@ -92,7 +102,7 @@ def case_status(pairs, count):
     rows = [row for values in pairs.values() for row in values]
     if any(not row["power_pass"] or not row.get("full_pass", True) for row in rows):
         return "Outside tolerance"
-    if sum("full_pass" in row for row in rows) == len(OPEN_SOLVERS) * count:
+    if pairs and sum("full_pass" in row for row in rows) == len(pairs) * count:
         return "Pass"
     return "Partial evidence" if rows else "Convergence unverified"
 
@@ -130,6 +140,8 @@ def setting_rows(record):
                       "; ".join(pending) or "—",
                       pretty(max((delta["max_amplitude"] for delta in unresolved), default=None)),
                       ", ".join(unchecked) or "—"))
+    lines.extend((name, "待测试 / Pending testing", "—", "—", "—", "—", "—",
+                  "待测试 / Pending testing", "—", "—") for name in pending_solvers(record))
     return lines
 
 
@@ -149,6 +161,9 @@ def case_table(pairs, count, record=None):
         label = solver_label(name, record) if record else name
         lines.append((label, f"{power}/{count}", power_pass, f"{full}/{count}", full_pass,
                       pretty(delta_power), pretty(amplitude), pretty(phase)))
+    if record:
+        lines.extend((name, "待测试 / Pending testing", "—", "待测试 / Pending testing", "—", "—", "—", "—")
+                     for name in pending_solvers(record))
     return markdown_table(("Solver vs Lumerical", "Power pairs", "Power passes", "Full pairs", "Full passes",
                            "Max Δpower", "Max complex-amplitude difference", "Max phase Δ (deg)"), lines)
 
@@ -159,7 +174,7 @@ def joint_settings_table(record):
     for entry in record["comparisons"]["meent"]:
         index = entry["point"]
         settings = []
-        for name in (*OPEN_SOLVERS, BASELINE):
+        for name in (*published_open_solvers(record), BASELINE):
             sample = record["solvers"][name][index]["sample"]
             config = sample["settings"]
             x, y = config["order"], config.get("order_y", config["order"])
@@ -167,7 +182,8 @@ def joint_settings_table(record):
             mode = " (exact geometry)" if sample["numerical_mode"].startswith("Exact shape") else ""
             settings.append(f"{order} / {config['grid']}{mode}")
         rows.append((index, "Full" if "full_pass" in entry else "Power", *settings))
-    return markdown_table(("Point", "Common evidence", "Meent", "torcwa", "grcwa", "Lumerical"), rows) if rows else ""
+    headers = ("Point", "Common evidence", *published_open_solvers(record), "Lumerical")
+    return markdown_table(headers, rows) if rows else ""
 
 
 def coverage_figure(records):
@@ -178,7 +194,8 @@ def coverage_figure(records):
     FigureCanvasAgg(figure)
     for axis, key, title in zip(figure.subplots(1, 2), ("power_converged", "full_converged"),
                                 ("Power evidence", "Power, amplitude and phase evidence"), strict=True):
-        counts = np.array([[sum(row[key] for row in rec["solvers"][name]) for name in MODULES] for rec in records])
+        counts = np.array([[sum(row[key] for row in rec["solvers"].get(name, ())) for name in MODULES]
+                           for rec in records])
         lengths = np.array([len(rec["points"]) for rec in records])
         fraction = counts / lengths[:, None]
         axis.imshow(fraction, vmin=0, vmax=1, cmap="GnBu", aspect="auto")
@@ -186,7 +203,8 @@ def coverage_figure(records):
                  yticks=range(len(records)), yticklabels=[rec["case"] for rec in records], title=title)
         for j, row in enumerate(counts):
             for i, value in enumerate(row):
-                axis.text(i, j, f"{value}/{lengths[j]}", ha="center", va="center",
+                label = f"{value}/{lengths[j]}" if list(MODULES)[i] in records[j]["solvers"] else "Pending"
+                axis.text(i, j, label, ha="center", va="center",
                           color="white" if fraction[j, i] > .7 else "#102d3b", fontsize=9)
     target = ROOT / "results/figures/convergence-coverage.png"
     target.parent.mkdir(parents=True, exist_ok=True)
@@ -205,13 +223,14 @@ def agreement_figure(records):
         for i, solver in enumerate(OPEN_SOLVERS):
             x, y = [], []
             for j, record in enumerate(records):
-                values = [row.get(metric) for row in record["comparisons"][solver]]
+                values = [row.get(metric) for row in record["comparisons"].get(solver, ())]
                 worst = max((value for value in values if value is not None), default=None)
                 if worst is not None:
                     tolerance = .5 if metric == "phase_deg" else comparison_tolerance(record["case"])
                     x.append(max(worst / tolerance, 1e-12))
                     y.append(j + (i - 1) * .2)
-            axis.scatter(x, y, s=25, label=solver)
+            if x:
+                axis.scatter(x, y, s=25, label=solver)
         axis.axvline(1, color="#804437", linestyle="--", linewidth=1)
         axis.set(xscale="log", xlabel="Maximum difference / tolerance", title=title,
                  ylim=(len(records) - .5, -.5), yticks=range(len(records)), yticklabels=labels)
@@ -313,7 +332,7 @@ def report_text(dataset):
         if group == "C" and (ROOT / "results/figures/class-c-responses.png").is_file():
             details.append("![Representative class C optical responses](results/figures/class-c-responses.png)")
         group_records = [r for r in records if r["case"].startswith(group)]
-        group_total = sum(len(record["points"]) for record in group_records) * len(OPEN_SOLVERS)
+        group_total = sum(len(record["points"]) * len(published_open_solvers(record)) for record in group_records)
         group_pairs = [row for record in group_records for rows in record["comparisons"].values() for row in rows]
         power, power_pass, full, full_pass, *_ = pair_summary(group_pairs)
         group_summary.append((group, group_total, power, power_pass, full, full_pass))
@@ -322,7 +341,7 @@ def report_text(dataset):
             count = len(rec["points"])
             pairs = rec["comparisons"]
             rows = [row for values in pairs.values() for row in values]
-            case_total = count * len(OPEN_SOLVERS)
+            case_total = count * len(published_open_solvers(rec))
             power_count = len(rows)
             full = sum("full_pass" in row for row in rows)
             status = case_status(pairs, count)
@@ -422,8 +441,16 @@ def report_text(dataset):
         markdown_table(("Software or runtime", "Version or device"), list(dataset["software"].items())),
     ]
     if any(record.get("joint_convergence") for record in records):
-        notes.insert(3, "Class C requires all four solvers to certify the same observables at a point. "
-                     "The three comparisons against Lumerical are admitted together.")
+        notes.insert(3, "Class C requires the recorded solver cohort to certify the same observables at a point. "
+                     "Its comparisons against Lumerical are admitted together. Untested additions are listed separately.")
+    pending = [(record["case"], name, "待测试 / Pending testing")
+               for record in records for name in pending_solvers(record)]
+    if pending:
+        notes[2:2] = ["## Pending frameworks",
+                      "SPECTRA-RCWA integration has not been numerically tested. Existing figures, coverage counts "
+                      "and conclusions describe only the recorded solver cohort. No accuracy, convergence, "
+                      "timing or memory result is claimed for a pending framework.",
+                      markdown_table(("Case", "Solver", "Calculation status"), pending)]
     followup_method = []
     if followup.intersection({"B02", "B05"}):
         followup_method.append(
@@ -456,7 +483,8 @@ def report_text(dataset):
         "## Conclusion",
         markdown_table(("Group", "Possible pairs", "Power pairs", "Power passes", "Full pairs", "Full passes"),
                        group_summary),
-        f"Of {total * len(OPEN_SOLVERS)} possible pairs, {len(all_rows)} qualify for power comparison "
+        f"Of {sum(len(rec['points']) * len(published_open_solvers(rec)) for rec in records)} possible pairs "
+        f"in the recorded solver cohort, {len(all_rows)} qualify for power comparison "
         f"and {full_count} qualify for the full comparison. "
         f"{sum(row['power_pass'] for row in all_rows)} power pairs and "
         f"{sum(row.get('full_pass', False) for row in all_rows)} full pairs meet their agreement tolerances.",
@@ -468,7 +496,7 @@ def report_text(dataset):
         power_points = sum(len(record["comparisons"]["meent"]) for record in joint)
         full_points = sum(sum("full_pass" in row for row in record["comparisons"]["meent"]) for record in joint)
         all_points = sum(len(record["points"]) for record in joint)
-        end.append(f"In class C, all four solvers qualify at {power_points}/{all_points} points for power and "
+        end.append(f"In class C, the recorded solver cohort qualifies at {power_points}/{all_points} points for power and "
                    f"{full_points}/{all_points} points for power, complex amplitude, and phase together.")
     if outside:
         end += ["Eligible comparisons outside tolerance",
@@ -488,6 +516,12 @@ def refresh_published_report(data=None):
         if case["case"].startswith("C"):
             case["joint_convergence"] = True
         case["comparisons"] = compare_certified(case)
+    data["pending_solvers"] = {
+        name: {"status": "PENDING_TEST", "label": "待测试 / Pending testing",
+               "cases": [case["case"] for case in data["cases"] if name in pending_solvers(case)],
+               "results": None}
+        for name in OPEN_SOLVERS if any(name in pending_solvers(case) for case in data["cases"])
+    }
     coverage_figure(data["cases"])
     agreement_figure(data["cases"])
     class_c_figures(data["cases"])
