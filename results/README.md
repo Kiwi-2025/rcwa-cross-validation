@@ -1,28 +1,9 @@
 # Numerical results
 
-[benchmark.json](benchmark.json) retains the published meent, torcwa, grcwa and Lumerical samples and convergence evidence. Existing figures refer to that recorded cohort.
+[benchmark.json](benchmark.json) contains the original meent, torcwa, grcwa and Lumerical samples together with SPECTRA-RCWA GPU evidence for all 16 cases and 80 points. All 320 paired power and full comparisons pass the recorded tolerances.
 
-## SPECTRA-RCWA
+SPECTRA-RCWA 1.6.2 runs used an RTX 3090, complex128, PyTorch 2.8.0+cu126 and CUDA 12.6. The original solver cohort and its environment are preserved. `validation_runs.spectra` records the separate GPU environment. Each sample retains settings, convergence checks, optical outputs and wall time; GPU memory is included where measured.
 
-**Code integrated; calculations and tests not run.** Accuracy, convergence, runtime, memory use and all optical results are **待测试 / Pending testing**. The dataset records `pending_solvers.spectra.status = "PENDING_TEST"` with `results: null`; no zero or copied measurement represents a pending result.
+B02/B05 primary SPECTRA rows use Li factorization. Their original Laurent rows remain under `native_solvers.spectra`, including unresolved convergence limits. B04 includes additional Fourier and slice checks. Figures include all four open-source solvers. There are no pending frameworks in this release.
 
-| Case | Calculation status |
-| --- | --- |
-| A01 | 待测试 / Pending testing |
-| A02 | 待测试 / Pending testing |
-| A03 | 待测试 / Pending testing |
-| A04 | 待测试 / Pending testing |
-| B01 | 待测试 / Pending testing |
-| B02 | 待测试 / Pending testing |
-| B03 | 待测试 / Pending testing |
-| B04 | 待测试 / Pending testing |
-| B05 | 待测试 / Pending testing |
-| B06 | 待测试 / Pending testing |
-| C01 | 待测试 / Pending testing |
-| C02 | 待测试 / Pending testing |
-| C03 | 待测试 / Pending testing |
-| C04 | 待测试 / Pending testing |
-| C05 | 待测试 / Pending testing |
-| C06 | 待测试 / Pending testing |
-
-See [integration details and future validation commands](../docs/spectra_rcwa.md).
+See the [report](../BENCHMARK_REPORT.md) and [GPU reproduction instructions](../docs/spectra_rcwa.md).

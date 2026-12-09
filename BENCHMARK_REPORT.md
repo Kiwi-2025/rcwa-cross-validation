@@ -4,54 +4,34 @@
 
 An agreement row uses only common points with matching propagating orders and convergence evidence from both solvers. Power-only pairs contribute power metrics. Full pairs also contribute complex amplitude and phase. A dash indicates missing paired evidence.
 
-Class C requires the four solvers in the published cohort to certify the same observables at a point. The three comparisons against Lumerical are admitted together.
-
-## Pending frameworks
-
-**SPECTRA-RCWA: 待测试 / Pending testing for all 16 cases.** The code is integrated, but no solver calculations, convergence studies or tests were run. Accuracy, runtime and memory results remain pending. Existing figures, coverage counts and conclusions describe only the published meent, torcwa, grcwa and Lumerical cohort.
-
-| Case | SPECTRA-RCWA calculation status |
-| --- | --- |
-| A01 | 待测试 / Pending testing |
-| A02 | 待测试 / Pending testing |
-| A03 | 待测试 / Pending testing |
-| A04 | 待测试 / Pending testing |
-| B01 | 待测试 / Pending testing |
-| B02 | 待测试 / Pending testing |
-| B03 | 待测试 / Pending testing |
-| B04 | 待测试 / Pending testing |
-| B05 | 待测试 / Pending testing |
-| B06 | 待测试 / Pending testing |
-| C01 | 待测试 / Pending testing |
-| C02 | 待测试 / Pending testing |
-| C03 | 待测试 / Pending testing |
-| C04 | 待测试 / Pending testing |
-| C05 | 待测试 / Pending testing |
-| C06 | 待测试 / Pending testing |
+Class C requires the recorded solver cohort to certify the same observables at a point. Its comparisons against Lumerical are admitted together. Untested additions are listed separately.
 
 ## Case overview
 
 | Case | Optical structure | Points | Power pairs | Full pairs | Status |
 | --- | --- | --- | --- | --- | --- |
-| [A01](#a01) | Fresnel interface | 14 | 42/42 | 42/42 | Pass |
-| [A02](#a02) | Antireflection film | 5 | 15/15 | 15/15 | Pass |
-| [A03](#a03) | DBR mirror | 5 | 15/15 | 15/15 | Pass |
-| [A04](#a04) | Absorbing metal film | 3 | 9/9 | 9/9 | Pass |
-| [B01](#b01) | Binary dielectric grating | 4 | 12/12 | 12/12 | Pass |
-| [B02](#b02) | High-contrast grating | 5 | 15/15 | 15/15 | Pass with Li adapters |
-| [B03](#b03) | Conical incidence | 5 | 15/15 | 15/15 | Pass |
-| [B04](#b04) | Trapezoidal grating | 4 | 12/12 | 12/12 | Pass |
-| [B05](#b05) | Wire-grid polarizer | 3 | 9/9 | 9/9 | Pass with Li adapters |
-| [B06](#b06) | Volume index grating | 7 | 21/21 | 21/21 | Pass |
-| [C01](#c01) | Perforated absorbing film | 3 | 9/9 | 9/9 | Pass |
-| [C02](#c02) | Perforated dielectric slab | 3 | 9/9 | 9/9 | Pass |
-| [C03](#c03) | Dielectric cylindrical meta-atom | 3 | 9/9 | 9/9 | Pass |
-| [C04](#c04) | Shallow rotated nanofin | 5 | 15/15 | 15/15 | Pass |
-| [C05](#c05) | Shifted dielectric bilayer | 9 | 27/27 | 27/27 | Pass |
-| [C06](#c06) | First-order dielectric grating | 2 | 6/6 | 6/6 | Pass |
+| [A01](#a01) | Fresnel interface | 14 | 56/56 | 56/56 | Pass |
+| [A02](#a02) | Antireflection film | 5 | 20/20 | 20/20 | Pass |
+| [A03](#a03) | DBR mirror | 5 | 20/20 | 20/20 | Pass |
+| [A04](#a04) | Absorbing metal film | 3 | 12/12 | 12/12 | Pass |
+| [B01](#b01) | Binary dielectric grating | 4 | 16/16 | 16/16 | Pass |
+| [B02](#b02) | High-contrast grating | 5 | 20/20 | 20/20 | Pass with Li adapters |
+| [B03](#b03) | Conical incidence | 5 | 20/20 | 20/20 | Pass |
+| [B04](#b04) | Trapezoidal grating | 4 | 16/16 | 16/16 | Pass |
+| [B05](#b05) | Wire-grid polarizer | 3 | 12/12 | 12/12 | Pass with Li adapters |
+| [B06](#b06) | Volume index grating | 7 | 28/28 | 28/28 | Pass |
+| [C01](#c01) | Perforated absorbing film | 3 | 12/12 | 12/12 | Pass |
+| [C02](#c02) | Perforated dielectric slab | 3 | 12/12 | 12/12 | Pass |
+| [C03](#c03) | Dielectric cylindrical meta-atom | 3 | 12/12 | 12/12 | Pass |
+| [C04](#c04) | Shallow rotated nanofin | 5 | 20/20 | 20/20 | Pass |
+| [C05](#c05) | Shifted dielectric bilayer | 9 | 36/36 | 36/36 | Pass |
+| [C06](#c06) | First-order dielectric grating | 2 | 8/8 | 8/8 | Pass |
+
+![Per-solver convergence coverage](results/figures/convergence-coverage.png)
 
 The agreement plot uses the largest difference among the eligible pairs for each solver and case. The dashed line marks the comparison tolerance. The case tables identify where a Li adapter is used.
 
+![Comparison differences divided by their acceptance tolerances](results/figures/convergence-agreement.png)
 
 ## Verification method
 
@@ -67,7 +47,64 @@ The B04 follow-up fixes the 128-slice staircase for the Fourier comparisons and 
 
 The representative two-dimensional cases use shallow, moderate-contrast structures. Each solver checks two successive Fourier refinements at fixed geometry resolution and doubles the transverse grid at fixed Fourier order. The production setting is the middle order in the first passing three-order window. C06 refines the x and y orders separately. Each checked setting must pass the energy, passivity, order-sum, and power normalization checks to 1e-6.
 
+## Software
 
+| Software or runtime | Version or device |
+| --- | --- |
+| Python | 3.11.8 |
+| rcwa-cross-validation | 0.2.0 |
+| numpy | 2.4.6 |
+| scipy | 1.17.1 |
+| matplotlib | 3.10.8 |
+| PyYAML | 6.0.3 |
+| threadpoolctl | 3.8.0 |
+| meent | 0.13.2 |
+| grcwa | 0.1.2 |
+| torcwa | 0.1.4.2 |
+| torch | 2.8.0+cu128 |
+| jupyterlab | 4.6.6 |
+| ipykernel | 7.4.0 |
+| torcwa CUDA runtime | 12.8 |
+| torcwa GPU | NVIDIA GeForce RTX 4060 Laptop GPU |
+| lumerical | v252 |
+| Lumerical build | 8.34.4175 |
+| SPECTRA-RCWA | 1.6.2 |
+| SPECTRA Python | 3.11.18 |
+| SPECTRA torch | 2.8.0+cu126 |
+| SPECTRA CUDA runtime | 12.6 |
+| SPECTRA GPU | NVIDIA GeForce RTX 3090 |
+| SPECTRA OS | Linux-5.15.0-128-generic-x86_64-with-glibc2.35 |
+
+## SPECTRA-RCWA GPU validation
+
+SPECTRA-RCWA 1.6.2 was evaluated in complex128 on NVIDIA GeForce RTX 3090, using Python 3.11.18, PyTorch 2.8.0+cu126 and CUDA 12.6. All 80 excitation points have recorded GPU calculations. 80/80 eligible power pairs and 80/80 eligible full pairs agree with the existing independently converged Lumerical samples.
+
+| Max power difference | Max complex-amplitude difference | Max phase difference (deg) |
+| --- | --- | --- |
+| 1.27e-05 | 0.000154 | 0.235 |
+
+The primary B02 and B05 SPECTRA rows use its upstream Li factorization; the original Laurent results and their refinement limits remain in the dataset and default-mode tables. B04 receives additional Fourier and slice checks. SPECTRA's B refinement grids satisfy grid >= 4 * maximum half-order + 1 for every independent order/grid combination. Acceptance tolerances are unchanged. The historical meent, torcwa, grcwa and Lumerical samples are preserved; Lumerical was not rerun on the GPU server.
+
+Recorded wall times belong to individual sampled settings, not complete convergence searches. Peak allocated GPU memory is retained where measured. The original cohort and SPECTRA used different hardware and CUDA builds, so these measurements do not establish a speed ranking.
+
+| Case | Final samples | Sum final-sample wall time (s) | Max final-sample wall time (s) | Max measured GPU allocation (MiB) | Samples with memory measurement |
+| --- | --- | --- | --- | --- | --- |
+| A01 | 14 | 0.505 | 0.357 | 8.2 | 14/14 |
+| A02 | 5 | 0.057 | 0.012 | 8.2 | 5/5 |
+| A03 | 5 | 0.314 | 0.070 | 8.3 | 5/5 |
+| A04 | 3 | 0.035 | 0.012 | 8.2 | 3/3 |
+| B01 | 4 | 4.674 | 1.560 | — | 0/4 |
+| B02 | 5 | 0.806 | 0.477 | 34.5 | 5/5 |
+| B03 | 5 | 2.287 | 0.789 | — | 0/5 |
+| B04 | 4 | 34.840 | 9.924 | 4218.9 | 3/4 |
+| B05 | 3 | 0.452 | 0.151 | 55.3 | 3/3 |
+| B06 | 7 | 0.183 | 0.054 | — | 0/7 |
+| C01 | 3 | 0.569 | 0.418 | 70.4 | 3/3 |
+| C02 | 3 | 0.226 | 0.076 | 70.4 | 3/3 |
+| C03 | 3 | 2.417 | 0.807 | 358.7 | 3/3 |
+| C04 | 5 | 0.723 | 0.238 | 175.4 | 5/5 |
+| C05 | 9 | 1.423 | 0.215 | 104.4 | 9/9 |
+| C06 | 2 | 0.476 | 0.238 | 175.4 | 2/2 |
 
 ## A · Planar structures
 
@@ -82,7 +119,7 @@ The representative two-dimensional cases use shallow, moderate-contrast structur
 | meent | 14/14 | 14 | 14/14 | 14 | 9.59e-14 | 1.59e-13 | 1.24e-11 |
 | torcwa | 14/14 | 14 | 14/14 | 14 | 9.6e-14 | 1.59e-13 | 1.24e-11 |
 | grcwa | 14/14 | 14 | 14/14 | 14 | 9.63e-14 | 1.59e-13 | 1.24e-11 |
-| spectra | 待测试 / Pending testing | — | 待测试 / Pending testing | — | — | — | — |
+| spectra | 14/14 | 14 | 14/14 | 14 | 9.67e-14 | 1.59e-13 | 1.24e-11 |
 
 <details>
 <summary>Settings, unresolved points and geometry</summary>
@@ -93,12 +130,14 @@ The representative two-dimensional cases use shallow, moderate-contrast structur
 | torcwa | native | 0 | 2 | 1 | 14 | 14 | — | — | — |
 | grcwa | native | 0 | 2 | 1 | 14 | 14 | — | — | — |
 | lumerical | native | 0 | 2 | 1 | 14 | 14 | — | — | — |
+| spectra | native | 0 | 2 | 1 | 14 | 14 | — | — | — |
 
 | Solver vs Lumerical | Power point indices | Full point indices |
 | --- | --- | --- |
 | meent | 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13 | 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13 |
 | torcwa | 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13 | 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13 |
 | grcwa | 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13 | 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13 |
+| spectra | 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13 | 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13 |
 
 | Point | Excitation |
 | --- | --- |
@@ -132,7 +171,7 @@ The representative two-dimensional cases use shallow, moderate-contrast structur
 | meent | 5/5 | 5 | 5/5 | 5 | 1.47e-14 | 7.9e-15 | 2.16e-12 |
 | torcwa | 5/5 | 5 | 5/5 | 5 | 1.48e-14 | 8.05e-15 | 1.72e-12 |
 | grcwa | 5/5 | 5 | 5/5 | 5 | 1.52e-14 | 8.49e-15 | 1.65e-12 |
-| spectra | 待测试 / Pending testing | — | 待测试 / Pending testing | — | — | — | — |
+| spectra | 5/5 | 5 | 5/5 | 5 | 1.43e-14 | 8.21e-15 | 1.64e-12 |
 
 <details>
 <summary>Settings, unresolved points and geometry</summary>
@@ -143,12 +182,14 @@ The representative two-dimensional cases use shallow, moderate-contrast structur
 | torcwa | native | 0 | 2 | 1 | 5 | 5 | — | — | — |
 | grcwa | native | 0 | 2 | 1 | 5 | 5 | — | — | — |
 | lumerical | native | 0 | 2 | 1 | 5 | 5 | — | — | — |
+| spectra | native | 0 | 2 | 1 | 5 | 5 | — | — | — |
 
 | Solver vs Lumerical | Power point indices | Full point indices |
 | --- | --- | --- |
 | meent | 0, 1, 2, 3, 4 | 0, 1, 2, 3, 4 |
 | torcwa | 0, 1, 2, 3, 4 | 0, 1, 2, 3, 4 |
 | grcwa | 0, 1, 2, 3, 4 | 0, 1, 2, 3, 4 |
+| spectra | 0, 1, 2, 3, 4 | 0, 1, 2, 3, 4 |
 
 | Point | Excitation |
 | --- | --- |
@@ -173,7 +214,7 @@ The representative two-dimensional cases use shallow, moderate-contrast structur
 | meent | 5/5 | 5 | 5/5 | 5 | 2.55e-13 | 1.38e-13 | 1.95e-11 |
 | torcwa | 5/5 | 5 | 5/5 | 5 | 2.51e-13 | 1.36e-13 | 1.92e-11 |
 | grcwa | 5/5 | 5 | 5/5 | 5 | 2.53e-13 | 1.36e-13 | 1.92e-11 |
-| spectra | 待测试 / Pending testing | — | 待测试 / Pending testing | — | — | — | — |
+| spectra | 5/5 | 5 | 5/5 | 5 | 2.63e-13 | 1.36e-13 | 1.87e-11 |
 
 <details>
 <summary>Settings, unresolved points and geometry</summary>
@@ -184,12 +225,14 @@ The representative two-dimensional cases use shallow, moderate-contrast structur
 | torcwa | native | 0 | 2 | 1 | 5 | 5 | — | — | — |
 | grcwa | native | 0 | 2 | 1 | 5 | 5 | — | — | — |
 | lumerical | native | 0 | 2 | 1 | 5 | 5 | — | — | — |
+| spectra | native | 0 | 2 | 1 | 5 | 5 | — | — | — |
 
 | Solver vs Lumerical | Power point indices | Full point indices |
 | --- | --- | --- |
 | meent | 0, 1, 2, 3, 4 | 0, 1, 2, 3, 4 |
 | torcwa | 0, 1, 2, 3, 4 | 0, 1, 2, 3, 4 |
 | grcwa | 0, 1, 2, 3, 4 | 0, 1, 2, 3, 4 |
+| spectra | 0, 1, 2, 3, 4 | 0, 1, 2, 3, 4 |
 
 | Point | Excitation |
 | --- | --- |
@@ -214,7 +257,7 @@ The representative two-dimensional cases use shallow, moderate-contrast structur
 | meent | 3/3 | 3 | 3/3 | 3 | 1.44e-15 | 5.25e-15 | 3.04e-13 |
 | torcwa | 3/3 | 3 | 3/3 | 3 | 1.33e-15 | 5.16e-15 | 2.98e-13 |
 | grcwa | 3/3 | 3 | 3/3 | 3 | 1.55e-15 | 5.19e-15 | 2.99e-13 |
-| spectra | 待测试 / Pending testing | — | 待测试 / Pending testing | — | — | — | — |
+| spectra | 3/3 | 3 | 3/3 | 3 | 1.55e-15 | 5.25e-15 | 3.04e-13 |
 
 <details>
 <summary>Settings, unresolved points and geometry</summary>
@@ -225,12 +268,14 @@ The representative two-dimensional cases use shallow, moderate-contrast structur
 | torcwa | native | 0 | 2 | 1 | 3 | 3 | — | — | — |
 | grcwa | native | 0 | 2 | 1 | 3 | 3 | — | — | — |
 | lumerical | native | 0 | 2 | 1 | 3 | 3 | — | — | — |
+| spectra | native | 0 | 2 | 1 | 3 | 3 | — | — | — |
 
 | Solver vs Lumerical | Power point indices | Full point indices |
 | --- | --- | --- |
 | meent | 0, 1, 2 | 0, 1, 2 |
 | torcwa | 0, 1, 2 | 0, 1, 2 |
 | grcwa | 0, 1, 2 | 0, 1, 2 |
+| spectra | 0, 1, 2 | 0, 1, 2 |
 
 | Point | Excitation |
 | --- | --- |
@@ -255,7 +300,7 @@ The representative two-dimensional cases use shallow, moderate-contrast structur
 | meent | 4/4 | 4 | 4/4 | 4 | 0.000226 | 0.000816 | 0.159 |
 | torcwa | 4/4 | 4 | 4/4 | 4 | 1.15e-05 | 3.59e-05 | 0.00638 |
 | grcwa | 4/4 | 4 | 4/4 | 4 | 1.15e-05 | 3.59e-05 | 0.00638 |
-| spectra | 待测试 / Pending testing | — | 待测试 / Pending testing | — | — | — | — |
+| spectra | 4/4 | 4 | 4/4 | 4 | 5.87e-06 | 2.12e-05 | 0.00222 |
 
 <details>
 <summary>Settings, unresolved points and geometry</summary>
@@ -266,12 +311,14 @@ The representative two-dimensional cases use shallow, moderate-contrast structur
 | torcwa | native | 224 / 288 | 2048 | 1 | 4 | 4 | — | — | — |
 | grcwa | native | 224 / 288 | 2048 | 1 | 4 | 4 | — | — | — |
 | lumerical | 3D single ky sector | 224 / 288 | 2048 / 4096 | 1 | 4 | 4 | — | — | — |
+| spectra | native | 224×None / 288×None | 4096 | 1 | 4 | 4 | — | — | — |
 
 | Solver vs Lumerical | Power point indices | Full point indices |
 | --- | --- | --- |
 | meent | 0, 1, 2, 3 | 0, 1, 2, 3 |
 | torcwa | 0, 1, 2, 3 | 0, 1, 2, 3 |
 | grcwa | 0, 1, 2, 3 | 0, 1, 2, 3 |
+| spectra | 0, 1, 2, 3 | 0, 1, 2, 3 |
 
 | Point | Excitation |
 | --- | --- |
@@ -295,7 +342,7 @@ The representative two-dimensional cases use shallow, moderate-contrast structur
 | meent | 5/5 | 5 | 5/5 | 5 | 1.3e-06 | 2.28e-06 | 0.000159 |
 | torcwa (Li adapter) | 5/5 | 5 | 5/5 | 5 | 5.96e-13 | 3.67e-12 | 3.51e-10 |
 | grcwa (Li adapter) | 5/5 | 5 | 5/5 | 5 | 1.14e-11 | 1.26e-11 | 3.71e-10 |
-| spectra | 待测试 / Pending testing | — | 待测试 / Pending testing | — | — | — | — |
+| spectra (Li adapter) | 5/5 | 5 | 5/5 | 5 | 4.06e-12 | 4.62e-12 | 1.13e-10 |
 
 <details>
 <summary>Settings, unresolved points and geometry</summary>
@@ -306,12 +353,14 @@ The representative two-dimensional cases use shallow, moderate-contrast structur
 | torcwa | 1D Li inverse rule | 72 | 2048 | 1 | 5 | 5 | — | — | — |
 | grcwa | 1D Li inverse rule | 72 | 2048 | 1 | 5 | 5 | — | — | — |
 | lumerical | 2D Li factorization | 72 | 2048 | 1 | 5 | 5 | — | — | — |
+| spectra | 1D Li inverse rule | 72×None | 2048 | 1 | 5 | 5 | — | — | — |
 
 | Solver vs Lumerical | Power point indices | Full point indices |
 | --- | --- | --- |
 | meent | 0, 1, 2, 3, 4 | 0, 1, 2, 3, 4 |
 | torcwa (Li adapter) | 0, 1, 2, 3, 4 | 0, 1, 2, 3, 4 |
 | grcwa (Li adapter) | 0, 1, 2, 3, 4 | 0, 1, 2, 3, 4 |
+| spectra (Li adapter) | 0, 1, 2, 3, 4 | 0, 1, 2, 3, 4 |
 
 | Point | Excitation |
 | --- | --- |
@@ -331,6 +380,7 @@ The representative two-dimensional cases use shallow, moderate-contrast structur
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | torcwa | 4/5 | 4 | 0/5 | 0 | 0.000574 | — | — |
 | grcwa | 4/5 | 4 | 0/5 | 0 | 0.000574 | — | — |
+| spectra | 4/5 | 4 | 0/5 | 0 | 0.000574 | — | — |
 
 Within-solver changes at higher default Fourier orders
 
@@ -350,7 +400,7 @@ Within-solver changes at higher default Fourier orders
 | meent | 5/5 | 5 | 5/5 | 5 | 0.000316 | 0.000615 | 0.45 |
 | torcwa | 5/5 | 5 | 5/5 | 5 | 1.03e-11 | 1.65e-11 | 8.02e-09 |
 | grcwa | 5/5 | 5 | 5/5 | 5 | 2.67e-11 | 2.07e-11 | 3.86e-09 |
-| spectra | 待测试 / Pending testing | — | 待测试 / Pending testing | — | — | — | — |
+| spectra | 5/5 | 5 | 5/5 | 5 | 6.25e-06 | 1.66e-05 | 0.0067 |
 
 <details>
 <summary>Settings, unresolved points and geometry</summary>
@@ -361,12 +411,14 @@ Within-solver changes at higher default Fourier orders
 | torcwa | native | 168 / 224 | 2048 | 1 | 5 | 5 | — | — | — |
 | grcwa | native | 168 / 224 | 2048 | 1 | 5 | 5 | — | — | — |
 | lumerical | 3D single ky sector | 168 / 224 | 2048 | 1 | 5 | 5 | — | — | — |
+| spectra | native | 168×None / 224×None | 4096 | 1 | 5 | 5 | — | — | — |
 
 | Solver vs Lumerical | Power point indices | Full point indices |
 | --- | --- | --- |
 | meent | 0, 1, 2, 3, 4 | 0, 1, 2, 3, 4 |
 | torcwa | 0, 1, 2, 3, 4 | 0, 1, 2, 3, 4 |
 | grcwa | 0, 1, 2, 3, 4 | 0, 1, 2, 3, 4 |
+| spectra | 0, 1, 2, 3, 4 | 0, 1, 2, 3, 4 |
 
 | Point | Excitation |
 | --- | --- |
@@ -391,7 +443,7 @@ Within-solver changes at higher default Fourier orders
 | meent | 4/4 | 4 | 4/4 | 4 | 0.000325 | 0.00094 | 0.375 |
 | torcwa | 4/4 | 4 | 4/4 | 4 | 1.27e-05 | 0.000154 | 0.0244 |
 | grcwa | 4/4 | 4 | 4/4 | 4 | 1.27e-05 | 0.000154 | 0.0244 |
-| spectra | 待测试 / Pending testing | — | 待测试 / Pending testing | — | — | — | — |
+| spectra | 4/4 | 4 | 4/4 | 4 | 1.27e-05 | 0.000154 | 0.0244 |
 
 <details>
 <summary>Settings, unresolved points and geometry</summary>
@@ -402,12 +454,14 @@ Within-solver changes at higher default Fourier orders
 | torcwa | native | 108 / 148 | 5120 | 128 | 4 | 4 | — | — | — |
 | grcwa | native | 108 / 148 | 5120 | 128 | 4 | 4 | — | — | — |
 | lumerical | 2D staircase polygon | 108 / 148 | 5120 | 32 / 128 | 4 | 4 | — | — | — |
+| spectra | native | 108×None / 148×None | 5120 | 128 | 4 | 4 | — | — | — |
 
 | Solver vs Lumerical | Power point indices | Full point indices |
 | --- | --- | --- |
 | meent | 0, 1, 2, 3 | 0, 1, 2, 3 |
 | torcwa | 0, 1, 2, 3 | 0, 1, 2, 3 |
 | grcwa | 0, 1, 2, 3 | 0, 1, 2, 3 |
+| spectra | 0, 1, 2, 3 | 0, 1, 2, 3 |
 
 | Point | Excitation |
 | --- | --- |
@@ -427,6 +481,7 @@ Within-solver changes at higher default Fourier orders
 | torcwa | 0.000272 | 8.65e-05 |
 | grcwa | 0.000272 | 8.65e-05 |
 | lumerical | 0.000272 | 8.8e-05 |
+| spectra | 0.000272 | 8.65e-05 |
 
 ### B05
 
@@ -439,7 +494,7 @@ Within-solver changes at higher default Fourier orders
 | meent | 3/3 | 3 | 3/3 | 3 | 4.35e-06 | 2.47e-06 | 0.000384 |
 | torcwa (Li adapter) | 3/3 | 3 | 3/3 | 3 | 1.57e-11 | 1.26e-11 | 7.4e-10 |
 | grcwa (Li adapter) | 3/3 | 3 | 3/3 | 3 | 3.03e-11 | 3.22e-11 | 1.86e-09 |
-| spectra | 待测试 / Pending testing | — | 待测试 / Pending testing | — | — | — | — |
+| spectra (Li adapter) | 3/3 | 3 | 3/3 | 3 | 1.3e-11 | 6.98e-12 | 7.57e-10 |
 
 <details>
 <summary>Settings, unresolved points and geometry</summary>
@@ -450,12 +505,14 @@ Within-solver changes at higher default Fourier orders
 | torcwa | 1D Li inverse rule | 96 | 2048 | 1 | 3 | 3 | — | — | — |
 | grcwa | 1D Li inverse rule | 96 | 2048 | 1 | 3 | 3 | — | — | — |
 | lumerical | 2D Li factorization | 96 | 2048 | 1 | 3 | 3 | — | — | — |
+| spectra | 1D Li inverse rule | 96×None | 2048 | 1 | 3 | 3 | — | — | — |
 
 | Solver vs Lumerical | Power point indices | Full point indices |
 | --- | --- | --- |
 | meent | 0, 1, 2 | 0, 1, 2 |
 | torcwa (Li adapter) | 0, 1, 2 | 0, 1, 2 |
 | grcwa (Li adapter) | 0, 1, 2 | 0, 1, 2 |
+| spectra (Li adapter) | 0, 1, 2 | 0, 1, 2 |
 
 | Point | Excitation |
 | --- | --- |
@@ -473,6 +530,7 @@ Within-solver changes at higher default Fourier orders
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | torcwa | 0/3 | 0 | 0/3 | 0 | — | — | — |
 | grcwa | 0/3 | 0 | 0/3 | 0 | — | — | — |
+| spectra | 0/3 | 0 | 0/3 | 0 | — | — | — |
 
 Within-solver changes at higher default Fourier orders
 
@@ -492,7 +550,7 @@ Within-solver changes at higher default Fourier orders
 | meent | 7/7 | 7 | 7/7 | 7 | 5.95e-05 | 7.79e-05 | 0.00534 |
 | torcwa | 7/7 | 7 | 7/7 | 7 | 8.35e-14 | 2.08e-13 | 2.12e-11 |
 | grcwa | 7/7 | 7 | 7/7 | 7 | 8.71e-14 | 1.08e-11 | 2.49e-11 |
-| spectra | 待测试 / Pending testing | — | 待测试 / Pending testing | — | — | — | — |
+| spectra | 7/7 | 7 | 7/7 | 7 | 1.27e-13 | 1.91e-13 | 1.82e-11 |
 
 <details>
 <summary>Settings, unresolved points and geometry</summary>
@@ -503,12 +561,14 @@ Within-solver changes at higher default Fourier orders
 | torcwa | native | 8 | 128 | 1 | 7 | 7 | — | — | — |
 | grcwa | native | 8 | 128 | 1 | 7 | 7 | — | — | — |
 | lumerical | 3D single ky sector | 8 | 128 | 1 | 7 | 7 | — | — | — |
+| spectra | native | 8×None | 256 | 1 | 7 | 7 | — | — | — |
 
 | Solver vs Lumerical | Power point indices | Full point indices |
 | --- | --- | --- |
 | meent | 0, 1, 2, 3, 4, 5, 6 | 0, 1, 2, 3, 4, 5, 6 |
 | torcwa | 0, 1, 2, 3, 4, 5, 6 | 0, 1, 2, 3, 4, 5, 6 |
 | grcwa | 0, 1, 2, 3, 4, 5, 6 | 0, 1, 2, 3, 4, 5, 6 |
+| spectra | 0, 1, 2, 3, 4, 5, 6 | 0, 1, 2, 3, 4, 5, 6 |
 
 | Point | Excitation |
 | --- | --- |
@@ -539,7 +599,7 @@ Within-solver changes at higher default Fourier orders
 | meent | 3/3 | 3 | 3/3 | 3 | 0.00017 | 0.000493 | 0.137 |
 | torcwa | 3/3 | 3 | 3/3 | 3 | 2.49e-06 | 1.35e-05 | 0.00378 |
 | grcwa | 3/3 | 3 | 3/3 | 3 | 2.49e-06 | 1.35e-05 | 0.00378 |
-| spectra | 待测试 / Pending testing | — | 待测试 / Pending testing | — | — | — | — |
+| spectra | 3/3 | 3 | 3/3 | 3 | 2.49e-06 | 1.35e-05 | 0.00378 |
 
 <details>
 <summary>Settings, unresolved points and geometry</summary>
@@ -550,20 +610,22 @@ Within-solver changes at higher default Fourier orders
 | torcwa | native | 7 | 480 | 1 | 3 | 3 | — | — | — |
 | grcwa | native | 7 | 480 | 1 | 3 | 3 | — | — | — |
 | lumerical | 3D rectangular CAD | 7 | 480 | 1 | 3 | 3 | — | — | — |
+| spectra | native | 7 | 480 | 1 | 3 | 3 | — | — | — |
 
 | Solver vs Lumerical | Power point indices | Full point indices |
 | --- | --- | --- |
 | meent | 0, 1, 2 | 0, 1, 2 |
 | torcwa | 0, 1, 2 | 0, 1, 2 |
 | grcwa | 0, 1, 2 | 0, 1, 2 |
+| spectra | 0, 1, 2 | 0, 1, 2 |
 
 Certified settings at compared points (half-order / grid)
 
-| Point | Common evidence | Meent | torcwa | grcwa | Lumerical |
-| --- | --- | --- | --- | --- | --- |
-| 0 | Full | 7 / 480 | 7 / 480 | 7 / 480 | 7 / 480 |
-| 1 | Full | 7 / 480 | 7 / 480 | 7 / 480 | 7 / 480 |
-| 2 | Full | 7 / 480 | 7 / 480 | 7 / 480 | 7 / 480 |
+| Point | Common evidence | meent | torcwa | grcwa | spectra | Lumerical |
+| --- | --- | --- | --- | --- | --- | --- |
+| 0 | Full | 7 / 480 | 7 / 480 | 7 / 480 | 7 / 480 | 7 / 480 |
+| 1 | Full | 7 / 480 | 7 / 480 | 7 / 480 | 7 / 480 | 7 / 480 |
+| 2 | Full | 7 / 480 | 7 / 480 | 7 / 480 | 7 / 480 | 7 / 480 |
 
 | Point | Excitation |
 | --- | --- |
@@ -586,7 +648,7 @@ Certified settings at compared points (half-order / grid)
 | meent | 3/3 | 3 | 3/3 | 3 | 0.000275 | 0.00076 | 0.0437 |
 | torcwa | 3/3 | 3 | 3/3 | 3 | 6e-06 | 1.65e-05 | 0.00095 |
 | grcwa | 3/3 | 3 | 3/3 | 3 | 6e-06 | 1.65e-05 | 0.00095 |
-| spectra | 待测试 / Pending testing | — | 待测试 / Pending testing | — | — | — | — |
+| spectra | 3/3 | 3 | 3/3 | 3 | 6e-06 | 1.65e-05 | 0.00095 |
 
 <details>
 <summary>Settings, unresolved points and geometry</summary>
@@ -597,20 +659,22 @@ Certified settings at compared points (half-order / grid)
 | torcwa | native | 7 | 480 | 1 | 3 | 3 | — | — | — |
 | grcwa | native | 7 | 480 | 1 | 3 | 3 | — | — | — |
 | lumerical | 3D rectangular CAD | 7 | 480 | 1 | 3 | 3 | — | — | — |
+| spectra | native | 7 | 480 | 1 | 3 | 3 | — | — | — |
 
 | Solver vs Lumerical | Power point indices | Full point indices |
 | --- | --- | --- |
 | meent | 0, 1, 2 | 0, 1, 2 |
 | torcwa | 0, 1, 2 | 0, 1, 2 |
 | grcwa | 0, 1, 2 | 0, 1, 2 |
+| spectra | 0, 1, 2 | 0, 1, 2 |
 
 Certified settings at compared points (half-order / grid)
 
-| Point | Common evidence | Meent | torcwa | grcwa | Lumerical |
-| --- | --- | --- | --- | --- | --- |
-| 0 | Full | 7 / 480 | 7 / 480 | 7 / 480 | 7 / 480 |
-| 1 | Full | 7 / 480 | 7 / 480 | 7 / 480 | 7 / 480 |
-| 2 | Full | 7 / 480 | 7 / 480 | 7 / 480 | 7 / 480 |
+| Point | Common evidence | meent | torcwa | grcwa | spectra | Lumerical |
+| --- | --- | --- | --- | --- | --- | --- |
+| 0 | Full | 7 / 480 | 7 / 480 | 7 / 480 | 7 / 480 | 7 / 480 |
+| 1 | Full | 7 / 480 | 7 / 480 | 7 / 480 | 7 / 480 | 7 / 480 |
+| 2 | Full | 7 / 480 | 7 / 480 | 7 / 480 | 7 / 480 | 7 / 480 |
 
 | Point | Excitation |
 | --- | --- |
@@ -633,7 +697,7 @@ Certified settings at compared points (half-order / grid)
 | meent | 3/3 | 3 | 3/3 | 3 | 0.000175 | 0.000837 | 0.0982 |
 | torcwa | 3/3 | 3 | 3/3 | 3 | 6.31e-06 | 2.97e-05 | 0.00335 |
 | grcwa | 3/3 | 3 | 3/3 | 3 | 6.31e-06 | 2.97e-05 | 0.00335 |
-| spectra | 待测试 / Pending testing | — | 待测试 / Pending testing | — | — | — | — |
+| spectra | 3/3 | 3 | 3/3 | 3 | 6.31e-06 | 2.97e-05 | 0.00335 |
 
 <details>
 <summary>Settings, unresolved points and geometry</summary>
@@ -644,20 +708,22 @@ Certified settings at compared points (half-order / grid)
 | torcwa | native | 11 | 480 | 1 | 3 | 3 | — | — | — |
 | grcwa | native | 11 | 480 | 1 | 3 | 3 | — | — | — |
 | lumerical | 3D rectangular CAD | 11 | 480 | 1 | 3 | 3 | — | — | — |
+| spectra | native | 11 | 480 | 1 | 3 | 3 | — | — | — |
 
 | Solver vs Lumerical | Power point indices | Full point indices |
 | --- | --- | --- |
 | meent | 0, 1, 2 | 0, 1, 2 |
 | torcwa | 0, 1, 2 | 0, 1, 2 |
 | grcwa | 0, 1, 2 | 0, 1, 2 |
+| spectra | 0, 1, 2 | 0, 1, 2 |
 
 Certified settings at compared points (half-order / grid)
 
-| Point | Common evidence | Meent | torcwa | grcwa | Lumerical |
-| --- | --- | --- | --- | --- | --- |
-| 0 | Full | 11 / 480 | 11 / 480 | 11 / 480 | 11 / 480 |
-| 1 | Full | 11 / 480 | 11 / 480 | 11 / 480 | 11 / 480 |
-| 2 | Full | 11 / 480 | 11 / 480 | 11 / 480 | 11 / 480 |
+| Point | Common evidence | meent | torcwa | grcwa | spectra | Lumerical |
+| --- | --- | --- | --- | --- | --- | --- |
+| 0 | Full | 11 / 480 | 11 / 480 | 11 / 480 | 11 / 480 | 11 / 480 |
+| 1 | Full | 11 / 480 | 11 / 480 | 11 / 480 | 11 / 480 | 11 / 480 |
+| 2 | Full | 11 / 480 | 11 / 480 | 11 / 480 | 11 / 480 | 11 / 480 |
 
 | Point | Excitation |
 | --- | --- |
@@ -680,7 +746,7 @@ Certified settings at compared points (half-order / grid)
 | meent | 5/5 | 5 | 5/5 | 5 | 0.000217 | 0.000958 | 0.136 |
 | torcwa | 5/5 | 5 | 5/5 | 5 | 1.22e-05 | 5.45e-05 | 0.00786 |
 | grcwa | 5/5 | 5 | 5/5 | 5 | 1.22e-05 | 5.45e-05 | 0.00786 |
-| spectra | 待测试 / Pending testing | — | 待测试 / Pending testing | — | — | — | — |
+| spectra | 5/5 | 5 | 5/5 | 5 | 1.22e-05 | 5.45e-05 | 0.00786 |
 
 <details>
 <summary>Settings, unresolved points and geometry</summary>
@@ -691,22 +757,24 @@ Certified settings at compared points (half-order / grid)
 | torcwa | native | 7 / 9 | 768 | 1 | 5 | 5 | — | — | — |
 | grcwa | native | 7 / 9 | 768 | 1 | 5 | 5 | — | — | — |
 | lumerical | 3D rectangular CAD | 7 / 9 | 768 | 1 | 5 | 5 | — | — | — |
+| spectra | native | 7 / 9 | 768 | 1 | 5 | 5 | — | — | — |
 
 | Solver vs Lumerical | Power point indices | Full point indices |
 | --- | --- | --- |
 | meent | 0, 1, 2, 3, 4 | 0, 1, 2, 3, 4 |
 | torcwa | 0, 1, 2, 3, 4 | 0, 1, 2, 3, 4 |
 | grcwa | 0, 1, 2, 3, 4 | 0, 1, 2, 3, 4 |
+| spectra | 0, 1, 2, 3, 4 | 0, 1, 2, 3, 4 |
 
 Certified settings at compared points (half-order / grid)
 
-| Point | Common evidence | Meent | torcwa | grcwa | Lumerical |
-| --- | --- | --- | --- | --- | --- |
-| 0 | Full | 7 / 768 | 9 / 768 | 9 / 768 | 9 / 768 |
-| 1 | Full | 7 / 768 | 7 / 768 | 7 / 768 | 7 / 768 |
-| 2 | Full | 7 / 768 | 7 / 768 | 7 / 768 | 7 / 768 |
-| 3 | Full | 7 / 768 | 7 / 768 | 7 / 768 | 7 / 768 |
-| 4 | Full | 7 / 768 | 9 / 768 | 9 / 768 | 9 / 768 |
+| Point | Common evidence | meent | torcwa | grcwa | spectra | Lumerical |
+| --- | --- | --- | --- | --- | --- | --- |
+| 0 | Full | 7 / 768 | 9 / 768 | 9 / 768 | 9 / 768 | 9 / 768 |
+| 1 | Full | 7 / 768 | 7 / 768 | 7 / 768 | 7 / 768 | 7 / 768 |
+| 2 | Full | 7 / 768 | 7 / 768 | 7 / 768 | 7 / 768 | 7 / 768 |
+| 3 | Full | 7 / 768 | 7 / 768 | 7 / 768 | 7 / 768 | 7 / 768 |
+| 4 | Full | 7 / 768 | 9 / 768 | 9 / 768 | 9 / 768 | 9 / 768 |
 
 | Point | Excitation |
 | --- | --- |
@@ -731,7 +799,7 @@ Certified settings at compared points (half-order / grid)
 | meent | 9/9 | 9 | 9/9 | 9 | 0.000137 | 0.00058 | 0.0498 |
 | torcwa | 9/9 | 9 | 9/9 | 9 | 3.47e-14 | 1.39e-13 | 1.92e-11 |
 | grcwa | 9/9 | 9 | 9/9 | 9 | 4.94e-14 | 1.7e-13 | 4.69e-11 |
-| spectra | 待测试 / Pending testing | — | 待测试 / Pending testing | — | — | — | — |
+| spectra | 9/9 | 9 | 9/9 | 9 | 3.54e-14 | 8.62e-14 | 1.46e-11 |
 
 <details>
 <summary>Settings, unresolved points and geometry</summary>
@@ -742,26 +810,28 @@ Certified settings at compared points (half-order / grid)
 | torcwa | native | 7 | 448 | 1 | 9 | 9 | — | — | — |
 | grcwa | native | 7 | 448 | 1 | 9 | 9 | — | — | — |
 | lumerical | 3D rectangular CAD | 7 | 448 | 1 | 9 | 9 | — | — | — |
+| spectra | native | 7 | 448 | 1 | 9 | 9 | — | — | — |
 
 | Solver vs Lumerical | Power point indices | Full point indices |
 | --- | --- | --- |
 | meent | 0, 1, 2, 3, 4, 5, 6, 7, 8 | 0, 1, 2, 3, 4, 5, 6, 7, 8 |
 | torcwa | 0, 1, 2, 3, 4, 5, 6, 7, 8 | 0, 1, 2, 3, 4, 5, 6, 7, 8 |
 | grcwa | 0, 1, 2, 3, 4, 5, 6, 7, 8 | 0, 1, 2, 3, 4, 5, 6, 7, 8 |
+| spectra | 0, 1, 2, 3, 4, 5, 6, 7, 8 | 0, 1, 2, 3, 4, 5, 6, 7, 8 |
 
 Certified settings at compared points (half-order / grid)
 
-| Point | Common evidence | Meent | torcwa | grcwa | Lumerical |
-| --- | --- | --- | --- | --- | --- |
-| 0 | Full | 7 / 448 | 7 / 448 | 7 / 448 | 7 / 448 |
-| 1 | Full | 7 / 448 | 7 / 448 | 7 / 448 | 7 / 448 |
-| 2 | Full | 7 / 448 | 7 / 448 | 7 / 448 | 7 / 448 |
-| 3 | Full | 7 / 448 | 7 / 448 | 7 / 448 | 7 / 448 |
-| 4 | Full | 7 / 448 | 7 / 448 | 7 / 448 | 7 / 448 |
-| 5 | Full | 7 / 448 | 7 / 448 | 7 / 448 | 7 / 448 |
-| 6 | Full | 7 / 448 | 7 / 448 | 7 / 448 | 7 / 448 |
-| 7 | Full | 7 / 448 | 7 / 448 | 7 / 448 | 7 / 448 |
-| 8 | Full | 7 / 448 | 7 / 448 | 7 / 448 | 7 / 448 |
+| Point | Common evidence | meent | torcwa | grcwa | spectra | Lumerical |
+| --- | --- | --- | --- | --- | --- | --- |
+| 0 | Full | 7 / 448 | 7 / 448 | 7 / 448 | 7 / 448 | 7 / 448 |
+| 1 | Full | 7 / 448 | 7 / 448 | 7 / 448 | 7 / 448 | 7 / 448 |
+| 2 | Full | 7 / 448 | 7 / 448 | 7 / 448 | 7 / 448 | 7 / 448 |
+| 3 | Full | 7 / 448 | 7 / 448 | 7 / 448 | 7 / 448 | 7 / 448 |
+| 4 | Full | 7 / 448 | 7 / 448 | 7 / 448 | 7 / 448 | 7 / 448 |
+| 5 | Full | 7 / 448 | 7 / 448 | 7 / 448 | 7 / 448 | 7 / 448 |
+| 6 | Full | 7 / 448 | 7 / 448 | 7 / 448 | 7 / 448 | 7 / 448 |
+| 7 | Full | 7 / 448 | 7 / 448 | 7 / 448 | 7 / 448 | 7 / 448 |
+| 8 | Full | 7 / 448 | 7 / 448 | 7 / 448 | 7 / 448 | 7 / 448 |
 
 | Point | Excitation |
 | --- | --- |
@@ -790,7 +860,7 @@ Certified settings at compared points (half-order / grid)
 | meent | 2/2 | 2 | 2/2 | 2 | 0.000179 | 0.000731 | 0.353 |
 | torcwa | 2/2 | 2 | 2/2 | 2 | 3.95e-07 | 0.000133 | 0.235 |
 | grcwa | 2/2 | 2 | 2/2 | 2 | 3.95e-07 | 0.000133 | 0.235 |
-| spectra | 待测试 / Pending testing | — | 待测试 / Pending testing | — | — | — | — |
+| spectra | 2/2 | 2 | 2/2 | 2 | 3.95e-07 | 0.000133 | 0.235 |
 
 <details>
 <summary>Settings, unresolved points and geometry</summary>
@@ -801,19 +871,21 @@ Certified settings at compared points (half-order / grid)
 | torcwa | native | 9 | 768 | 1 | 2 | 2 | — | — | — |
 | grcwa | native | 9 | 768 | 1 | 2 | 2 | — | — | — |
 | lumerical | 3D rectangular CAD | 9 | 768 | 1 | 2 | 2 | — | — | — |
+| spectra | native | 9 | 768 | 1 | 2 | 2 | — | — | — |
 
 | Solver vs Lumerical | Power point indices | Full point indices |
 | --- | --- | --- |
 | meent | 0, 1 | 0, 1 |
 | torcwa | 0, 1 | 0, 1 |
 | grcwa | 0, 1 | 0, 1 |
+| spectra | 0, 1 | 0, 1 |
 
 Certified settings at compared points (half-order / grid)
 
-| Point | Common evidence | Meent | torcwa | grcwa | Lumerical |
-| --- | --- | --- | --- | --- | --- |
-| 0 | Full | 9 / 768 | 9 / 768 | 9 / 768 | 9 / 768 |
-| 1 | Full | 9 / 768 | 9 / 768 | 9 / 768 | 9 / 768 |
+| Point | Common evidence | meent | torcwa | grcwa | spectra | Lumerical |
+| --- | --- | --- | --- | --- | --- | --- |
+| 0 | Full | 9 / 768 | 9 / 768 | 9 / 768 | 9 / 768 | 9 / 768 |
+| 1 | Full | 9 / 768 | 9 / 768 | 9 / 768 | 9 / 768 | 9 / 768 |
 
 | Point | Excitation |
 | --- | --- |
@@ -828,14 +900,14 @@ Certified settings at compared points (half-order / grid)
 
 | Group | Possible pairs | Power pairs | Power passes | Full pairs | Full passes |
 | --- | --- | --- | --- | --- | --- |
-| A | 81 | 81 | 81 | 81 | 81 |
-| B | 84 | 84 | 84 | 84 | 84 |
-| C | 75 | 75 | 75 | 75 | 75 |
+| A | 108 | 108 | 108 | 108 | 108 |
+| B | 112 | 112 | 112 | 112 | 112 |
+| C | 100 | 100 | 100 | 100 | 100 |
 
-Of 240 possible pairs, 240 qualify for power comparison and 240 qualify for the full comparison. 240 power pairs and 240 full pairs meet their agreement tolerances.
+Of 320 possible pairs in the recorded solver cohort, 320 qualify for power comparison and 320 qualify for the full comparison. 320 power pairs and 320 full pairs meet their agreement tolerances.
 
 Cases passing every comparison with their original solver modes are A01, A02, A03, A04, B01, B03, B04, B06, C01, C02, C03, C04, C05, C06.
 
-In class C, all four solvers qualify at 25/25 points for power and 25/25 points for power, complex amplitude, and phase together.
+In class C, the recorded solver cohort qualifies at 25/25 points for power and 25/25 points for power, complex amplitude, and phase together.
 
 Cases passing every comparison with the indicated Li adapters are B02, B05.

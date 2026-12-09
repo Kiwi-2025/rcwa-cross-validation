@@ -7,4 +7,4 @@
 - [B05](./B05/B05.ipynb) — Wire-grid polarizer
 - [B06](./B06/B06.ipynb) — Volume index grating
 
-SPECTRA-RCWA has been added to the case notebooks. **All SPECTRA-RCWA calculation results are 待测试 / Pending testing.** Existing results cover the original solver cohort; see the [integration notes](../../docs/spectra_rcwa.md).
+SPECTRA-RCWA GPU calculations and convergence checks are complete. All published SPECTRA points pass the Lumerical comparison; see the [GPU validation notes](../../docs/spectra_rcwa.md).

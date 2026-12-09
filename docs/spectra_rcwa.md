@@ -1,10 +1,12 @@
 # SPECTRA-RCWA integration
 
-**Calculation status: 待测试 / Pending testing for A01–A04, B01–B06 and C01–C06.**
-The adapter, CLI registration, study integration and notebook cells have been added.
-No solver runs, convergence studies, unit tests, timings or memory measurements were
-performed for this integration. Existing benchmark conclusions apply to meent,
-torcwa and grcwa against Lumerical, using the published settings.
+**GPU validation completed on 2026-12-09: 16 cases, 80/80 fully converged points and 80/80 passing comparisons against Lumerical.**
+
+Runs used SPECTRA-RCWA 1.6.2, Python 3.11.18, PyTorch 2.8.0+cu126 and CUDA 12.6 on an NVIDIA GeForce RTX 3090 under Linux. Calculations used complex128 with TF32 disabled. All 45 repository tests passed after adding Li-operator, grid-policy and publication checks.
+
+The original meent, torcwa, grcwa and Lumerical samples are preserved. SPECTRA was compared with their published Lumerical reference rather than a new Lumerical run on the server. All 320 comparisons in the combined cohort pass. The largest SPECTRA differences are 1.27e-5 in power, 1.54e-4 in complex amplitude and 0.235 degrees in eligible phase.
+
+B02 and B05 use upstream Li factorization in the primary rows, with two successive Fourier and grid checks. Their original Laurent runs did not meet all refinement targets at the tested limits; these results remain under `native_solvers.spectra`. B04's first three points received additional Fourier and slice checks, including a 96/128/192-slice bracket at 620 nm. No acceptance threshold was relaxed.
 
 ## Dependency and device
 
@@ -28,7 +30,7 @@ torcwa's `device`. CUDA execution selects the requested device for the call.
 - Precision: complex128, TF32 disabled during the call and restored afterwards.
   The adapter uses torch algebra without requesting MAGMA or the complex64 kernels.
 - Propagation: upstream's eigendecomposition-free `entire` route, with
-  `cos_degree=8` and `cos_theta=1.0`. Numerical accuracy remains unverified.
+  `cos_degree=8` and `cos_theta=1.0`. The published GPU study verifies this configuration at the recorded points.
 - Materials: all case permittivities are preserved in convolution matrices;
   homogeneous layers use `uniform_block`. This includes absorbing films, sliced
   trapezoids, sinusoidal index samples and layers with different material pairs.
@@ -53,28 +55,27 @@ torcwa's `device`. CUDA execution selects the requested device for the call.
   before `result_from_xy` supplies the common output basis and power normalization.
   The reference planes are the top and bottom of the physical stack.
 
-## Commands for later validation
+## Reproduce the GPU study on Linux
 
-These commands are provided for a future run; they were **not executed** for this
-integration. Start with planar and convention checks before expensive refinements.
+Keep the original `results/benchmark.json` as the reference cohort. A licensed Lumerical installation is not needed to add independently converged SPECTRA results to that existing dataset.
 
-```powershell
-& .\.venv\Scripts\python.exe -m pytest tests/test_spectra.py -q
-& .\.venv\Scripts\rcwa-cv.exe run A/A01 --solvers spectra --representative
-& .\.venv\Scripts\rcwa-cv.exe converge B/B01 --solvers spectra,lumerical --representative
-& .\.venv\Scripts\python.exe -m rcwa_cv.validation.study --group C --solver spectra
-& .\.venv\Scripts\rcwa-cv.exe benchmark
+```bash
+uv venv --python 3.11
+uv pip install --python .venv/bin/python -e '.[cuda,spectra,dev]' --torch-backend cu126
+source .venv/bin/activate
+export CUDA_VISIBLE_DEVICES=0 RCWA_SPECTRA_DEVICE=cuda:0 MPLBACKEND=Agg
+python -m pytest -q
+for group in A C B; do
+  python -m rcwa_cv.validation.study --group "$group" --solver spectra --cache .runs/spectra-study
+done
+python -m rcwa_cv.validation.b_followup --solver spectra --cache .runs/spectra-followup
+python -m rcwa_cv.validation.spectra_publish --cache .runs/spectra-study --followup-cache .runs/spectra-followup
 ```
 
-`run`/`converge` write local `.runs/` artifacts. A quick run is not periodic
-convergence evidence. `benchmark` includes all registered solvers and requires
-their dependencies plus licensed Lumerical. Historical B evidence is not reused
-as a complete solver cohort when it lacks SPECTRA-RCWA.
+The B study filters its grid sequence so every independent order/grid combination satisfies `grid >= 4 * max(order_sequence) + 1`. Publication validates case definitions, point coordinates, CUDA precision and software versions before merging. It preserves the historical cohort and retains native rows when Li follow-ups replace primary rows. Case C then requires convergence from all five recorded solvers at the same observable level.
 
-Published data keep the original solver samples intact. Missing frameworks are
-listed under `pending_solvers` in `results/benchmark.json`, with `results: null`.
-Report and notebook tables label them **待测试 / Pending testing**; they contribute
-no numerical metrics or existing coverage counts. Class C retains its recorded
-joint solver cohort until SPECTRA-RCWA samples are published, then includes it in
-the joint convergence gate. Notebook Run All skips its untested sweep without
-importing the optional runtime. Run a study explicitly to establish new evidence.
+`benchmark` remains the full local recomputation workflow, including licensed Lumerical. A quick run is an execution check and supplies no periodic convergence certificate. Notebook Run All now reruns the published SPECTRA settings, with the recorded numerical mode at each eligible point.
+
+## Timing and memory
+
+Samples store wall time for individual settings; this is not the total cost of searching for convergence. GPU peak allocated memory is stored where measured, including A/C samples and the new B follow-up samples. Historical native B samples without this measurement are not assigned inferred memory values. SPECTRA and the original cohort ran on different hardware and CUDA builds, so the report makes no cross-solver speed claim.

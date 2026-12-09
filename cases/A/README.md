@@ -5,4 +5,4 @@
 - [A03](./A03/A03.ipynb) — DBR mirror
 - [A04](./A04/A04.ipynb) — Absorbing metal film
 
-SPECTRA-RCWA has been added to the case notebooks. **All SPECTRA-RCWA calculation results are 待测试 / Pending testing.** Existing results cover the original solver cohort; see the [integration notes](../../docs/spectra_rcwa.md).
+SPECTRA-RCWA GPU calculations and convergence checks are complete. All published SPECTRA points pass the Lumerical comparison; see the [GPU validation notes](../../docs/spectra_rcwa.md).

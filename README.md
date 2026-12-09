@@ -10,7 +10,7 @@ Since personal laptop have limited memory and GPU resources, more cases are want
 
 ## SPECTRA-RCWA
 
-The optional `spectra` solver is available through the CLI, convergence study and all 16 case notebooks. It uses `spectra-rcwa==1.6.2` and runs on CPU or CUDA in complex128. See the [integration notes](docs/spectra_rcwa.md) for numerical conventions and configuration.
+The optional `spectra` solver is available through the CLI, convergence study and all 16 case notebooks. It uses `spectra-rcwa==1.6.2` and runs on CPU or CUDA in complex128. GPU validation is complete for all 16 cases and 80 points, with all eligible power, complex-amplitude and phase comparisons passing. See the [validation notes](docs/spectra_rcwa.md) for numerical conventions and reproduction commands.
 
 ```powershell
 uv pip install --python .venv\Scripts\python.exe -e '.[spectra]'
@@ -53,7 +53,7 @@ The 16 cases span planar films, one-dimensional gratings, and two-dimensional pe
 | meent | 0.13.2 |
 | grcwa | 0.1.2 |
 | torcwa | 0.1.4.2 |
-| SPECTRA-RCWA | 1.6.2 (integration target) |
+| SPECTRA-RCWA | 1.6.2 |
 | torch | 2.8.0+cu128 |
 | jupyterlab | 4.6.6 |
 | ipykernel | 7.4.0 |
@@ -63,6 +63,8 @@ The 16 cases span planar films, one-dimensional gratings, and two-dimensional pe
 | Lumerical build | 8.34.4175 |
 | Ansys | 2025 R2 |
 | OS | Windows 11 (build 22621) |
+
+SPECTRA-RCWA was validated separately on Linux with Python 3.11.18, PyTorch 2.8.0+cu126, CUDA 12.6 and an NVIDIA RTX 3090. The historical solver cohort above retains its original environment. Measurements from these different machines do not establish a performance ranking.
 
 ## Run the benchmark
 
@@ -122,4 +124,4 @@ The project's original benchmark materials, including the reports, case models, 
 - [grcwa](https://github.com/weiliangjinca/grcwa) — A Python RCWA implementation with automatic differentiation for optimizing periodic photonic structures.
 - [SPECTRA-RCWA](https://github.com/hyoseokp/SPECTRA-RCWA) — A PyTorch RCWA solver that propagates fields without eigendecomposition, with GPU batching and adjoint gradients for periodic layered structures.
 
-Testing of SPECTRA-RCWA in this benchmark has not yet been completed; the published results and conclusions currently cover meent, torcwa, and grcwa against Lumerical RCWA.
+The published cohort includes all four open-source solvers. All 320 paired power and full-field comparisons pass. B02 and B05 use the indicated Li modes; their native-mode convergence limits remain in the dataset and report.

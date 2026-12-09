@@ -23,14 +23,20 @@ MAGNITUDE = 2.5e-4
 PHASE = 0.25
 
 
-def refinement_plan(case_id):
+def refinement_plan(case_id, solver=None):
     if case_id == "B06":
-        return {"order": (4, 8, 12, 18, 27), "grid": (64, 128, 256, 512, 1024)}
-    if case_id == "B04":
+        plan = {"order": (4, 8, 12, 18, 27), "grid": (64, 128, 256, 512, 1024)}
+    elif case_id == "B04":
         orders = (8, 16, 24, 36, 54, 81, 108)
-        return {"order": orders, "grid": (2560, 5120, 10240), "slices": (8, 16, 32, 64, 128)}
-    orders = (8, 16, 24, 36, 54, 81, 120, 168, 224, 288)
-    return {"order": orders, "grid": (1024, 2048, 4096, 8192, 16384)}
+        plan = {"order": orders, "grid": (2560, 5120, 10240), "slices": (8, 16, 32, 64, 128)}
+    else:
+        orders = (8, 16, 24, 36, 54, 81, 120, 168, 224, 288)
+        plan = {"order": orders, "grid": (1024, 2048, 4096, 8192, 16384)}
+    if solver == "spectra":
+        # Keep every independent order/grid combination valid for the adapter.
+        minimum = 4 * max(plan["order"]) + 1
+        plan["grid"] = tuple(grid for grid in plan["grid"] if grid >= minimum)
+    return plan
 
 
 def power_converged(delta):
@@ -173,6 +179,8 @@ def solve_point(backend, spec, variant, point, settings, fdtd, *, li=False):
         "settings": asdict(settings), "fourier_bounds": [settings.order, 0], "wall_seconds": perf_counter() - start,
         "numerical_mode": result.metadata.get("numerical_mode", "native"),
         "phase_mesh_samples": result.metadata.get("phase_mesh_samples"), "physics": physics,
+        **{key: result.metadata[key] for key in ("peak_allocated_bytes", "compute_seconds")
+           if key in result.metadata},
         **optical_data(result),
     }
 
@@ -256,7 +264,7 @@ def run_cases(cache, solver, selected, point_indices=None):
             spec = load_case(path)
             case_id = spec["id"]
             cache_case(cache, spec)
-            plan = refinement_plan(case_id)
+            plan = refinement_plan(case_id, solver)
             upper_axes = ()
             if case_id == "B04" and solver != "meent":
                 upper_axes = ("order", "slices")

@@ -7,4 +7,4 @@
 - [C05](./C05/C05.ipynb) — Shifted dielectric bilayer
 - [C06](./C06/C06.ipynb) — First-order dielectric grating
 
-SPECTRA-RCWA has been added to the case notebooks. **All SPECTRA-RCWA calculation results are 待测试 / Pending testing.** Existing results cover the original solver cohort; see the [integration notes](../../docs/spectra_rcwa.md).
+SPECTRA-RCWA GPU calculations and convergence checks are complete. All published SPECTRA points pass the Lumerical comparison; see the [GPU validation notes](../../docs/spectra_rcwa.md).

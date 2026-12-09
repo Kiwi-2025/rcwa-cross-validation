@@ -228,14 +228,15 @@ def agreement_figure(records):
                 if worst is not None:
                     tolerance = .5 if metric == "phase_deg" else comparison_tolerance(record["case"])
                     x.append(max(worst / tolerance, 1e-12))
-                    y.append(j + (i - 1) * .2)
+                    y.append(j + (i - (len(OPEN_SOLVERS) - 1) / 2) * .2)
             if x:
                 axis.scatter(x, y, s=25, label=solver)
         axis.axvline(1, color="#804437", linestyle="--", linewidth=1)
         axis.set(xscale="log", xlabel="Maximum difference / tolerance", title=title,
                  ylim=(len(records) - .5, -.5), yticks=range(len(records)), yticklabels=labels)
         axis.grid(axis="y", alpha=.2)
-    figure.axes[-1].legend(loc="lower left", fontsize=8)
+    handles, legend_labels = figure.axes[-1].get_legend_handles_labels()
+    figure.legend(handles, legend_labels, loc="outside upper center", ncol=len(OPEN_SOLVERS), fontsize=9)
     figure.savefig(ROOT / "results/figures/convergence-agreement.png", dpi=155)
 
 
@@ -443,6 +444,39 @@ def report_text(dataset):
     if any(record.get("joint_convergence") for record in records):
         notes.insert(3, "Class C requires the recorded solver cohort to certify the same observables at a point. "
                      "Its comparisons against Lumerical are admitted together. Untested additions are listed separately.")
+    if "spectra" in dataset.get("validation_runs", {}):
+        run = dataset["validation_runs"]["spectra"]
+        rows = [row for record in records for row in record["comparisons"].get("spectra", [])]
+        power, power_pass, full, full_pass, delta_power, amplitude, phase = pair_summary(rows)
+        costs = []
+        for record in records:
+            samples = [row["sample"] for row in record["solvers"]["spectra"]]
+            seconds = [sample["wall_seconds"] for sample in samples]
+            peaks = [sample["peak_allocated_bytes"] for sample in samples if "peak_allocated_bytes" in sample]
+            costs.append((record["case"], len(samples), f"{sum(seconds):.3f}", f"{max(seconds):.3f}",
+                          f"{max(peaks) / 2**20:.1f}" if peaks else "—", f"{len(peaks)}/{len(samples)}"))
+        notes += [
+            "## SPECTRA-RCWA GPU validation",
+            f"SPECTRA-RCWA {run['version']} was evaluated in complex128 on {run['gpu']}, "
+            f"using Python {run['python']}, PyTorch {run['torch']} and CUDA {run['cuda']}. "
+            f"All {total} excitation points have recorded GPU calculations. "
+            f"{power_pass}/{power} eligible power pairs and {full_pass}/{full} eligible full pairs "
+            "agree with the existing independently converged Lumerical samples.",
+            markdown_table(("Max power difference", "Max complex-amplitude difference", "Max phase difference (deg)"),
+                           [(pretty(delta_power), pretty(amplitude), pretty(phase))]),
+            "The primary B02 and B05 SPECTRA rows use its upstream Li factorization; the original "
+            "Laurent results and their refinement limits remain in the dataset and default-mode tables. "
+            "B04 receives additional Fourier and slice checks. SPECTRA's B refinement grids satisfy "
+            "grid >= 4 * maximum half-order + 1 for every independent order/grid combination. "
+            "Acceptance tolerances are unchanged. The historical meent, torcwa, grcwa and Lumerical "
+            "samples are preserved; Lumerical was not rerun on the GPU server.",
+            "Recorded wall times belong to individual sampled settings, not complete convergence searches. "
+            "Peak allocated GPU memory is retained where measured. The original cohort and SPECTRA "
+            "used different hardware and CUDA builds, so these measurements do not establish a speed ranking.",
+            markdown_table(("Case", "Final samples", "Sum final-sample wall time (s)",
+                            "Max final-sample wall time (s)", "Max measured GPU allocation (MiB)",
+                            "Samples with memory measurement"), costs),
+        ]
     pending = [(record["case"], name, "待测试 / Pending testing")
                for record in records for name in pending_solvers(record)]
     if pending:
@@ -473,7 +507,8 @@ def report_text(dataset):
             "C06 refines the x and y orders separately. Each checked setting must pass the "
             "energy, passivity, order-sum, and power normalization checks to 1e-6."
         )
-    notes[-2:-2] = followup_method
+    software_index = notes.index("## Software")
+    notes[software_index:software_index] = followup_method
     outside = [(record["case"], name, row["point"],
                 pretty(row["power"]) if not row["power_pass"] else "—",
                 pretty(row.get("amplitude")), pretty(row.get("phase_deg")))

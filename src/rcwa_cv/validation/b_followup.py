@@ -58,7 +58,7 @@ def run(solver, selected, indices, cache):
         for case_id in selected:
             spec = load_case(catalog(case_id)[0])
             cache_case(cache, spec)
-            li = case_id in ("B02", "B05") and solver in ("grcwa", "torcwa")
+            li = case_id in ("B02", "B05") and solver in ("grcwa", "torcwa", "spectra")
             for i, (variant, point) in enumerate(points(spec, "quick")):
                 if indices is not None and i not in indices:
                     continue
