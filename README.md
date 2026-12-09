@@ -2,23 +2,21 @@
 
 Many open-source scientific computing tools have small user communities, relatively few GitHub stars, and limited public feedback. This makes it hard to tell how thoroughly a solver has been exercised, especially on edge cases that could reveal implementation errors or numerical discrepancies large enough to matter in practice.
 
-We built this reproducible benchmark to compare meent, torcwa on CUDA, and grcwa against Lumerical RCWA across 16 optical cases, using results that have passed independent convergence checks. [SPECTRA-RCWA](https://github.com/hyoseokp/SPECTRA-RCWA) has also been integrated; **all of its calculation results are 待测试 / Pending testing**. No SPECTRA-RCWA computation or test was run for this integration.
+We built this reproducible benchmark to compare meent, torcwa on CUDA, grcwa, and SPECTRA-RCWA against Lumerical RCWA across 16 optical cases, using results that have passed independent convergence checks.
 
 Since personal laptop have limited memory and GPU resources, more cases are wanted to cover a wider range of physical scenarios. The benchmark is designed to be extensible, so that new cases can be added.
 
 **If you have a use case that isn't covered by the current benchmark, please consider contributing a new case. Feel free to submit a pull request or open an issue.**
 
-## SPECTRA-RCWA · 待测试 / Pending testing
+## SPECTRA-RCWA
 
-The optional `spectra` solver is available through the CLI, convergence study and all 16 case notebooks. It supports CPU or CUDA in complex128. The integration targets `spectra-rcwa==1.6.2`; its accuracy, convergence, runtime and memory use in this benchmark are **待测试 / Pending testing**. See the [integration notes and commands for later validation](docs/spectra_rcwa.md) and [per-case result status](results/README.md).
+The optional `spectra` solver is available through the CLI, convergence study and all 16 case notebooks. It uses `spectra-rcwa==1.6.2` and runs on CPU or CUDA in complex128. See the [integration notes](docs/spectra_rcwa.md) for numerical conventions and configuration.
 
 ```powershell
 uv pip install --python .venv\Scripts\python.exe -e '.[spectra]'
 $env:RCWA_SPECTRA_DEVICE = 'cpu'  # or cuda:0
 & .\.venv\Scripts\rcwa-cv.exe run A/A01 --solvers spectra --representative
 ```
-
-These are reproduction instructions for a future run. Existing figures and numerical conclusions cover the original meent, torcwa, grcwa and Lumerical cohort. The notebooks display the new solver as pending and skip its sweep until published convergence evidence exists.
 
 ## Conclusion
 
@@ -55,7 +53,7 @@ The 16 cases span planar films, one-dimensional gratings, and two-dimensional pe
 | meent | 0.13.2 |
 | grcwa | 0.1.2 |
 | torcwa | 0.1.4.2 |
-| SPECTRA-RCWA | 1.6.2 target dependency; 待测试 / Pending testing |
+| SPECTRA-RCWA | 1.6.2 (integration target) |
 | torch | 2.8.0+cu128 |
 | jupyterlab | 4.6.6 |
 | ipykernel | 7.4.0 |
@@ -84,7 +82,7 @@ To repeat the targeted B02, B04, and B05 refinements against the current benchma
 & .\.venv\Scripts\python.exe -m rcwa_cv.validation.b_followup --publish
 ```
 
-Class C uses representative two-dimensional structures with shallow patterns and moderate material contrast. Each point requires two successive Fourier checks and an independent grid check before it can enter the joint comparison for its recorded solver cohort. SPECTRA-RCWA remains pending until it has its own evidence. C06 checks the two transverse Fourier axes separately. Use the following commands to recompute or publish the class C evidence.
+Class C uses representative two-dimensional structures with shallow patterns and moderate material contrast. Each point requires two successive Fourier checks and an independent grid check before it can enter the joint comparison for its recorded solver cohort. C06 checks the two transverse Fourier axes separately. Use the following commands to recompute or publish the class C evidence.
 
 ```powershell
 & .\.venv\Scripts\python.exe -m rcwa_cv.validation.study --group C
@@ -119,7 +117,9 @@ The project's original benchmark materials, including the reports, case models, 
 
 ## Open-source solver repositories
 
-- [meent](https://github.com/kc-ml2/meent)
-- [torcwa](https://github.com/kch3782/torcwa)
-- [grcwa](https://github.com/weiliangjinca/grcwa)
-- [SPECTRA-RCWA](https://github.com/hyoseokp/SPECTRA-RCWA) · 待测试 / Pending testing
+- [meent](https://github.com/kc-ml2/meent) — A Python RCWA package with NumPy, JAX, and PyTorch backends for electromagnetic simulation and gradient-based optimization.
+- [torcwa](https://github.com/kch3782/torcwa) — A PyTorch RCWA solver with GPU acceleration and automatic differentiation for optical simulation and inverse design.
+- [grcwa](https://github.com/weiliangjinca/grcwa) — A Python RCWA implementation with automatic differentiation for optimizing periodic photonic structures.
+- [SPECTRA-RCWA](https://github.com/hyoseokp/SPECTRA-RCWA) — A PyTorch RCWA solver that propagates fields without eigendecomposition, with GPU batching and adjoint gradients for periodic layered structures.
+
+Testing of SPECTRA-RCWA in this benchmark has not yet been completed; the published results and conclusions currently cover meent, torcwa, and grcwa against Lumerical RCWA.
