@@ -1,0 +1,89 @@
+{
+  "created_utc": "2026-12-10T07:16:30.177357+00:00",
+  "host": "Linux-5.15.0-128-generic-x86_64-with-glibc2.35",
+  "scope": "torcwa GPU versus grcwa CPU, matched native Laurent operator, nominal internal E/H probes",
+  "tolerance_relative": 1e-06,
+  "cases": [
+    {
+      "case": "A02",
+      "errors": {
+        "relative_E_all": 2.2752801345137477e-16,
+        "relative_E_bulk": 2.2752801345137477e-16,
+        "relative_E_boundary_band": null,
+        "relative_H_all": 2.0066084663096545e-16,
+        "relative_H_bulk": 2.0066084663096545e-16,
+        "relative_H_boundary_band": null
+      },
+      "status": "PASS"
+    },
+    {
+      "case": "A04",
+      "errors": {
+        "relative_E_all": 3.0220561995510014e-16,
+        "relative_E_bulk": 3.0220561995510014e-16,
+        "relative_E_boundary_band": null,
+        "relative_H_all": 2.4346132891668673e-16,
+        "relative_H_bulk": 2.4346132891668673e-16,
+        "relative_H_boundary_band": null
+      },
+      "status": "PASS"
+    },
+    {
+      "case": "B01",
+      "errors": {
+        "relative_E_all": 3.489453985839594e-14,
+        "relative_E_bulk": 3.680803402796622e-14,
+        "relative_E_boundary_band": 2.7237850560269823e-14,
+        "relative_H_all": 2.521164327596206e-14,
+        "relative_H_bulk": 2.41492025618429e-14,
+        "relative_H_boundary_band": 3.241738705849502e-14
+      },
+      "status": "PASS"
+    },
+    {
+      "case": "B05",
+      "errors": {
+        "relative_E_all": 7.083778927649004e-13,
+        "relative_E_bulk": 7.080909334369546e-13,
+        "relative_E_boundary_band": 7.129096717040356e-13,
+        "relative_H_all": 1.8091455386504393e-13,
+        "relative_H_bulk": 1.8632827599057924e-13,
+        "relative_H_boundary_band": 1.612297276320792e-13
+      },
+      "status": "PASS"
+    },
+    {
+      "case": "C01",
+      "errors": {
+        "relative_E_all": 5.142696465670679e-14,
+        "relative_E_bulk": 5.1091157401594004e-14,
+        "relative_E_boundary_band": 5.42251069130119e-14,
+        "relative_H_all": 1.3862708796470944e-14,
+        "relative_H_bulk": 1.3916501126424759e-14,
+        "relative_H_boundary_band": 1.3384235364748777e-14
+      },
+      "status": "PASS"
+    },
+    {
+      "case": "C05",
+      "errors": {
+        "relative_E_all": 4.45471018274277e-14,
+        "relative_E_bulk": 4.4944917865767227e-14,
+        "relative_E_boundary_band": 3.981856436571791e-14,
+        "relative_H_all": 1.989013535486606e-14,
+        "relative_H_bulk": 1.990042386027559e-14,
+        "relative_H_boundary_band": 1.9785518440597908e-14
+      },
+      "status": "PASS"
+    }
+  ],
+  "software": {
+    "torcwa": "0.1.4.2",
+    "torch": "2.8.0+cu126",
+    "cuda": "12.6",
+    "gpu": "NVIDIA GeForce RTX 3090",
+    "device": "cuda:0",
+    "precision": "complex128",
+    "tf32": false
+  }
+}

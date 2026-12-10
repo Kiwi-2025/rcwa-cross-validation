@@ -1,0 +1,35 @@
+{
+  "created_utc": "2026-12-10T07:17:24.736339+00:00",
+  "host": "rcwa-cross-validation",
+  "platform": "Linux-5.15.0-128-generic-x86_64-with-glibc2.35",
+  "test_command": "python -m pytest -q",
+  "tests": 52,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "study_exit": 0,
+  "source_sha256": {
+    "src/rcwa_cv/validation/nearfield.py": "560a824829a4f3c15d27543c03a6db54b50f4bea2b8c2a3f93e7ec241eaf4dd6",
+    "src/rcwa_cv/validation/nearfield_cross.py": "621d18cbeace58bf0584b4098d981de6e83941b14858a23d7f144a095ec51fc6",
+    "tests/test_nearfield.py": "8fb11593efa74255c95b023c995470cc41a20940c17f0c2e671257f773d9d976"
+  },
+  "artifact_sha256": {
+    "A02-fields.npz": "0629baaba87e0d5d64d2950f0ca919d127a87e56e0a30ce0315cd1a278bc2ba0",
+    "A02-torcwa-fields.npz": "63ba14deaa97a535ab2429203671cf3d2c17d28b5bf8d7385f06057953acb46e",
+    "A04-fields.npz": "ca21dddd1c5d37a9477a0534dc13553bba49fbdae20dec9cca289ed9263e4949",
+    "A04-torcwa-fields.npz": "75611208dea96ccaf77eea9136d04331f3149fe99a452a7783f2273e0357ae28",
+    "B01-fields.npz": "ee8f4e40ac34bb4f45b497ceab09788888e1a6fd75f916b867c9e40068c4023d",
+    "B01-torcwa-fields.npz": "100edb48eb8d5141871bf9e330a0951c2ca58f45746f22b0e252cffa614e415d",
+    "B05-fields.npz": "6fe5c1f6167d0bf0f2d2a0d39caab05a505b3816e0f2f6b2ada71e5eca9a1534",
+    "B05-torcwa-fields.npz": "462723ab31c781dbe5c3c9645954dcc0b340513f6e5940c02581231626092a2a",
+    "C01-fields.npz": "a0d53af1b6c1696e6ceeb69100d9ac59dc854359a9f719d34869572ad16bde97",
+    "C01-torcwa-fields.npz": "4e300cef50b4f7235d0d4d1495c471882d86cb35b8f61180c2969eef4a3a5cb8",
+    "C05-fields.npz": "94508634ba8bfea14cc6521b20d86656f344a7c99c11575b8d03999371de37fc",
+    "C05-torcwa-fields.npz": "c72cc5b224bbf997365703a8eec22bcdaab4c5704b76f2208cb23cae6aacfc30",
+    "CROSS_FRAMEWORK.md": "e6119d9747f41763a8a8cdd23ff7dc56b9f1d0ace4d13b2f0ad73cd992d74440",
+    "README.md": "3c693d44a22e1b18a56aa44b780120b84576172e4edfd2d9d1dc5a7ebe705890",
+    "convergence.png": "186c886ab55077e0e59b10df65711626ab2282ce1e0e5424f89fa47926d7281b",
+    "cross-framework.json": "41c33ddfffc3e4050a6cdafef87f61004e009d5add0addd80819922445218c9a",
+    "study.json": "b44a7459319fad3b78d9d34ab3da01eda47908fe9a21ee4be1ea39c6c41d76ff"
+  }
+}

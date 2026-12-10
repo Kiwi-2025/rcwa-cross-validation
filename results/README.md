@@ -1,5 +1,10 @@
 # Numerical results
 
+The [near-field pilot](nearfield/README.md) provides a separate server dataset
+for internal E/H, horizontal interface residuals and independent volume absorption,
+with a [grcwa CPU versus torcwa GPU comparison](nearfield/CROSS_FRAMEWORK.md).
+It includes unresolved refinements and does not change the far-field certification.
+
 [benchmark.json](benchmark.json) contains the original meent, torcwa, grcwa and Lumerical samples together with SPECTRA-RCWA GPU evidence for all 16 cases and 80 points. All 320 paired power and full comparisons pass the recorded tolerances.
 
 SPECTRA-RCWA 1.6.2 runs used an RTX 3090, complex128, PyTorch 2.8.0+cu126 and CUDA 12.6. The original solver cohort and its environment are preserved. `validation_runs.spectra` records the separate GPU environment. Each sample retains settings, convergence checks, optical outputs and wall time; GPU memory is included where measured.
