@@ -13,22 +13,45 @@ from ..case_loader import ROOT, catalog, load_case, resolve
 from ..models import SolverSettings
 from ..storage import read_json, write_json
 from .nearfield import evaluate, field_changes
+from .nearfield_cache import scattering_cache
 
 
 PLANS = {
     "B01": {"orders": [16, 24, 32, 48, 64, 96, 128], "grid": 4096, "xy": 2048, "nz": 64},
     "B05": {"orders": [16, 24, 32, 48, 64, 96, 128, 192, 256, 384, 512], "grid": 8192, "xy": 4096, "nz": 128},
-    "C01": {"orders": [5, 7, 9, 11, 13, 15], "grid": 768, "xy": 768, "nz": 48},
-    "C05": {"orders": [5, 7, 9, 11, 13, 15], "grid": 768, "xy": 768, "nz": 48},
+    "C01": {"orders": [5, 7, 9, 11, 13, 15, 17, 19, 21], "grid": 768, "xy": 768, "nz": 48},
+    "C05": {"orders": [5, 7, 9, 11, 13, 15, 17, 19, 21], "grid": 768, "xy": 768, "nz": 48},
 }
 
 
-def run(name, output):
+def same_measurement(left, right):
+    """Allow a longer order ladder to reuse identical physical measurements."""
+    keys = ("case_definition", "settings", "xy", "nz")
+    if any(left.get(k) != right.get(k) for k in keys):
+        return False
+    if left.get("numerical_mode", "native Laurent") != right.get("numerical_mode", "native Laurent"):
+        return False
+    for name in ("nearfield.py", "nearfield_li.py"):
+        if left["code_sha256"].get(name) != right["code_sha256"].get(name):
+            return False
+    return True
+
+
+def run(name, output, *, li=False):
     output.mkdir(parents=True, exist_ok=True)
     spec, plan = load_case(catalog(name)[0]), PLANS[name]
+    evaluator = evaluate
+    source_files = [Path(__file__), Path(__file__).with_name("nearfield.py"), Path(__file__).with_name("nearfield_cache.py")]
+    if li:
+        if name not in ("B01", "B05"):
+            raise ValueError("Li reconstruction applies only to the 1D cases.")
+        from .nearfield_li import evaluate_li
+        evaluator = evaluate_li
+        plan = dict(plan, orders=[16, 24, 32, 48, 64, 96, 128, 192, 256, 384, 512, 768, 1024], grid=8192, xy=8192, nz=128)
+        source_files.append(Path(__file__).with_name("nearfield_li.py"))
     signature = {"case_definition": spec, "plan": plan,
                  "code_sha256": {p.name: sha256(p.read_bytes()).hexdigest()
-                                  for p in (Path(__file__), Path(__file__).with_name("nearfield.py"))}}
+                                  for p in source_files}, "numerical_mode": "Li with continuous-Dx reconstruction" if li else "native Laurent"}
     record = {**signature, "case": name, "host": platform.platform(),
               "created_utc": datetime.now(timezone.utc).isoformat(), "status": "RUNNING", "order_steps": []}
 
@@ -37,13 +60,14 @@ def run(name, output):
         identity = {**signature, "settings": asdict(settings), "xy": xy, "nz": nz}
         if json_path.exists() and array_path.exists():
             saved = read_json(json_path)
-            if saved["identity"] != identity:
+            if not same_measurement(saved["identity"], identity):
                 raise ValueError(f"Changed cache identity: {json_path}; choose a new output directory.")
             with np.load(array_path) as f:
                 return saved["measurement"], f["fields"], f["mask"]
         print(name, label, asdict(settings), xy, nz, flush=True)
         case = resolve(spec, "nominal", {}, settings)
-        entry, fields, mask = evaluate(case, settings, field_grid=xy, z_nodes=nz, absorption_method="fft_quadrature")
+        with scattering_cache():
+            entry, fields, mask = evaluator(case, settings, field_grid=xy, z_nodes=nz, absorption_method="fft_quadrature")
         np.savez_compressed(array_path, fields=fields, mask=mask)
         write_json(json_path, {"identity": identity, "measurement": entry})
         print(name, label, "absorption_error", max(p["absorption_error"] for p in entry["polarizations"]), flush=True)
@@ -95,9 +119,10 @@ def main():
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("--case", choices=PLANS, required=True)
     parser.add_argument("--output", type=Path, default=ROOT/".runs/nearfield-followup")
+    parser.add_argument("--li", action="store_true", help="Use the separate 1D Li/continuous-Dx mode.")
     args = parser.parse_args()
     with threadpool_limits(limits=1):
-        run(args.case, args.output)
+        run(args.case, args.output, li=args.li)
 
 
 if __name__ == "__main__":
