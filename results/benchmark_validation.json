@@ -1,0 +1,87 @@
+{
+  "created_utc": "2026-12-10T08:24:11.350564+00:00",
+  "host": "Linux-5.15.0-128-generic-x86_64-with-glibc2.35",
+  "mode": "Published-evidence assembly; no RCWA solver runs",
+  "far_field_preserved": true,
+  "tests": {
+    "tests": 63,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "source_sha256": {
+    "src/rcwa_cv/reporting/nearfield.py": "1187fae5743411fe1e5c4bc119f1a9f2b6622ca5b9a2e601f09a0e6657228d75",
+    "src/rcwa_cv/reporting/benchmark.py": "8295f3a88d4125940234216ab4b1e2f5d242ed7f4d8bbf1e3d51c442ae5c634c",
+    "src/rcwa_cv/validation/benchmark.py": "8db2b875621c1aed1f63699ce1f47f942723c9464bae21a27b35a65c5a59b5b7",
+    "src/rcwa_cv/cli.py": "fd17744f5985246060c5ceba212b8322f030ad6dc343e00367c73de57a4618bc",
+    "src/rcwa_cv/notebook.py": "ed0d7ca33ce132445c31204b82fa0132a23398e59bda1ca3ba162559bc7d522c",
+    "src/rcwa_cv/validation/nearfield_publish.py": "eb48b8f454c7712555ed75b132bbf515636549632fc25ea33667f4de0abc1108",
+    "src/rcwa_cv/validation/nearfield_followup_cross.py": "651ff1147097add24e09054edab608b5b239a922cad510f9bfba293216d1ff5a",
+    "tests/test_benchmark_domains.py": "28669d3f6fc9eca02857357084514f80e7345284d63a1c0011b275c10db5bf03"
+  },
+  "artifact_sha256": {
+    "results/benchmark.json": "995112f9ac4d2017cebe53692a031b29e4525d85ca556d95584b6afb6babaddd",
+    "BENCHMARK_REPORT.md": "0bb761955de9b883da31bfe5af7808e6b2354bdab058206ae53ebb03b41d6e14",
+    "results/figures/class-c-responses.png": "944a3220176dade012fbea5d4228c7dfa976c1943b830579dfdd2c031075f874",
+    "results/figures/convergence-agreement.png": "bf1a1d34912e9debe400b635aa0af228369cf5c70b4acc1a96c590ce7454c2b5",
+    "results/figures/convergence-coverage.png": "2272df3d086a1192eb71d99a56073c860b8bfaabdbd2dc77106f055dd360e269",
+    "results/figures/C06/geometry.png": "a7993ff31e89e9865a60ddd6cb8f11b513fa3ac49a5db69cd9f23899a48612c3",
+    "results/figures/B02/geometry.png": "3840f5b9f19a92e0a93e5855d262a75ecb4182d3ccacb658c8ac49d0a077cbf9",
+    "results/figures/A02/geometry.png": "6e25a78e503bcae59646d3b1801ec06309eff261389f4f6b118acc0754b507b7",
+    "results/figures/C01/geometry.png": "45179c33f8c712400b7b059c0287c6743f14b654e66640998c4cac49834c5074",
+    "results/figures/A01/geometry.png": "36ad5313db436014b76931eacd8ac0ba58796e727d7786b8b114f3fe9b2ee46b",
+    "results/figures/C03/geometry.png": "874f8bdcb2c2a9e497a1d7dba60b46dd711459a08abddad2d788eecea7cf2b2c",
+    "results/figures/A04/geometry.png": "2da8ed9587360f38a387950735c386b864b47576d38997b7a77f0a50d1eeed23",
+    "results/figures/C04/geometry.png": "0e6b3c671958426c43b88b8b212a51ebc5f7c9294e217a238f9b07858a7be4c1",
+    "results/figures/B04/geometry.png": "fc304c1e4dbfed1f2fdfcc3749cfcea7934960331f87e4e423f05ab2fe90ed6a",
+    "results/figures/B01/geometry.png": "3a03f30ef23e34d9243a5913a701f77ee1c77adfeed088f3eb12016efae25f94",
+    "results/figures/B06/geometry.png": "9687b15374671d2f2d5a8ec46a018b0a6496415e3b20234a6ff67d3cd1922db1",
+    "results/figures/C02/geometry.png": "48e65c6d1922db7c3489481b5554c5adeb311791750ff2f112ef357d2ce30763",
+    "results/figures/A03/geometry.png": "bf91b00c86d558d6c399ed826e5f7dca2e153585b2515d5138bce0e8d3dea397",
+    "results/figures/B03/geometry.png": "03f9ed2745a32b7d5ebc938372c3bc3d701eef6ccab03b176f8cab80c09aff25",
+    "results/figures/B05/geometry.png": "3dcf9e9deaee05596d4003eac37a86c02dc176a9bec1d3b875e09f565302e484",
+    "results/figures/C05/geometry.png": "229bc6b8e4532e359d9040262fbe4f02f1e470843f04df4d534dc1813eda12c1"
+  },
+  "validation_domains": {
+    "near_field": {
+      "status": "PARTIAL_SCOPE",
+      "cases_tested": 6,
+      "cases_total": 16,
+      "nominal_configurations_passed": 6,
+      "field_cross_framework_cases": 5,
+      "thresholds": {
+        "field_relative": 0.01,
+        "absorption_absolute": 0.001,
+        "absorption_refinement": 0.00025,
+        "tangential_relative": 1e-07,
+        "planar_reference_relative": 1e-08,
+        "cross_framework_relative": 1e-06
+      },
+      "coverage_unit": "case nominal excitation, not the full far-field sweep",
+      "limitations": [
+        "Meent, SPECTRA-RCWA and Lumerical near fields are not covered",
+        "Absorption checks validate per-layer integrals, not pointwise loss-density ground truth",
+        "Horizontal native interface algebra only; no certification of all lateral boundary traces",
+        "Fixed-probe global norms do not certify a maximum-norm local field error",
+        "B05 reconstructed fields have no matched cross-framework field comparison"
+      ],
+      "evidence_sha256": {
+        "results/nearfield/study.json": "b44a7459319fad3b78d9d34ab3da01eda47908fe9a21ee4be1ea39c6c41d76ff",
+        "results/nearfield/followup/summary.json": "2d4343b19784f1b6ebd3785fb9a8338d5284c194b633a016507928c8c77446f3"
+      }
+    },
+    "far_field": {
+      "status": "PASS",
+      "cases": 16,
+      "excitation_points": 80,
+      "possible_solver_reference_pairs": 320,
+      "power_pairs": 320,
+      "power_passes": 320,
+      "full_passes": 320
+    },
+    "combined": {
+      "status": "PARTIAL_SCOPE",
+      "reason": "See per-domain results; near-field coverage is limited to selected nominal configurations"
+    }
+  }
+}

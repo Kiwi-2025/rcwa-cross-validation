@@ -12,7 +12,8 @@ from .reporting.tables import certified_results, compare_to_lumerical, compariso
 from .runner import RUNS, configure, import_lumerical, run
 from .solvers import MODULES, adapter
 from .validation.convergence import settings_series
-from .validation.study import CACHE, run_benchmark
+from .validation.study import CACHE
+from .validation.benchmark import run_benchmark
 
 
 def parser():
@@ -24,6 +25,10 @@ def parser():
     benchmark.add_argument("--profile", choices=["convergence"], default="convergence")
     benchmark.add_argument("--cache", type=Path, default=CACHE)
     benchmark.add_argument("--fresh-b", action="store_true", help="Recompute class B evidence in the selected cache.")
+    benchmark.add_argument("--domain", choices=("all", "far-field", "near-field"), default="all")
+    benchmark.add_argument("--nearfield-cache", type=Path, default=ROOT/".runs")
+    benchmark.add_argument("--reuse-published", action="store_true",
+                           help="Validate and assemble published evidence without running solvers.")
     for name in ("run", "converge"):
         cmd = commands.add_parser(name)
         cmd.add_argument("selection", help="Case ID, category, or all.")
@@ -79,7 +84,10 @@ def main():
     args = cli.parse_args()
     configure()
     if args.command == "benchmark":
-        run_benchmark(args.cache, fresh_b=args.fresh_b)
+        if args.reuse_published and args.fresh_b:
+            cli.error("--reuse-published cannot be combined with --fresh-b")
+        run_benchmark(args.cache, fresh_b=args.fresh_b, domain=args.domain,
+                      reuse_published=args.reuse_published, nearfield_cache=args.nearfield_cache)
         print(f"Report: {ROOT/'BENCHMARK_REPORT.md'}", flush=True)
         return
     if args.command=="doctor":

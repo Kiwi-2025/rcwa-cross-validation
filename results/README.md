@@ -1,9 +1,12 @@
 # Numerical results
 
-The [near-field pilot](nearfield/README.md) provides a separate server dataset
+The [near-field pilot](nearfield/README.md) and its follow-up provide server evidence
 for internal E/H, horizontal interface residuals and independent volume absorption,
 with a [grcwa CPU versus torcwa GPU comparison](nearfield/CROSS_FRAMEWORK.md).
-It includes unresolved refinements and does not change the far-field certification.
+The unified `benchmark.json` records this as a second validation domain and adds
+per-case `near_field` evidence. The [main benchmark report](../BENCHMARK_REPORT.md)
+shows both domains, including ten cases whose near fields remain `NOT_STUDIED`.
+Near-field point counts do not extend the 80-point far-field sweep.
 The [higher-order follow-up](nearfield/followup/README.md) adds checkpointed
 refinement and a separate Li/continuous-Dx reconstruction mode for the metal
 grating. Results are reported by numerical mode; the original evidence is retained.

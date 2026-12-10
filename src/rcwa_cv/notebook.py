@@ -84,6 +84,8 @@ def show_results(record, results):
 
     pairs = compare_certified(record, results)
     display(Markdown(case_table(pairs, len(record["points"]), record)))
+    from .reporting.nearfield import nearfield_table
+    display(Markdown("### Near-field, local absorption and boundary conditions\n\n" + nearfield_table([record])))
     if not any(pairs.values()):
         message = ("No excitation has convergence evidence from the recorded solver cohort."
                    if record.get("joint_convergence") else "This case has no points with paired convergence evidence.")

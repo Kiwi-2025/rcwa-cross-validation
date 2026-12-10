@@ -7,6 +7,7 @@ from ..solvers import MODULES
 from ..storage import read_json, write_json
 from ..validation.compare import differences, meets
 from .tables import BASELINE, OPEN_SOLVERS, POWER_METRICS, comparison_tolerance, markdown_table, pretty
+from .nearfield import attach_nearfield, nearfield_conclusion, nearfield_table
 
 
 DATASET = ROOT / "results" / "benchmark.json"
@@ -360,6 +361,9 @@ def report_text(dataset):
                 f"### {case_id}", f"**{rec['title']}**",
                 f"[Notebook and physical model](cases/{group}/{case_id}/{case_id}.ipynb)",
                 case_table(pairs, count, rec),
+                "Near-field evidence: " + rec.get("near_field", {}).get("status", "NOT_STUDIED")
+                + (" at the nominal excitation only; see the integrated near-field table."
+                   if rec.get("near_field", {}).get("status", "NOT_STUDIED") != "NOT_STUDIED" else "."),
                 "<details>\n<summary>Settings, unresolved points and geometry</summary>\n\n"
                 + markdown_table(("Solver", "Mode", "Reported half-order", "Grid", "Slices",
                                   "Power certified", "Fully certified", "Unresolved point (axis)",
@@ -409,8 +413,8 @@ def report_text(dataset):
                                 markdown_table(("Solver", "Point", "Coarse half-order", "Fine half-order", "Grid",
                                                 "Max power change", "Max amplitude change"), native_checks)]
     notes = [
-        "# RCWA Convergence Benchmark Against Lumerical",
-        f"**{len(records)} cases · {total} excitation points · s and p incidence.** "
+        "# RCWA Cross-Validation Benchmark",
+        f"**Far field: {len(records)} cases · {total} excitation points · s and p incidence.** "
         "[Numerical data and refinement evidence](results/benchmark.json) · [Conclusion](#conclusion)",
         "An agreement row uses only common points with matching propagating orders and convergence "
         "evidence from both solvers. Power-only pairs contribute power metrics. Full pairs also "
@@ -509,6 +513,24 @@ def report_text(dataset):
         )
     software_index = notes.index("## Software")
     notes[software_index:software_index] = followup_method
+    near_domain = dataset.get("validation_domains", {}).get("near_field", {})
+    if near_domain:
+        far_domain = dataset["validation_domains"].get("far_field", {})
+        notes[2:2] = ["## Validation domains",
+                      markdown_table(("Domain", "Coverage unit", "Evidence status"), [
+                          ("Far field", f"{far_domain.get('excitation_points', 0)} excitations / {far_domain.get('possible_solver_reference_pairs', 0)} solver-reference pairs", far_domain.get("status", "NOT_STUDIED")),
+                          ("Near field / local absorption / horizontal boundaries", f"{near_domain.get('cases_tested', 0)}/{len(records)} cases, one nominal excitation each", near_domain.get("status", "NOT_STUDIED"))]),
+                      "Far-field comparisons and near-field validation have separate coverage and numerical modes. "
+                      "An unstudied near-field case is not a failure, and a far-field pass does not promote it to a near-field pass.",
+                      "## Near-field, local absorption and boundary-condition validation",
+                      nearfield_conclusion(dataset), nearfield_table(records),
+                      "Absorption is integrated independently from Im(eps)|E|^2 and compared with 1-R-T and per-layer flux loss. "
+                      "The horizontal tangential residual tests native interface algebra. "
+                      "The reconstructed B05 mode has no matched cross-framework internal-field comparison. "
+                      "[Method and reproduction](docs/nearfield.md) · "
+                      "[Full near-field refinement evidence](results/nearfield/followup/README.md)",
+                      "![Near-field convergence by numerical mode](results/nearfield/followup/convergence.png)",
+                      "## Far-field convergence and agreement"]
     outside = [(record["case"], name, row["point"],
                 pretty(row["power"]) if not row["power_pass"] else "—",
                 pretty(row.get("amplitude")), pretty(row.get("phase_deg")))
@@ -516,6 +538,8 @@ def report_text(dataset):
                if not row["power_pass"] or not row.get("full_pass", True)]
     end = [
         "## Conclusion",
+        "**Far-field agreement is supported across the published cases; local-field accuracy requires its own convergence evidence.**",
+        nearfield_conclusion(dataset),
         markdown_table(("Group", "Possible pairs", "Power pairs", "Power passes", "Full pairs", "Full passes"),
                        group_summary),
         f"Of {sum(len(rec['points']) * len(published_open_solvers(rec)) for rec in records)} possible pairs "
@@ -551,6 +575,18 @@ def refresh_published_report(data=None):
         if case["case"].startswith("C"):
             case["joint_convergence"] = True
         case["comparisons"] = compare_certified(case)
+    attach_nearfield(data)
+    rows = [row for case in data["cases"] for comparisons in case["comparisons"].values() for row in comparisons]
+    possible = sum(len(case["points"])*len(published_open_solvers(case)) for case in data["cases"])
+    failed = any(not row["power_pass"] or row.get("full_pass") is False for row in rows)
+    data.setdefault("validation_domains", {})["far_field"] = {
+        "status": "FAIL" if failed else "PASS" if possible and len(rows) == possible and all(row.get("full_pass", False) for row in rows) else "PARTIAL_EVIDENCE",
+        "cases": len(data["cases"]), "excitation_points": sum(len(case["points"]) for case in data["cases"]),
+        "possible_solver_reference_pairs": possible, "power_pairs": len(rows),
+        "power_passes": sum(row["power_pass"] for row in rows), "full_passes": sum(row.get("full_pass", False) for row in rows)}
+    unverified = any(case["near_field"]["status"] == "UNVERIFIED" for case in data["cases"])
+    data["validation_domains"]["combined"] = {"status": "FAIL" if failed else "UNVERIFIED" if unverified else "PARTIAL_SCOPE",
+                                               "reason": "See per-domain results; near-field coverage is limited to selected nominal configurations"}
     data["pending_solvers"] = {
         name: {"status": "PENDING_TEST", "label": "待测试 / Pending testing",
                "cases": [case["case"] for case in data["cases"] if name in pending_solvers(case)],

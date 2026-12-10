@@ -1,6 +1,44 @@
-# RCWA Convergence Benchmark Against Lumerical
+# RCWA Cross-Validation Benchmark
 
-**16 cases · 80 excitation points · s and p incidence.** [Numerical data and refinement evidence](results/benchmark.json) · [Conclusion](#conclusion)
+**Far field: 16 cases · 80 excitation points · s and p incidence.** [Numerical data and refinement evidence](results/benchmark.json) · [Conclusion](#conclusion)
+
+## Validation domains
+
+| Domain | Coverage unit | Evidence status |
+| --- | --- | --- |
+| Far field | 80 excitations / 320 solver-reference pairs | PASS |
+| Near field / local absorption / horizontal boundaries | 6/16 cases, one nominal excitation each | PARTIAL_SCOPE |
+
+Far-field comparisons and near-field validation have separate coverage and numerical modes. An unstudied near-field case is not a failure, and a far-field pass does not promote it to a near-field pass.
+
+## Near-field, local absorption and boundary-condition validation
+
+Near-field evidence covers 6/16 cases at one nominal excitation each; 6 selected configurations pass their stated criteria. B01/C01/C05 use native Laurent fields; B05 requires Li factorization and continuous-Dx reconstruction, while its native Laurent control remains unverified. Far-field agreement alone does not establish local field accuracy. These results do not certify all solvers, all sweep points or all material-boundary traces.
+
+| Case | Near-field status | Wavelength / theta / phi | grcwa mode | Half-order | Volume vs 1-R-T error | Horizontal Et/Ht relative jump | grcwa/torcwa internal E/H |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| A01 | NOT_STUDIED | — | — | — | — | — | — |
+| A02 | PASS (nominal only) | 550 nm / 0° / 0° | native Laurent | 0 | 1.11e-16 | 4.08e-16 | PASS |
+| A03 | NOT_STUDIED | — | — | — | — | — | — |
+| A04 | PASS (nominal only) | 1550 nm / 0° / 0° | native Laurent | 0 | 5.9e-17 | 8.09e-16 | PASS |
+| B01 | PASS (nominal only) | 820 nm / 0° / 0° | native Laurent | 128 | 1.21e-12 | 4.56e-15 | PASS |
+| B02 | NOT_STUDIED | — | — | — | — | — | — |
+| B03 | NOT_STUDIED | — | — | — | — | — | — |
+| B04 | NOT_STUDIED | — | — | — | — | — | — |
+| B05 | PASS (nominal only) | 1550 nm / 0° / 0° | 1D Li + continuous-Dx reconstruction | 512 | 2.96e-09 | 1.83e-12 | NOT_TESTED |
+| B06 | NOT_STUDIED | — | — | — | — | — | — |
+| C01 | PASS (nominal only) | 700 nm / 0° / 0° | native Laurent | 15 | 2.06e-14 | 2.08e-15 | PASS |
+| C02 | NOT_STUDIED | — | — | — | — | — | — |
+| C03 | NOT_STUDIED | — | — | — | — | — | — |
+| C04 | NOT_STUDIED | — | — | — | — | — | — |
+| C05 | PASS (nominal only) | 1550 nm / 0° / 0° | native Laurent | 13 | 2.11e-15 | 3.54e-14 | PASS |
+| C06 | NOT_STUDIED | — | — | — | — | — | — |
+
+Absorption is integrated independently from Im(eps)|E|^2 and compared with 1-R-T and per-layer flux loss. The horizontal tangential residual tests native interface algebra. The reconstructed B05 mode has no matched cross-framework internal-field comparison. [Method and reproduction](docs/nearfield.md) · [Full near-field refinement evidence](results/nearfield/followup/README.md)
+
+![Near-field convergence by numerical mode](results/nearfield/followup/convergence.png)
+
+## Far-field convergence and agreement
 
 An agreement row uses only common points with matching propagating orders and convergence evidence from both solvers. Power-only pairs contribute power metrics. Full pairs also contribute complex amplitude and phase. A dash indicates missing paired evidence.
 
@@ -121,6 +159,8 @@ Recorded wall times belong to individual sampled settings, not complete converge
 | grcwa | 14/14 | 14 | 14/14 | 14 | 9.63e-14 | 1.59e-13 | 1.24e-11 |
 | spectra | 14/14 | 14 | 14/14 | 14 | 9.67e-14 | 1.59e-13 | 1.24e-11 |
 
+Near-field evidence: NOT_STUDIED.
+
 <details>
 <summary>Settings, unresolved points and geometry</summary>
 
@@ -173,6 +213,8 @@ Recorded wall times belong to individual sampled settings, not complete converge
 | grcwa | 5/5 | 5 | 5/5 | 5 | 1.52e-14 | 8.49e-15 | 1.65e-12 |
 | spectra | 5/5 | 5 | 5/5 | 5 | 1.43e-14 | 8.21e-15 | 1.64e-12 |
 
+Near-field evidence: PASS at the nominal excitation only; see the integrated near-field table.
+
 <details>
 <summary>Settings, unresolved points and geometry</summary>
 
@@ -215,6 +257,8 @@ Recorded wall times belong to individual sampled settings, not complete converge
 | torcwa | 5/5 | 5 | 5/5 | 5 | 2.51e-13 | 1.36e-13 | 1.92e-11 |
 | grcwa | 5/5 | 5 | 5/5 | 5 | 2.53e-13 | 1.36e-13 | 1.92e-11 |
 | spectra | 5/5 | 5 | 5/5 | 5 | 2.63e-13 | 1.36e-13 | 1.87e-11 |
+
+Near-field evidence: NOT_STUDIED.
 
 <details>
 <summary>Settings, unresolved points and geometry</summary>
@@ -259,6 +303,8 @@ Recorded wall times belong to individual sampled settings, not complete converge
 | grcwa | 3/3 | 3 | 3/3 | 3 | 1.55e-15 | 5.19e-15 | 2.99e-13 |
 | spectra | 3/3 | 3 | 3/3 | 3 | 1.55e-15 | 5.25e-15 | 3.04e-13 |
 
+Near-field evidence: PASS at the nominal excitation only; see the integrated near-field table.
+
 <details>
 <summary>Settings, unresolved points and geometry</summary>
 
@@ -302,6 +348,8 @@ Recorded wall times belong to individual sampled settings, not complete converge
 | grcwa | 4/4 | 4 | 4/4 | 4 | 1.15e-05 | 3.59e-05 | 0.00638 |
 | spectra | 4/4 | 4 | 4/4 | 4 | 5.87e-06 | 2.12e-05 | 0.00222 |
 
+Near-field evidence: PASS at the nominal excitation only; see the integrated near-field table.
+
 <details>
 <summary>Settings, unresolved points and geometry</summary>
 
@@ -343,6 +391,8 @@ Recorded wall times belong to individual sampled settings, not complete converge
 | torcwa (Li adapter) | 5/5 | 5 | 5/5 | 5 | 5.96e-13 | 3.67e-12 | 3.51e-10 |
 | grcwa (Li adapter) | 5/5 | 5 | 5/5 | 5 | 1.14e-11 | 1.26e-11 | 3.71e-10 |
 | spectra (Li adapter) | 5/5 | 5 | 5/5 | 5 | 4.06e-12 | 4.62e-12 | 1.13e-10 |
+
+Near-field evidence: NOT_STUDIED.
 
 <details>
 <summary>Settings, unresolved points and geometry</summary>
@@ -402,6 +452,8 @@ Within-solver changes at higher default Fourier orders
 | grcwa | 5/5 | 5 | 5/5 | 5 | 2.67e-11 | 2.07e-11 | 3.86e-09 |
 | spectra | 5/5 | 5 | 5/5 | 5 | 6.25e-06 | 1.66e-05 | 0.0067 |
 
+Near-field evidence: NOT_STUDIED.
+
 <details>
 <summary>Settings, unresolved points and geometry</summary>
 
@@ -444,6 +496,8 @@ Within-solver changes at higher default Fourier orders
 | torcwa | 4/4 | 4 | 4/4 | 4 | 1.27e-05 | 0.000154 | 0.0244 |
 | grcwa | 4/4 | 4 | 4/4 | 4 | 1.27e-05 | 0.000154 | 0.0244 |
 | spectra | 4/4 | 4 | 4/4 | 4 | 1.27e-05 | 0.000154 | 0.0244 |
+
+Near-field evidence: NOT_STUDIED.
 
 <details>
 <summary>Settings, unresolved points and geometry</summary>
@@ -495,6 +549,8 @@ Within-solver changes at higher default Fourier orders
 | torcwa (Li adapter) | 3/3 | 3 | 3/3 | 3 | 1.57e-11 | 1.26e-11 | 7.4e-10 |
 | grcwa (Li adapter) | 3/3 | 3 | 3/3 | 3 | 3.03e-11 | 3.22e-11 | 1.86e-09 |
 | spectra (Li adapter) | 3/3 | 3 | 3/3 | 3 | 1.3e-11 | 6.98e-12 | 7.57e-10 |
+
+Near-field evidence: PASS at the nominal excitation only; see the integrated near-field table.
 
 <details>
 <summary>Settings, unresolved points and geometry</summary>
@@ -552,6 +608,8 @@ Within-solver changes at higher default Fourier orders
 | grcwa | 7/7 | 7 | 7/7 | 7 | 8.71e-14 | 1.08e-11 | 2.49e-11 |
 | spectra | 7/7 | 7 | 7/7 | 7 | 1.27e-13 | 1.91e-13 | 1.82e-11 |
 
+Near-field evidence: NOT_STUDIED.
+
 <details>
 <summary>Settings, unresolved points and geometry</summary>
 
@@ -600,6 +658,8 @@ Within-solver changes at higher default Fourier orders
 | torcwa | 3/3 | 3 | 3/3 | 3 | 2.49e-06 | 1.35e-05 | 0.00378 |
 | grcwa | 3/3 | 3 | 3/3 | 3 | 2.49e-06 | 1.35e-05 | 0.00378 |
 | spectra | 3/3 | 3 | 3/3 | 3 | 2.49e-06 | 1.35e-05 | 0.00378 |
+
+Near-field evidence: PASS at the nominal excitation only; see the integrated near-field table.
 
 <details>
 <summary>Settings, unresolved points and geometry</summary>
@@ -650,6 +710,8 @@ Certified settings at compared points (half-order / grid)
 | grcwa | 3/3 | 3 | 3/3 | 3 | 6e-06 | 1.65e-05 | 0.00095 |
 | spectra | 3/3 | 3 | 3/3 | 3 | 6e-06 | 1.65e-05 | 0.00095 |
 
+Near-field evidence: NOT_STUDIED.
+
 <details>
 <summary>Settings, unresolved points and geometry</summary>
 
@@ -699,6 +761,8 @@ Certified settings at compared points (half-order / grid)
 | grcwa | 3/3 | 3 | 3/3 | 3 | 6.31e-06 | 2.97e-05 | 0.00335 |
 | spectra | 3/3 | 3 | 3/3 | 3 | 6.31e-06 | 2.97e-05 | 0.00335 |
 
+Near-field evidence: NOT_STUDIED.
+
 <details>
 <summary>Settings, unresolved points and geometry</summary>
 
@@ -747,6 +811,8 @@ Certified settings at compared points (half-order / grid)
 | torcwa | 5/5 | 5 | 5/5 | 5 | 1.22e-05 | 5.45e-05 | 0.00786 |
 | grcwa | 5/5 | 5 | 5/5 | 5 | 1.22e-05 | 5.45e-05 | 0.00786 |
 | spectra | 5/5 | 5 | 5/5 | 5 | 1.22e-05 | 5.45e-05 | 0.00786 |
+
+Near-field evidence: NOT_STUDIED.
 
 <details>
 <summary>Settings, unresolved points and geometry</summary>
@@ -800,6 +866,8 @@ Certified settings at compared points (half-order / grid)
 | torcwa | 9/9 | 9 | 9/9 | 9 | 3.47e-14 | 1.39e-13 | 1.92e-11 |
 | grcwa | 9/9 | 9 | 9/9 | 9 | 4.94e-14 | 1.7e-13 | 4.69e-11 |
 | spectra | 9/9 | 9 | 9/9 | 9 | 3.54e-14 | 8.62e-14 | 1.46e-11 |
+
+Near-field evidence: PASS at the nominal excitation only; see the integrated near-field table.
 
 <details>
 <summary>Settings, unresolved points and geometry</summary>
@@ -862,6 +930,8 @@ Certified settings at compared points (half-order / grid)
 | grcwa | 2/2 | 2 | 2/2 | 2 | 3.95e-07 | 0.000133 | 0.235 |
 | spectra | 2/2 | 2 | 2/2 | 2 | 3.95e-07 | 0.000133 | 0.235 |
 
+Near-field evidence: NOT_STUDIED.
+
 <details>
 <summary>Settings, unresolved points and geometry</summary>
 
@@ -897,6 +967,10 @@ Certified settings at compared points (half-order / grid)
 </details>
 
 ## Conclusion
+
+**Far-field agreement is supported across the published cases; local-field accuracy requires its own convergence evidence.**
+
+Near-field evidence covers 6/16 cases at one nominal excitation each; 6 selected configurations pass their stated criteria. B01/C01/C05 use native Laurent fields; B05 requires Li factorization and continuous-Dx reconstruction, while its native Laurent control remains unverified. Far-field agreement alone does not establish local field accuracy. These results do not certify all solvers, all sweep points or all material-boundary traces.
 
 | Group | Possible pairs | Power pairs | Power passes | Full pairs | Full passes |
 | --- | --- | --- | --- | --- | --- |

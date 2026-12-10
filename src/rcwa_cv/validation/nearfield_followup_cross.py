@@ -14,41 +14,45 @@ from .nearfield import field_changes
 from .nearfield_cross import fields
 
 
-def main():
+def run(cache, wait=0):
     import torch
 
     # Import torch before limiting BLAS pools: CUDA eigensolvers can also use
     # CPU work, and late-loaded torch otherwise starts another large pool.
     torch.set_num_threads(2)
-    parser = ArgumentParser(description=__doc__)
-    parser.add_argument("--cache", type=Path, default=ROOT/".runs/nearfield-followup")
-    parser.add_argument("--wait", type=int, default=0, help="Maximum seconds to wait for each running case.")
-    args = parser.parse_args()
     output = {"created_utc": datetime.now(timezone.utc).isoformat(),
               "scope": "final native Laurent settings; B05 Li reconstruction is excluded", "cpu_threads": 2, "cases": []}
     with threadpool_limits(limits=2):
         for name in ("B01", "C01", "C05"):
-            record = read_json(args.cache/f"{name}-summary.json")
-            deadline = monotonic()+args.wait
+            record = read_json(cache/f"{name}-summary.json")
+            deadline = monotonic()+wait
             while record["status"] == "RUNNING" and monotonic() < deadline:
                 sleep(10)
-                record = read_json(args.cache/f"{name}-summary.json")
+                record = read_json(cache/f"{name}-summary.json")
             if record["status"] == "RUNNING":
                 raise RuntimeError(f"{name} refinements have not finished")
             settings = SolverSettings(**record["final_settings"])
             case = resolve(record["case_definition"], "nominal", {}, settings)
             gpu, software = fields(case, settings)
-            with np.load(args.cache/f"{name}-order-{settings.order}.npz") as f:
+            with np.load(cache/f"{name}-order-{settings.order}.npz") as f:
                 errors = field_changes(f["fields"], gpu, f["mask"])
             row = {"case": name, "settings": record["final_settings"], "errors": errors,
                    "status": "PASS" if max(errors["relative_E_all"], errors["relative_H_all"]) <= 1e-6 else "FAIL"}
             output["cases"].append(row)
             output["software"] = software
-            np.savez_compressed(args.cache/f"{name}-torcwa-final.npz", fields=gpu)
-            write_json(args.cache/"cross-native.json", output)
+            np.savez_compressed(cache/f"{name}-torcwa-final.npz", fields=gpu)
+            write_json(cache/"cross-native.json", output)
             print(row, flush=True)
     if any(row["status"] != "PASS" for row in output["cases"]):
         raise RuntimeError("High-order cross-framework fields disagree")
+
+
+def main():
+    parser = ArgumentParser(description=__doc__)
+    parser.add_argument("--cache", type=Path, default=ROOT/".runs/nearfield-followup")
+    parser.add_argument("--wait", type=int, default=0)
+    args = parser.parse_args()
+    run(args.cache, args.wait)
 
 
 if __name__ == "__main__":

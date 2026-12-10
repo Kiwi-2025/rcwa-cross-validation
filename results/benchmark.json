@@ -9211,6 +9211,10 @@
             "full_pass": true
           }
         ]
+      },
+      "near_field": {
+        "status": "NOT_STUDIED",
+        "scope": "No near-field evidence for this case"
       }
     },
     {
@@ -12731,6 +12735,130 @@
             "full_pass": true
           }
         ]
+      },
+      "near_field": {
+        "status": "PASS",
+        "checks": {
+          "absorption": true,
+          "layer_absorption": true,
+          "horizontal_boundary": true,
+          "analytic_internal_fields": true
+        },
+        "settings": {
+          "order": 0,
+          "grid": 256,
+          "slices": 1,
+          "order_y": null
+        },
+        "quadrature": {
+          "field_grid": 128,
+          "z_nodes": 24,
+          "probe_grid": 24
+        },
+        "final_metrics": {
+          "max_absorption_error": 1.1102230246251565e-16,
+          "max_layer_balance_error": 2.220446049250313e-16,
+          "max_horizontal_tangential_jump": 4.0792198665315537e-16
+        },
+        "worst_checked_metrics": {
+          "max_absorption_error": 1.1102230246251565e-16,
+          "max_layer_balance_error": 2.220446049250313e-16,
+          "max_horizontal_tangential_jump": 4.0792198665315537e-16
+        },
+        "planar_reference_field_errors": {
+          "relative_E_all": 4.703730774727716e-16,
+          "relative_E_bulk": 4.703730774727716e-16,
+          "relative_E_boundary_band": null,
+          "relative_H_all": 2.6350748426115187e-16,
+          "relative_H_bulk": 2.6350748426115187e-16,
+          "relative_H_boundary_band": null
+        },
+        "polarizations": [
+          {
+            "polarization": "s",
+            "R": 3.4881797179933384e-34,
+            "T": 0.9999999999999999,
+            "far_absorption": 1.1102230246251565e-16,
+            "volume_absorption": 0.0,
+            "absorption_error": 1.1102230246251565e-16,
+            "layers": [
+              {
+                "layer": 0,
+                "volume_absorption": 0.0,
+                "flux_absorption": -2.220446049250313e-16,
+                "volume_flux_error": 2.220446049250313e-16
+              }
+            ],
+            "interfaces": [
+              {
+                "interface": 0,
+                "relative_Et_jump": 2.2204460492503126e-16,
+                "relative_Ht_jump": 1.5407439555097887e-33
+              },
+              {
+                "interface": 1,
+                "relative_Et_jump": 4.0792198665315537e-16,
+                "relative_Ht_jump": 1.0064097374070425e-32
+              }
+            ]
+          },
+          {
+            "polarization": "p",
+            "R": 3.4881797179933384e-34,
+            "T": 0.9999999999999999,
+            "far_absorption": 1.1102230246251565e-16,
+            "volume_absorption": 0.0,
+            "absorption_error": 1.1102230246251565e-16,
+            "layers": [
+              {
+                "layer": 0,
+                "volume_absorption": 0.0,
+                "flux_absorption": -2.220446049250313e-16,
+                "volume_flux_error": 2.220446049250313e-16
+              }
+            ],
+            "interfaces": [
+              {
+                "interface": 0,
+                "relative_Et_jump": 2.2204460492503126e-16,
+                "relative_Ht_jump": 1.5407439555097887e-33
+              },
+              {
+                "interface": 1,
+                "relative_Et_jump": 4.0792198665315537e-16,
+                "relative_Ht_jump": 1.0064097374070425e-32
+              }
+            ]
+          }
+        ],
+        "mode": "native Laurent",
+        "solver": "grcwa",
+        "scope": "one nominal excitation; fixed interior probes and horizontal native interfaces",
+        "point": {
+          "variant": "nominal",
+          "wavelength_nm": 550,
+          "theta_deg": 0,
+          "phi_deg": 0
+        },
+        "far_field_point_indices": [
+          2
+        ],
+        "source": "results/nearfield/study.json",
+        "field_cross_framework": {
+          "status": "PASS",
+          "solvers": [
+            "grcwa",
+            "torcwa"
+          ],
+          "errors": {
+            "relative_E_all": 2.2752801345137477e-16,
+            "relative_E_bulk": 2.2752801345137477e-16,
+            "relative_E_boundary_band": null,
+            "relative_H_all": 2.0066084663096545e-16,
+            "relative_H_bulk": 2.0066084663096545e-16,
+            "relative_H_boundary_band": null
+          }
+        }
       }
     },
     {
@@ -16326,6 +16454,10 @@
             "full_pass": true
           }
         ]
+      },
+      "near_field": {
+        "status": "NOT_STUDIED",
+        "scope": "No near-field evidence for this case"
       }
     },
     {
@@ -18465,6 +18597,128 @@
             "full_pass": true
           }
         ]
+      },
+      "near_field": {
+        "status": "PASS",
+        "checks": {
+          "absorption": true,
+          "layer_absorption": true,
+          "horizontal_boundary": true,
+          "analytic_internal_fields": true
+        },
+        "settings": {
+          "order": 0,
+          "grid": 256,
+          "slices": 1,
+          "order_y": null
+        },
+        "quadrature": {
+          "field_grid": 128,
+          "z_nodes": 24,
+          "probe_grid": 24
+        },
+        "final_metrics": {
+          "max_absorption_error": 5.898059818321144e-17,
+          "max_layer_balance_error": 1.0408340855860843e-17,
+          "max_horizontal_tangential_jump": 8.08605305850019e-16
+        },
+        "worst_checked_metrics": {
+          "max_absorption_error": 6.938893903907228e-17,
+          "max_layer_balance_error": 2.0816681711721685e-17,
+          "max_horizontal_tangential_jump": 8.08605305850019e-16
+        },
+        "planar_reference_field_errors": {
+          "relative_E_all": 1.7992724990850012e-16,
+          "relative_E_bulk": 1.7992724990850012e-16,
+          "relative_E_boundary_band": null,
+          "relative_H_all": 1.5645652972001782e-16,
+          "relative_H_bulk": 1.5645652972001782e-16,
+          "relative_H_boundary_band": null
+        },
+        "polarizations": [
+          {
+            "polarization": "s",
+            "R": 0.9461518414914301,
+            "T": 0.022778967887001577,
+            "far_absorption": 0.031069190621568366,
+            "volume_absorption": 0.031069190621568425,
+            "absorption_error": 5.898059818321144e-17,
+            "layers": [
+              {
+                "layer": 0,
+                "volume_absorption": 0.031069190621568425,
+                "flux_absorption": 0.031069190621568415,
+                "volume_flux_error": 1.0408340855860843e-17
+              }
+            ],
+            "interfaces": [
+              {
+                "interface": 0,
+                "relative_Et_jump": 1.355687066547114e-16,
+                "relative_Ht_jump": 1.168003807330855e-16
+              },
+              {
+                "interface": 1,
+                "relative_Et_jump": 4.643263305104682e-16,
+                "relative_Ht_jump": 8.08605305850019e-16
+              }
+            ]
+          },
+          {
+            "polarization": "p",
+            "R": 0.9461518414914301,
+            "T": 0.022778967887001577,
+            "far_absorption": 0.031069190621568366,
+            "volume_absorption": 0.031069190621568425,
+            "absorption_error": 5.898059818321144e-17,
+            "layers": [
+              {
+                "layer": 0,
+                "volume_absorption": 0.031069190621568425,
+                "flux_absorption": 0.031069190621568415,
+                "volume_flux_error": 1.0408340855860843e-17
+              }
+            ],
+            "interfaces": [
+              {
+                "interface": 0,
+                "relative_Et_jump": 1.355687066547114e-16,
+                "relative_Ht_jump": 1.168003807330855e-16
+              },
+              {
+                "interface": 1,
+                "relative_Et_jump": 4.643263305104682e-16,
+                "relative_Ht_jump": 8.08605305850019e-16
+              }
+            ]
+          }
+        ],
+        "mode": "native Laurent",
+        "solver": "grcwa",
+        "scope": "one nominal excitation; fixed interior probes and horizontal native interfaces",
+        "point": {
+          "variant": "nominal",
+          "wavelength_nm": 1550,
+          "theta_deg": 0,
+          "phi_deg": 0
+        },
+        "far_field_point_indices": [],
+        "source": "results/nearfield/study.json",
+        "field_cross_framework": {
+          "status": "PASS",
+          "solvers": [
+            "grcwa",
+            "torcwa"
+          ],
+          "errors": {
+            "relative_E_all": 3.0220561995510014e-16,
+            "relative_E_bulk": 3.0220561995510014e-16,
+            "relative_E_boundary_band": null,
+            "relative_H_all": 2.4346132891668673e-16,
+            "relative_H_bulk": 2.4346132891668673e-16,
+            "relative_H_boundary_band": null
+          }
+        }
       }
     },
     {
@@ -23524,6 +23778,142 @@
             "full_pass": true
           }
         ]
+      },
+      "near_field": {
+        "status": "PASS",
+        "checks": {
+          "absorption": true,
+          "layer_absorption": true,
+          "horizontal_boundary": true,
+          "field_order": true,
+          "field_mesh": true,
+          "absorption_refinement": true
+        },
+        "settings": {
+          "order": 128,
+          "grid": 4096,
+          "slices": 1,
+          "order_y": null
+        },
+        "quadrature": {
+          "field_grid": 2048,
+          "z_nodes": 64,
+          "probe_grid": 24
+        },
+        "final_metrics": {
+          "max_absorption_error": 1.2139178551251462e-12,
+          "max_layer_balance_error": 1.2159162565694714e-12,
+          "max_horizontal_tangential_jump": 4.55797325578584e-15
+        },
+        "worst_checked_metrics": {
+          "max_absorption_error": 1.910360758472507e-12,
+          "max_layer_balance_error": 1.9090284908429567e-12,
+          "max_horizontal_tangential_jump": 1.1523012844972086e-14
+        },
+        "last_order_changes": [
+          {
+            "relative_E_all": 0.008280562004438465,
+            "relative_E_bulk": 0.005186597171769768,
+            "relative_E_boundary_band": 0.014344390511638837,
+            "relative_H_all": 0.0007213419075401767,
+            "relative_H_bulk": 0.00042034349967853905,
+            "relative_H_boundary_band": 0.0018144121361744893
+          },
+          {
+            "relative_E_all": 0.009842393362721894,
+            "relative_E_bulk": 0.002968396133783283,
+            "relative_E_boundary_band": 0.019553401778820145,
+            "relative_H_all": 0.0002301410731561793,
+            "relative_H_bulk": 0.00019517394731739256,
+            "relative_H_boundary_band": 0.0004158949054027972
+          }
+        ],
+        "polarizations": [
+          {
+            "polarization": "s",
+            "R": 0.16069354208630512,
+            "T": 0.8393064579138043,
+            "far_absorption": -1.0946799022804043e-13,
+            "volume_absorption": 0.0,
+            "absorption_error": 1.0946799022804043e-13,
+            "layers": [
+              {
+                "layer": 0,
+                "volume_absorption": 0.0,
+                "flux_absorption": -1.0946799022804043e-13,
+                "volume_flux_error": 1.0946799022804043e-13
+              }
+            ],
+            "interfaces": [
+              {
+                "interface": 0,
+                "relative_Et_jump": 2.003494218773215e-15,
+                "relative_Ht_jump": 7.308897678939265e-16
+              },
+              {
+                "interface": 1,
+                "relative_Et_jump": 5.556221813054363e-16,
+                "relative_Ht_jump": 4.640717409997958e-16
+              }
+            ]
+          },
+          {
+            "polarization": "p",
+            "R": 0.10887277485524754,
+            "T": 0.8911272251459663,
+            "far_absorption": -1.2139178551251462e-12,
+            "volume_absorption": 0.0,
+            "absorption_error": 1.2139178551251462e-12,
+            "layers": [
+              {
+                "layer": 0,
+                "volume_absorption": 0.0,
+                "flux_absorption": -1.2159162565694714e-12,
+                "volume_flux_error": 1.2159162565694714e-12
+              }
+            ],
+            "interfaces": [
+              {
+                "interface": 0,
+                "relative_Et_jump": 4.55797325578584e-15,
+                "relative_Ht_jump": 1.5594662489313954e-15
+              },
+              {
+                "interface": 1,
+                "relative_Et_jump": 2.612996408775231e-15,
+                "relative_Ht_jump": 8.562754736345276e-16
+              }
+            ]
+          }
+        ],
+        "mode": "native Laurent",
+        "solver": "grcwa",
+        "scope": "one nominal excitation; fixed interior probes and horizontal native interfaces",
+        "point": {
+          "variant": "nominal",
+          "wavelength_nm": 820,
+          "theta_deg": 0,
+          "phi_deg": 0
+        },
+        "far_field_point_indices": [
+          1
+        ],
+        "source": "results/nearfield/followup/native/B01-summary.json",
+        "field_cross_framework": {
+          "status": "PASS",
+          "solvers": [
+            "grcwa",
+            "torcwa"
+          ],
+          "errors": {
+            "relative_E_all": 4.143270149998635e-12,
+            "relative_E_bulk": 4.311820515835873e-12,
+            "relative_E_boundary_band": 3.5421749818034144e-12,
+            "relative_H_all": 2.9769129826132667e-12,
+            "relative_H_bulk": 2.8064331062568765e-12,
+            "relative_H_boundary_band": 4.100935190813047e-12
+          }
+        }
       }
     },
     {
@@ -32372,6 +32762,10 @@
             "full_pass": true
           }
         ]
+      },
+      "near_field": {
+        "status": "NOT_STUDIED",
+        "scope": "No near-field evidence for this case"
       }
     },
     {
@@ -38114,6 +38508,10 @@
             "full_pass": true
           }
         ]
+      },
+      "near_field": {
+        "status": "NOT_STUDIED",
+        "scope": "No near-field evidence for this case"
       }
     },
     {
@@ -44674,6 +45072,10 @@
             "full_pass": true
           }
         ]
+      },
+      "near_field": {
+        "status": "NOT_STUDIED",
+        "scope": "No near-field evidence for this case"
       }
     },
     {
@@ -50038,6 +50440,241 @@
             "full_pass": true
           }
         ]
+      },
+      "near_field": {
+        "status": "PASS",
+        "checks": {
+          "absorption": true,
+          "layer_absorption": true,
+          "horizontal_boundary": true,
+          "field_order": true,
+          "field_mesh": true,
+          "absorption_refinement": true
+        },
+        "settings": {
+          "order": 512,
+          "grid": 8192,
+          "slices": 1,
+          "order_y": null
+        },
+        "quadrature": {
+          "field_grid": 8192,
+          "z_nodes": 128,
+          "probe_grid": 24
+        },
+        "final_metrics": {
+          "max_absorption_error": 2.9593684187229075e-09,
+          "max_layer_balance_error": 2.9593677525890927e-09,
+          "max_horizontal_tangential_jump": 1.8301995629437737e-12
+        },
+        "worst_checked_metrics": {
+          "max_absorption_error": 1.0808572139704709e-06,
+          "max_layer_balance_error": 1.080857213637404e-06,
+          "max_horizontal_tangential_jump": 3.7338862758784834e-12
+        },
+        "last_order_changes": [
+          {
+            "relative_E_all": 0.0050267196338085185,
+            "relative_E_bulk": 0.005353542693183832,
+            "relative_E_boundary_band": 0.003201002434524506,
+            "relative_H_all": 2.8722659912975733e-05,
+            "relative_H_bulk": 1.7575549003147207e-05,
+            "relative_H_boundary_band": 5.096342838881414e-05
+          },
+          {
+            "relative_E_all": 0.001886954060373792,
+            "relative_E_bulk": 0.0018549428792275263,
+            "relative_E_boundary_band": 0.0020225812095082587,
+            "relative_H_all": 9.933651148480151e-06,
+            "relative_H_bulk": 6.989977277420809e-06,
+            "relative_H_boundary_band": 1.6424272784242027e-05
+          }
+        ],
+        "polarizations": [
+          {
+            "polarization": "s",
+            "R": 0.966205352057427,
+            "T": 0.006202231427661802,
+            "far_absorption": 0.02759241651491123,
+            "volume_absorption": 0.027592416533743495,
+            "absorption_error": 1.8832265608059728e-11,
+            "raw_li_volume_absorption": 0.027592416533743495,
+            "raw_li_absorption_error": 1.8832265608059728e-11,
+            "layers": [
+              {
+                "layer": 0,
+                "volume_absorption": 0.027592416533743495,
+                "flux_absorption": 0.027592416514911542,
+                "volume_flux_error": 1.8831953357834053e-11
+              }
+            ],
+            "interfaces": [
+              {
+                "interface": 0,
+                "relative_Et_jump": 1.2134544575215438e-15,
+                "relative_Ht_jump": 1.1945911787195022e-15
+              },
+              {
+                "interface": 1,
+                "relative_Et_jump": 1.3995781849173e-15,
+                "relative_Ht_jump": 1.0939222291697484e-15
+              }
+            ]
+          },
+          {
+            "polarization": "p",
+            "R": 0.08692636867202204,
+            "T": 0.905756330175421,
+            "far_absorption": 0.00731730115255691,
+            "volume_absorption": 0.007317298193188491,
+            "absorption_error": 2.9593684187229075e-09,
+            "raw_li_volume_absorption": 0.009485668005667131,
+            "raw_li_absorption_error": 0.002168366853110221,
+            "layers": [
+              {
+                "layer": 0,
+                "volume_absorption": 0.007317298193188491,
+                "flux_absorption": 0.007317301152556244,
+                "volume_flux_error": 2.9593677525890927e-09
+              }
+            ],
+            "interfaces": [
+              {
+                "interface": 0,
+                "relative_Et_jump": 1.8301995629437737e-12,
+                "relative_Ht_jump": 1.7504279785786928e-16
+              },
+              {
+                "interface": 1,
+                "relative_Et_jump": 1.756864672843227e-12,
+                "relative_Ht_jump": 9.589885913688315e-16
+              }
+            ]
+          }
+        ],
+        "mode": "1D Li + continuous-Dx reconstruction",
+        "solver": "grcwa",
+        "scope": "one nominal excitation; fixed interior probes and horizontal native interfaces",
+        "point": {
+          "variant": "nominal",
+          "wavelength_nm": 1550,
+          "theta_deg": 0,
+          "phi_deg": 0
+        },
+        "far_field_point_indices": [],
+        "source": "results/nearfield/followup/li/B05-summary.json",
+        "field_cross_framework": {
+          "status": "NOT_TESTED",
+          "reason": "No matched cross-framework reconstructed-field evidence"
+        },
+        "native_control": {
+          "status": "UNVERIFIED",
+          "checks": {
+            "absorption": true,
+            "layer_absorption": true,
+            "horizontal_boundary": true,
+            "field_order": false,
+            "field_mesh": false,
+            "absorption_refinement": false
+          },
+          "settings": {
+            "order": 512,
+            "grid": 8192,
+            "slices": 1,
+            "order_y": null
+          },
+          "quadrature": {
+            "field_grid": 4096,
+            "z_nodes": 128,
+            "probe_grid": 24
+          },
+          "final_metrics": {
+            "max_absorption_error": 0.0001018266238026113,
+            "max_layer_balance_error": 0.00010182662380416561,
+            "max_horizontal_tangential_jump": 1.9966877191777967e-12
+          },
+          "worst_checked_metrics": {
+            "max_absorption_error": 0.00048710247138032334,
+            "max_layer_balance_error": 0.00048710247138187765,
+            "max_horizontal_tangential_jump": 4.021508125332555e-12
+          },
+          "last_order_changes": [
+            {
+              "relative_E_all": 0.29258002940309524,
+              "relative_E_bulk": 0.26075203731276536,
+              "relative_E_boundary_band": 0.40517781308332285,
+              "relative_H_all": 0.0012508070240869324,
+              "relative_H_bulk": 0.0012712531820074167,
+              "relative_H_boundary_band": 0.0011779036349754736
+            },
+            {
+              "relative_E_all": 0.28675331964729944,
+              "relative_E_bulk": 0.2871464707417443,
+              "relative_E_boundary_band": 0.2842331211425414,
+              "relative_H_all": 0.0012327002599774996,
+              "relative_H_bulk": 0.0012702482436694584,
+              "relative_H_boundary_band": 0.001094011504340137
+            }
+          ],
+          "polarizations": [
+            {
+              "polarization": "s",
+              "R": 0.966205352057427,
+              "T": 0.006202231427661802,
+              "far_absorption": 0.02759241651491123,
+              "volume_absorption": 0.02759241374046676,
+              "absorption_error": 2.774444469305637e-09,
+              "layers": [
+                {
+                  "layer": 0,
+                  "volume_absorption": 0.02759241374046676,
+                  "flux_absorption": 0.027592416514911542,
+                  "volume_flux_error": 2.7744447815558626e-09
+                }
+              ],
+              "interfaces": [
+                {
+                  "interface": 0,
+                  "relative_Et_jump": 1.2134544575215438e-15,
+                  "relative_Ht_jump": 1.1945911787195022e-15
+                },
+                {
+                  "interface": 1,
+                  "relative_Et_jump": 1.3995781849173e-15,
+                  "relative_Ht_jump": 1.0939222291697484e-15
+                }
+              ]
+            },
+            {
+              "polarization": "p",
+              "R": 0.08852115331487126,
+              "T": 0.9014797167691714,
+              "far_absorption": 0.009999129915957305,
+              "volume_absorption": 0.009897303292154694,
+              "absorption_error": 0.0001018266238026113,
+              "layers": [
+                {
+                  "layer": 0,
+                  "volume_absorption": 0.009897303292154694,
+                  "flux_absorption": 0.00999912991595886,
+                  "volume_flux_error": 0.00010182662380416561
+                }
+              ],
+              "interfaces": [
+                {
+                  "interface": 0,
+                  "relative_Et_jump": 1.986954521619467e-12,
+                  "relative_Ht_jump": 2.376566728804521e-16
+                },
+                {
+                  "interface": 1,
+                  "relative_Et_jump": 1.9966877191777967e-12,
+                  "relative_Ht_jump": 1.0066291805105818e-15
+                }
+              ]
+            }
+          ]
+        }
       }
     },
     {
@@ -62333,6 +62970,10 @@
             "full_pass": true
           }
         ]
+      },
+      "near_field": {
+        "status": "NOT_STUDIED",
+        "scope": "No near-field evidence for this case"
       }
     },
     {
@@ -65460,6 +66101,142 @@
             "full_pass": true
           }
         ]
+      },
+      "near_field": {
+        "status": "PASS",
+        "checks": {
+          "absorption": true,
+          "layer_absorption": true,
+          "horizontal_boundary": true,
+          "field_order": true,
+          "field_mesh": true,
+          "absorption_refinement": true
+        },
+        "settings": {
+          "order": 15,
+          "grid": 768,
+          "slices": 1,
+          "order_y": null
+        },
+        "quadrature": {
+          "field_grid": 768,
+          "z_nodes": 48,
+          "probe_grid": 24
+        },
+        "final_metrics": {
+          "max_absorption_error": 2.0573820425084932e-14,
+          "max_layer_balance_error": 2.3571422591572855e-14,
+          "max_horizontal_tangential_jump": 2.0807245959501597e-15
+        },
+        "worst_checked_metrics": {
+          "max_absorption_error": 3.389022550936288e-06,
+          "max_layer_balance_error": 3.3890225502701543e-06,
+          "max_horizontal_tangential_jump": 2.0807245959501597e-15
+        },
+        "last_order_changes": [
+          {
+            "relative_E_all": 0.008774937498728257,
+            "relative_E_bulk": 0.00798214076781585,
+            "relative_E_boundary_band": 0.013692802210168461,
+            "relative_H_all": 0.0005283283590853616,
+            "relative_H_bulk": 0.0005086472293280128,
+            "relative_H_boundary_band": 0.0006761852814519801
+          },
+          {
+            "relative_E_all": 0.009095346162298018,
+            "relative_E_bulk": 0.00891410801988639,
+            "relative_E_boundary_band": 0.010479989303040171,
+            "relative_H_all": 0.000315074789497403,
+            "relative_H_bulk": 0.00028662209218752475,
+            "relative_H_boundary_band": 0.0004986666094588181
+          }
+        ],
+        "polarizations": [
+          {
+            "polarization": "s",
+            "R": 0.02641182010010514,
+            "T": 0.9479763162822473,
+            "far_absorption": 0.025611863617647557,
+            "volume_absorption": 0.025611863617626983,
+            "absorption_error": 2.0573820425084932e-14,
+            "layers": [
+              {
+                "layer": 0,
+                "volume_absorption": 0.025611863617626983,
+                "flux_absorption": 0.025611863617650554,
+                "volume_flux_error": 2.3571422591572855e-14
+              }
+            ],
+            "interfaces": [
+              {
+                "interface": 0,
+                "relative_Et_jump": 2.0807245959501597e-15,
+                "relative_Ht_jump": 8.026078290578946e-16
+              },
+              {
+                "interface": 1,
+                "relative_Et_jump": 3.6998163553634096e-16,
+                "relative_Ht_jump": 5.006111824895124e-16
+              }
+            ]
+          },
+          {
+            "polarization": "p",
+            "R": 0.02641182010010421,
+            "T": 0.9479763162822529,
+            "far_absorption": 0.025611863617642894,
+            "volume_absorption": 0.025611863617627195,
+            "absorption_error": 1.5699247457590104e-14,
+            "layers": [
+              {
+                "layer": 0,
+                "volume_absorption": 0.025611863617627195,
+                "flux_absorption": 0.02561186361764356,
+                "volume_flux_error": 1.6365381272365198e-14
+              }
+            ],
+            "interfaces": [
+              {
+                "interface": 0,
+                "relative_Et_jump": 8.891907894423891e-16,
+                "relative_Ht_jump": 7.965323741091555e-16
+              },
+              {
+                "interface": 1,
+                "relative_Et_jump": 1.1313825171898583e-15,
+                "relative_Ht_jump": 3.444577929968932e-16
+              }
+            ]
+          }
+        ],
+        "mode": "native Laurent",
+        "solver": "grcwa",
+        "scope": "one nominal excitation; fixed interior probes and horizontal native interfaces",
+        "point": {
+          "variant": "nominal",
+          "wavelength_nm": 700,
+          "theta_deg": 0,
+          "phi_deg": 0
+        },
+        "far_field_point_indices": [
+          1
+        ],
+        "source": "results/nearfield/followup/native/C01-summary.json",
+        "field_cross_framework": {
+          "status": "PASS",
+          "solvers": [
+            "grcwa",
+            "torcwa"
+          ],
+          "errors": {
+            "relative_E_all": 8.803816515338392e-13,
+            "relative_E_bulk": 8.736348361424517e-13,
+            "relative_E_boundary_band": 9.345286335726007e-13,
+            "relative_H_all": 4.3188038350984056e-13,
+            "relative_H_bulk": 4.325768056145755e-13,
+            "relative_H_boundary_band": 4.2575473582412035e-13
+          }
+        }
       }
     },
     {
@@ -68584,6 +69361,10 @@
             "full_pass": true
           }
         ]
+      },
+      "near_field": {
+        "status": "NOT_STUDIED",
+        "scope": "No near-field evidence for this case"
       }
     },
     {
@@ -71679,6 +72460,10 @@
             "full_pass": true
           }
         ]
+      },
+      "near_field": {
+        "status": "NOT_STUDIED",
+        "scope": "No near-field evidence for this case"
       }
     },
     {
@@ -76843,6 +77628,10 @@
             "full_pass": true
           }
         ]
+      },
+      "near_field": {
+        "status": "NOT_STUDIED",
+        "scope": "No near-field evidence for this case"
       }
     },
     {
@@ -86137,6 +86926,186 @@
             "full_pass": true
           }
         ]
+      },
+      "near_field": {
+        "status": "PASS",
+        "checks": {
+          "absorption": true,
+          "layer_absorption": true,
+          "horizontal_boundary": true,
+          "field_order": true,
+          "field_mesh": true,
+          "absorption_refinement": true
+        },
+        "settings": {
+          "order": 13,
+          "grid": 768,
+          "slices": 1,
+          "order_y": null
+        },
+        "quadrature": {
+          "field_grid": 768,
+          "z_nodes": 48,
+          "probe_grid": 24
+        },
+        "final_metrics": {
+          "max_absorption_error": 2.1094237467877974e-15,
+          "max_layer_balance_error": 4.9960036108132044e-15,
+          "max_horizontal_tangential_jump": 3.5376597105100945e-14
+        },
+        "worst_checked_metrics": {
+          "max_absorption_error": 4.9960036108132044e-15,
+          "max_layer_balance_error": 7.327471962526033e-15,
+          "max_horizontal_tangential_jump": 3.840447514280803e-13
+        },
+        "last_order_changes": [
+          {
+            "relative_E_all": 0.009819142612322284,
+            "relative_E_bulk": 0.008263918796212221,
+            "relative_E_boundary_band": 0.02034503935885065,
+            "relative_H_all": 0.0003980757173206834,
+            "relative_H_bulk": 0.0003846607425820331,
+            "relative_H_boundary_band": 0.0005146971668229629
+          },
+          {
+            "relative_E_all": 0.008357237118364742,
+            "relative_E_bulk": 0.006956953741078437,
+            "relative_E_boundary_band": 0.017616248818547148,
+            "relative_H_all": 0.0003990470024055466,
+            "relative_H_bulk": 0.0003522178302229271,
+            "relative_H_boundary_band": 0.000718260363399349
+          }
+        ],
+        "polarizations": [
+          {
+            "polarization": "s",
+            "R": 0.03501171573220258,
+            "T": 0.9649882842677956,
+            "far_absorption": 1.7763568394002505e-15,
+            "volume_absorption": 0.0,
+            "absorption_error": 1.7763568394002505e-15,
+            "layers": [
+              {
+                "layer": 0,
+                "volume_absorption": 0.0,
+                "flux_absorption": -1.2212453270876722e-15,
+                "volume_flux_error": 1.2212453270876722e-15
+              },
+              {
+                "layer": 1,
+                "volume_absorption": 0.0,
+                "flux_absorption": -1.1102230246251565e-16,
+                "volume_flux_error": 1.1102230246251565e-16
+              },
+              {
+                "layer": 2,
+                "volume_absorption": 0.0,
+                "flux_absorption": 2.220446049250313e-15,
+                "volume_flux_error": 2.220446049250313e-15
+              }
+            ],
+            "interfaces": [
+              {
+                "interface": 0,
+                "relative_Et_jump": 2.16313946507583e-14,
+                "relative_Ht_jump": 2.1540138559534827e-14
+              },
+              {
+                "interface": 1,
+                "relative_Et_jump": 2.888803211710803e-14,
+                "relative_Ht_jump": 2.1689849716392917e-14
+              },
+              {
+                "interface": 2,
+                "relative_Et_jump": 2.860331994103665e-14,
+                "relative_Ht_jump": 1.9554904427659066e-14
+              },
+              {
+                "interface": 3,
+                "relative_Et_jump": 3.192969225147503e-14,
+                "relative_Ht_jump": 2.5281545937530673e-14
+              }
+            ]
+          },
+          {
+            "polarization": "p",
+            "R": 0.03515635117726638,
+            "T": 0.9648436488227315,
+            "far_absorption": 2.1094237467877974e-15,
+            "volume_absorption": 0.0,
+            "absorption_error": 2.1094237467877974e-15,
+            "layers": [
+              {
+                "layer": 0,
+                "volume_absorption": 0.0,
+                "flux_absorption": 1.1102230246251565e-16,
+                "volume_flux_error": 1.1102230246251565e-16
+              },
+              {
+                "layer": 1,
+                "volume_absorption": 0.0,
+                "flux_absorption": 1.1102230246251565e-16,
+                "volume_flux_error": 1.1102230246251565e-16
+              },
+              {
+                "layer": 2,
+                "volume_absorption": 0.0,
+                "flux_absorption": -4.9960036108132044e-15,
+                "volume_flux_error": 4.9960036108132044e-15
+              }
+            ],
+            "interfaces": [
+              {
+                "interface": 0,
+                "relative_Et_jump": 2.253918516751469e-14,
+                "relative_Ht_jump": 2.236245982867082e-14
+              },
+              {
+                "interface": 1,
+                "relative_Et_jump": 1.9334747376011628e-14,
+                "relative_Ht_jump": 1.5976713415493247e-14
+              },
+              {
+                "interface": 2,
+                "relative_Et_jump": 2.720501166157341e-14,
+                "relative_Ht_jump": 1.4885356026908658e-14
+              },
+              {
+                "interface": 3,
+                "relative_Et_jump": 3.5376597105100945e-14,
+                "relative_Ht_jump": 2.9852140599722516e-14
+              }
+            ]
+          }
+        ],
+        "mode": "native Laurent",
+        "solver": "grcwa",
+        "scope": "one nominal excitation; fixed interior probes and horizontal native interfaces",
+        "point": {
+          "variant": "nominal",
+          "wavelength_nm": 1550,
+          "theta_deg": 0,
+          "phi_deg": 0
+        },
+        "far_field_point_indices": [
+          1
+        ],
+        "source": "results/nearfield/followup/native/C05-summary.json",
+        "field_cross_framework": {
+          "status": "PASS",
+          "solvers": [
+            "grcwa",
+            "torcwa"
+          ],
+          "errors": {
+            "relative_E_all": 7.161429092704155e-13,
+            "relative_E_bulk": 7.190069550561634e-13,
+            "relative_E_boundary_band": 6.832018647873005e-13,
+            "relative_H_all": 6.27713753130624e-13,
+            "relative_H_bulk": 6.189871158978987e-13,
+            "relative_H_boundary_band": 7.101541605242935e-13
+          }
+        }
       }
     },
     {
@@ -89882,6 +90851,10 @@
             "full_pass": true
           }
         ]
+      },
+      "near_field": {
+        "status": "NOT_STUDIED",
+        "scope": "No near-field evidence for this case"
       }
     }
   ],
@@ -89900,6 +90873,48 @@
       "wavenumber": "full-precision 2*pi/lambda",
       "cuda": "12.6",
       "gpu": "NVIDIA GeForce RTX 3090"
+    }
+  },
+  "validation_domains": {
+    "near_field": {
+      "status": "PARTIAL_SCOPE",
+      "cases_tested": 6,
+      "cases_total": 16,
+      "nominal_configurations_passed": 6,
+      "field_cross_framework_cases": 5,
+      "thresholds": {
+        "field_relative": 0.01,
+        "absorption_absolute": 0.001,
+        "absorption_refinement": 0.00025,
+        "tangential_relative": 1e-07,
+        "planar_reference_relative": 1e-08,
+        "cross_framework_relative": 1e-06
+      },
+      "coverage_unit": "case nominal excitation, not the full far-field sweep",
+      "limitations": [
+        "Meent, SPECTRA-RCWA and Lumerical near fields are not covered",
+        "Absorption checks validate per-layer integrals, not pointwise loss-density ground truth",
+        "Horizontal native interface algebra only; no certification of all lateral boundary traces",
+        "Fixed-probe global norms do not certify a maximum-norm local field error",
+        "B05 reconstructed fields have no matched cross-framework field comparison"
+      ],
+      "evidence_sha256": {
+        "results/nearfield/study.json": "b44a7459319fad3b78d9d34ab3da01eda47908fe9a21ee4be1ea39c6c41d76ff",
+        "results/nearfield/followup/summary.json": "2d4343b19784f1b6ebd3785fb9a8338d5284c194b633a016507928c8c77446f3"
+      }
+    },
+    "far_field": {
+      "status": "PASS",
+      "cases": 16,
+      "excitation_points": 80,
+      "possible_solver_reference_pairs": 320,
+      "power_pairs": 320,
+      "power_passes": 320,
+      "full_passes": 320
+    },
+    "combined": {
+      "status": "PARTIAL_SCOPE",
+      "reason": "See per-domain results; near-field coverage is limited to selected nominal configurations"
     }
   }
 }

@@ -3,9 +3,22 @@
 The first study uses grcwa 0.1.2 on the CPU and torcwa 0.1.4.2 on CUDA, with
 matched native Laurent material operators and complex128 fields, on nominal
 A02, A04, B01, B05, C01 and C05 points. It is an
-independent research dataset, not an extension of the certified far-field coverage.
+integrated validation domain in the same benchmark. Its coverage is recorded
+separately from the far-field sweep and does not expand that sweep's certification.
 See [server measurements](../results/nearfield/README.md) and
 [cross-framework internal fields](../results/nearfield/CROSS_FRAMEWORK.md).
+
+The authoritative combined view is [BENCHMARK_REPORT.md](../BENCHMARK_REPORT.md).
+`results/benchmark.json` stores `validation_domains` and a `near_field` evidence
+record for each case. Missing near-field cases are `NOT_STUDIED`; combined coverage
+is `PARTIAL_SCOPE`. B05's native control remains independently visible and its
+reconstructed fields do not inherit the native mode's cross-framework comparison.
+
+```bash
+rcwa-cv benchmark --reuse-published    # assemble and verify saved evidence
+rcwa-cv benchmark --domain near-field # recompute only the near-field domain
+rcwa-cv benchmark                     # recompute both domains
+```
 
 The [higher-order follow-up](../results/nearfield/followup/README.md) retains
 the pilot evidence and uses checkpointed order ladders with two successive
@@ -108,6 +121,7 @@ python -m rcwa_cv.validation.nearfield_followup --case B05 --li --output .runs/n
 python -m pytest -q --junitxml=.runs/nearfield-followup-tests.xml
 python -m rcwa_cv.validation.nearfield_followup_cross
 python -m rcwa_cv.validation.nearfield_publish
+rcwa-cv benchmark --reuse-published
 ```
 
 The initial raw native run is followed by the separate Li run. Checkpoint
@@ -123,7 +137,7 @@ Li reconstruction mode and does not replace the field-convergence criteria.
 cd /data/rcwa/rcwa-cross-validation
 source .venv/bin/activate
 python -m pytest tests/test_nearfield.py -q
-bash scripts/run_nearfield_linux.sh
+rcwa-cv benchmark --domain near-field
 ```
 
 Published results were recomputed on the Linux server and reside in

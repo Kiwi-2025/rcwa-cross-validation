@@ -9,10 +9,10 @@ from importlib.metadata import version
 
 from ..case_loader import ROOT
 
-def main():
+def publish(native_cache=None, li_cache=None):
     root = ROOT
     destination = root/'results/nearfield/followup'
-    sources = {'native': root/'.runs/nearfield-followup', 'li': root/'.runs/nearfield-li'}
+    sources = {'native': native_cache or root/'.runs/nearfield-followup', 'li': li_cache or root/'.runs/nearfield-li'}
     destination.mkdir(parents=True, exist_ok=True)
     summary = {'created_utc': datetime.now(timezone.utc).isoformat(), 'host': platform.platform(), 'modes': {}}
     for mode, folder in sources.items():
@@ -38,8 +38,12 @@ def main():
     summary['selected_case_modes'] = {name: {'mode': 'li' if name == 'B05' else 'native',
                                            'status': r['status'], 'settings': r['final_settings']}
                                       for name, r in selected.items()}
-    suites = list(ET.parse(root/'.runs/nearfield-followup-tests.xml').getroot().iter('testsuite'))
-    summary['tests'] = {key: sum(int(s.get(key, 0)) for s in suites) for key in ('tests', 'failures', 'errors', 'skipped')}
+    test_path = root/'.runs/nearfield-followup-tests.xml'
+    if test_path.exists():
+        suites = list(ET.parse(test_path).getroot().iter('testsuite'))
+        summary['tests'] = {key: sum(int(s.get(key, 0)) for s in suites) for key in ('tests', 'failures', 'errors', 'skipped')}
+    else:
+        summary['tests'] = {'status': 'NOT_RUN'}
     summary['software'] = {name: version(name) for name in ('grcwa', 'numpy', 'scipy', 'rcwa-cross-validation')}
     cross = json.loads((sources['native']/'cross-native.json').read_text())
     if len(cross['cases']) != 3 or any(row['status'] != 'PASS' for row in cross['cases']):
@@ -101,6 +105,10 @@ def main():
                                 for p in sorted(destination.rglob('*')) if p.is_file() and p != destination/'summary.json'}
     (destination/'summary.json').write_text(json.dumps(summary, indent=2)+'\n')
     print([(mode, [(r['case'], r['status'], r['final_settings']['order']) for r in records]) for mode, records in summary['modes'].items()])
+
+
+def main():
+    publish()
 
 
 if __name__ == '__main__':

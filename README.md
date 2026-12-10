@@ -20,7 +20,11 @@ $env:RCWA_SPECTRA_DEVICE = 'cpu'  # or cuda:0
 
 ## Conclusion
 
-**For routine problems similar to the benchmark cases, we have high confidence that the tested open-source solver configurations agree with Lumerical within the reported tolerances.**
+**The tested far-field configurations agree with Lumerical; local-field accuracy needs independent convergence evidence.**
+
+All 320 eligible comparisons across 16 cases and 80 far-field excitation points pass the recorded tolerances. Near-field, volume-absorption and horizontal-interface checks now form a second validation domain in the same benchmark. Six selected nominal configurations pass: A02/A04 planar controls, native B01/C01/C05, and B05 with Li factorization and continuous-Dx reconstruction.
+
+The original B05 Laurent near field remains unverified even though its far-field comparison passes. Near-field evidence covers selected grcwa configurations and matched torcwa fields where available; it does not certify every solver, sweep point or local material-boundary trace.
 
 | Start here | Contents |
 | --- | --- |
@@ -75,6 +79,14 @@ On Windows, install [uv](https://docs.astral.sh/uv/), use a compatible NVIDIA dr
 & .\scripts\setup_windows.ps1
 & .\.venv\Scripts\rcwa-cv.exe benchmark
 ```
+
+`benchmark` now runs both far-field and near-field validation domains. Use
+`benchmark --domain far-field` or `benchmark --domain near-field` to recompute
+one domain. Use `benchmark --reuse-published` to validate the saved evidence
+and rebuild the unified dataset and report without running any solver.
+Near-field checkpoints default to `.runs/nearfield-followup` and `.runs/nearfield-li`;
+`--nearfield-cache` changes their parent directory. Near-field reproduction
+requires grcwa and CUDA-enabled torcwa; the full far-field run also requires Lumerical.
 
 The benchmark verifies the planar reference, refines the periodic calculations, and updates the report, figures, and single dataset. It resumes A and C from the local convergence cache and reuses the published B evidence when the case definitions and solver versions match. To recompute all three groups from scratch, use `benchmark --fresh-b --cache .runs/full-rebuild` with a new cache directory. The setup installs CUDA PyTorch, SPECTRA-RCWA and Jupyter. Future `benchmark` runs include SPECTRA-RCWA; B evidence missing that solver is recomputed instead of being reused as a complete cohort. For a nonstandard Lumerical installation, set `lumapi_path` in `configs/local.yaml` using [the example](configs/local.example.yaml).
 
