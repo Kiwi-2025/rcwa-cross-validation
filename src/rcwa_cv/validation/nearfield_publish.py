@@ -31,19 +31,35 @@ def main():
         for path in sorted(folder.glob('*.npz')):
             shutil.copy2(path, target/path.name)
         summary['modes'][mode] = records
+    native_by_case = {r['case']: r for r in summary['modes']['native']}
+    li_by_case = {r['case']: r for r in summary['modes']['li']}
+    selected = {name: native_by_case[name] for name in ('B01', 'C01', 'C05')}
+    selected['B05'] = li_by_case['B05']
+    summary['selected_case_modes'] = {name: {'mode': 'li' if name == 'B05' else 'native',
+                                           'status': r['status'], 'settings': r['final_settings']}
+                                      for name, r in selected.items()}
     suites = list(ET.parse(root/'.runs/nearfield-followup-tests.xml').getroot().iter('testsuite'))
     summary['tests'] = {key: sum(int(s.get(key, 0)) for s in suites) for key in ('tests', 'failures', 'errors', 'skipped')}
     summary['software'] = {name: version(name) for name in ('grcwa', 'numpy', 'scipy', 'rcwa-cross-validation')}
+    cross = json.loads((sources['native']/'cross-native.json').read_text())
+    if len(cross['cases']) != 3 or any(row['status'] != 'PASS' for row in cross['cases']):
+        raise RuntimeError('Final native cross-framework checks are incomplete or failing')
+    summary['native_cross_framework'] = cross
     summary['source_sha256'] = {str(p): hashlib.sha256(p.read_bytes()).hexdigest()
                                 for p in (root/'src/rcwa_cv/validation/nearfield.py',
                                           root/'src/rcwa_cv/validation/nearfield_followup.py',
-                                          root/'src/rcwa_cv/validation/nearfield_li.py', root/'src/rcwa_cv/validation/nearfield_cache.py', root/'tests/test_nearfield.py', Path(__file__))}
+                                          root/'src/rcwa_cv/validation/nearfield_li.py', root/'src/rcwa_cv/validation/nearfield_cache.py',
+                                          root/'src/rcwa_cv/validation/nearfield_followup_cross.py', root/'src/rcwa_cv/validation/nearfield_cross.py',
+                                          root/'tests/test_nearfield.py', Path(__file__))}
     (destination/'summary.json').write_text(json.dumps(summary, indent=2)+'\n')
     lines = ['# Higher-order near-field follow-up', '',
+             f"Under the stated fixed-probe criteria, {sum(r['status'] == 'PASS' for r in selected.values())}/4 selected case/mode combinations pass: "
+             'native Laurent for B01/C01/C05 and Li/continuous-Dx reconstruction for B05. '
+             f"The native B05 control remains {native_by_case['B05']['status']}.", '',
              'Nominal points and the original fixed physical probes are retained. Thresholds remain 1% in global E/H changes, '
              '1e-3 in volume/flux absorption balance, 2.5e-4 in absorption refinement and 1e-7 in horizontal native tangential residuals. '
              'Two successive Fourier refinements must pass. Physical checks cover the final three orders and independent material/xy/z refinements.', '',
-             '| Case | Mode | Final half-order | Last E change | Last H change | Max absorption error | Status |',
+             '| Case | Mode | Final half-order | Last relative E change | Last relative H change | Max absorption error | Status |',
              '| --- | --- | --- | --- | --- | --- | --- |']
     for mode, records in summary['modes'].items():
         for rec in records:
@@ -59,7 +75,10 @@ def main():
               'The FFT absorption quadrature is algebraically equivalent to the explicit spatial midpoint sum. '
               'It samples the physical local loss independently of the solver material convolution. '
               'See `summary.json` for per-polarization/per-layer balance, bulk and boundary-band changes, settings, tests and provenance. '
-              'Each mode directory contains every saved field measurement for reproduction.']
+              'Each mode directory contains every saved field measurement for reproduction.', '',
+              'The final native settings of B01, C01 and C05 are also checked against torcwa GPU internal fields '
+              'at the same physical probes, with a relative tolerance of 1e-6. See `native/cross-native.json`. '
+              'This GPU check does not cover the separate B05 Li reconstruction mode.']
     (destination/'README.md').write_text('\n'.join(lines)+'\n')
     import matplotlib
     matplotlib.use('Agg')

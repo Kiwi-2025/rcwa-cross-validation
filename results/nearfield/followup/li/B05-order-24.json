@@ -1,0 +1,159 @@
+{
+  "identity": {
+    "case_definition": {
+      "id": "B05",
+      "title": "Wire-grid polarizer",
+      "description": "Compare polarized transmission, absorption and extinction for a metal wire-grid polarizer.",
+      "periodic_dimensions": 1,
+      "period_nm": [
+        200,
+        20
+      ],
+      "epsilon_incident": 1.0,
+      "epsilon_exit": 2.25,
+      "layers": [
+        {
+          "thickness_nm": 100,
+          "epsilon": 1.0,
+          "shapes": [
+            {
+              "kind": "rectangle",
+              "epsilon": [
+                -100.0,
+                10.0
+              ],
+              "width_nm": 100,
+              "length_nm": null
+            }
+          ]
+        }
+      ],
+      "wavelength_nm": 1550,
+      "theta_deg": 0,
+      "phi_deg": 0,
+      "scan": {
+        "wavelength_nm": {
+          "start": 1200,
+          "stop": 1800,
+          "count": 61,
+          "quick": [
+            1200,
+            1500,
+            1800
+          ]
+        }
+      },
+      "variants": {}
+    },
+    "plan": {
+      "orders": [
+        16,
+        24,
+        32,
+        48,
+        64,
+        96,
+        128,
+        192,
+        256,
+        384
+      ],
+      "grid": 8192,
+      "xy": 8192,
+      "nz": 128
+    },
+    "code_sha256": {
+      "nearfield_followup.py": "f6b8d84f7ae85797a528fe24bc02ea0f6ee1a4b03ed6df34b82568c5f5656dc8",
+      "nearfield.py": "466b2f02031f612e05d9f05aedf6c36c0d924affb883ee47c8537ceb94abb846",
+      "nearfield_li.py": "b7c0207f2bcc50fd9d21d2c9c3c07c5b27e60356b3ee089718a2f73c6e2c7baf"
+    },
+    "numerical_mode": "Li with continuous-Dx reconstruction",
+    "settings": {
+      "order": 24,
+      "grid": 8192,
+      "slices": 1,
+      "order_y": null
+    },
+    "xy": 8192,
+    "nz": 128
+  },
+  "measurement": {
+    "settings": {
+      "order": 24,
+      "grid": 8192,
+      "slices": 1,
+      "order_y": null
+    },
+    "field_grid": 8192,
+    "z_nodes": 128,
+    "probe_grid": 24,
+    "probe_shape": [
+      24,
+      1
+    ],
+    "polarizations": [
+      {
+        "polarization": "s",
+        "R": 0.9662053208359309,
+        "T": 0.006202007297177334,
+        "far_absorption": 0.027592671866891752,
+        "volume_absorption": 0.027592671866890916,
+        "absorption_error": 8.36136715420821e-16,
+        "raw_li_volume_absorption": 0.027592671866890916,
+        "raw_li_absorption_error": 8.36136715420821e-16,
+        "layers": [
+          {
+            "layer": 0,
+            "volume_absorption": 0.027592671866890916,
+            "flux_absorption": 0.027592671866891662,
+            "volume_flux_error": 7.4593109467002705e-16
+          }
+        ],
+        "interfaces": [
+          {
+            "interface": 0,
+            "relative_Et_jump": 3.0165510566067145e-16,
+            "relative_Ht_jump": 3.3661945454783113e-16
+          },
+          {
+            "interface": 1,
+            "relative_Et_jump": 4.694409814274878e-16,
+            "relative_Ht_jump": 8.565618668342572e-16
+          }
+        ]
+      },
+      {
+        "polarization": "p",
+        "R": 0.08696864775544799,
+        "T": 0.9038351827576198,
+        "far_absorption": 0.009196169486932249,
+        "volume_absorption": 0.009196169486828075,
+        "absorption_error": 1.0417361417935922e-13,
+        "raw_li_volume_absorption": 0.07860445454075608,
+        "raw_li_absorption_error": 0.06940828505382383,
+        "layers": [
+          {
+            "layer": 0,
+            "volume_absorption": 0.009196169486828075,
+            "flux_absorption": 0.009196169486931804,
+            "volume_flux_error": 1.0372952496950916e-13
+          }
+        ],
+        "interfaces": [
+          {
+            "interface": 0,
+            "relative_Et_jump": 3.469688613611237e-14,
+            "relative_Ht_jump": 1.8915160230990383e-16
+          },
+          {
+            "interface": 1,
+            "relative_Et_jump": 4.4576685680076773e-14,
+            "relative_Ht_jump": 1.2685557301947199e-15
+          }
+        ]
+      }
+    ],
+    "numerical_mode": "1D Li inverse rule with continuous-Dx reconstruction",
+    "boundary_scope": "native Fourier horizontal interface algebra"
+  }
+}

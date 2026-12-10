@@ -28,7 +28,7 @@ $env:RCWA_SPECTRA_DEVICE = 'cpu'  # or cuda:0
 | [Case catalog](cases/README.md) | Physical scenarios, possible applications, notebooks, and Lumerical models |
 | [Numerical dataset](results/benchmark.json) | Point coordinates, final solver settings, refinement evidence, optical samples, and eligible comparisons |
 | [Comparison conventions](docs/conventions.md) | Polarization, reference planes, tolerances, and convergence criteria |
-| [Near-field and absorption study](results/nearfield/README.md) | Internal E/H, horizontal interface continuity, independent volume absorption, and separate convergence checks |
+| [Near-field and absorption study](results/nearfield/followup/README.md) | Higher-order internal E/H, independent volume absorption, interface checks, and retained pilot evidence |
 
 ## Physical scenarios
 

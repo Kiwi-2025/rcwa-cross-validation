@@ -7,6 +7,11 @@ independent research dataset, not an extension of the certified far-field covera
 See [server measurements](../results/nearfield/README.md) and
 [cross-framework internal fields](../results/nearfield/CROSS_FRAMEWORK.md).
 
+The [higher-order follow-up](../results/nearfield/followup/README.md) retains
+the pilot evidence and uses checkpointed order ladders with two successive
+passing changes, followed by independent material-grid and xy/z quadrature
+checks. It applies the same numerical thresholds to the original fixed probes.
+
 ## Independent absorption
 
 For exp(-i omega t), nonmagnetic isotropic materials and impedance-normalized
@@ -67,6 +72,50 @@ Cross-framework tolerance is 1e-6 in relative E/H L2 norms, with bulk and bounda
 bands also reported. Agreement of the matched discrete operators does not prove
 order convergence. Independent analytic E/H reference values remain planar only.
 Meent, SPECTRA-RCWA and Lumerical near fields are outside this first study.
+
+## Higher-order and reconstructed normal fields
+
+The follow-up extends the native Laurent calculation separately from the pilot.
+It evaluates the spatial midpoint absorption quadrature through an FFT of the
+sampled physical loss, followed by a quadratic form in the Fourier fields.
+This is algebraically identical to the explicit spatial sum, as verified by
+tests at oblique incidence and nonzero azimuth. It avoids synthesizing large
+transverse field arrays at every integration depth. No flux or native volume
+integral is used to calculate absorption.
+
+B05 additionally has a distinct 1D Li inverse-rule mode. Its normal electric
+component is reconstructed from the continuous displacement Dx divided by the
+physical local permittivity, following equation (4) of the cited paper.
+The stored displacement variable is Dx/epsilon0, consistent with relative permittivity.
+Other E components and H retain their native Fourier reconstruction. Absorption
+uses the local weight Im(eps)/|eps|^2 for |Dx|^2, plus Im(eps) for the tangential
+electric components. The raw Li electric-field absorption is also retained as
+a control. Independent tests compare R/T to the existing Li far-field adapter
+and check the reconstructed volume loss against the exterior energy deficit.
+
+These are different numerical modes, not interchangeable convergence claims.
+The horizontal-interface residuals check the native Fourier solution; they do
+not certify corrected point traces at interface corners. The original bulk
+and boundary-band diagnostics, including changes exceeding 1% in a boundary
+band, remain visible even if the global 1% criterion passes. Passing means
+only the stated fixed-probe criteria passed, not convergence in a maximum norm.
+The global relative L2 norms pool the two incident polarizations and all fixed
+interior probes, as in the original pilot.
+
+```bash
+bash scripts/run_nearfield_followup.sh
+python -m rcwa_cv.validation.nearfield_followup --case B05 --li --output .runs/nearfield-li
+python -m pytest -q --junitxml=.runs/nearfield-followup-tests.xml
+python -m rcwa_cv.validation.nearfield_followup_cross
+python -m rcwa_cv.validation.nearfield_publish
+```
+
+The initial raw native run is followed by the separate Li run. Checkpoint
+identity validates the case, settings, quadrature and field-evaluation source
+hashes; extending the order ladder may reuse identical measurements.
+Final native B01/C01/C05 settings are also compared with torcwa GPU internal
+fields at the same probes. This additional check excludes the separate B05
+Li reconstruction mode and does not replace the field-convergence criteria.
 
 ## Reproduce
 

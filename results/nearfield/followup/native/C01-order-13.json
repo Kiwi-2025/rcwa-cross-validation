@@ -1,0 +1,147 @@
+{
+  "identity": {
+    "case_definition": {
+      "id": "C01",
+      "title": "Perforated absorbing film",
+      "description": "Compare reflection, transmission, and absorption in a thin perforated film on glass.",
+      "periodic_dimensions": 2,
+      "period_nm": [
+        400,
+        400
+      ],
+      "epsilon_incident": 1.0,
+      "epsilon_exit": 2.25,
+      "layers": [
+        {
+          "thickness_nm": 65,
+          "epsilon": [
+            1.6891,
+            0.078
+          ],
+          "shapes": [
+            {
+              "kind": "circle",
+              "epsilon": 1.0,
+              "radius_nm": 90
+            }
+          ]
+        }
+      ],
+      "wavelength_nm": 700,
+      "theta_deg": 0,
+      "phi_deg": 0,
+      "scan": {
+        "wavelength_nm": {
+          "start": 650,
+          "stop": 780,
+          "count": 14,
+          "quick": [
+            650,
+            700,
+            780
+          ]
+        }
+      },
+      "variants": {}
+    },
+    "plan": {
+      "orders": [
+        5,
+        7,
+        9,
+        11,
+        13,
+        15
+      ],
+      "grid": 768,
+      "xy": 768,
+      "nz": 48
+    },
+    "code_sha256": {
+      "nearfield_followup.py": "c2cd1bff6c22cd4ab43a750ab02511e58465c8fb32c7e8fca8661f3a6174f93d",
+      "nearfield.py": "466b2f02031f612e05d9f05aedf6c36c0d924affb883ee47c8537ceb94abb846"
+    },
+    "settings": {
+      "order": 13,
+      "grid": 768,
+      "slices": 1,
+      "order_y": null
+    },
+    "xy": 768,
+    "nz": 48
+  },
+  "measurement": {
+    "settings": {
+      "order": 13,
+      "grid": 768,
+      "slices": 1,
+      "order_y": null
+    },
+    "field_grid": 768,
+    "z_nodes": 48,
+    "absorption_method": "fft_quadrature",
+    "probe_grid": 24,
+    "probe_shape": [
+      24,
+      24
+    ],
+    "polarizations": [
+      {
+        "polarization": "s",
+        "R": 0.02641241781162165,
+        "T": 0.9479699831729613,
+        "far_absorption": 0.025617599015417047,
+        "volume_absorption": 0.025617599015417283,
+        "absorption_error": 2.3592239273284576e-16,
+        "layers": [
+          {
+            "layer": 0,
+            "volume_absorption": 0.025617599015417283,
+            "flux_absorption": 0.025617599015417603,
+            "volume_flux_error": 3.191891195797325e-16
+          }
+        ],
+        "interfaces": [
+          {
+            "interface": 0,
+            "relative_Et_jump": 4.507949765423117e-16,
+            "relative_Ht_jump": 4.948768845219585e-16
+          },
+          {
+            "interface": 1,
+            "relative_Et_jump": 8.802309823637266e-16,
+            "relative_Ht_jump": 5.999905764092575e-16
+          }
+        ]
+      },
+      {
+        "polarization": "p",
+        "R": 0.026412417811622214,
+        "T": 0.9479699831729583,
+        "far_absorption": 0.02561759901541949,
+        "volume_absorption": 0.025617599015417238,
+        "absorption_error": 2.2516710718178956e-15,
+        "layers": [
+          {
+            "layer": 0,
+            "volume_absorption": 0.025617599015417238,
+            "flux_absorption": 0.02561759901541949,
+            "volume_flux_error": 2.2516710718178956e-15
+          }
+        ],
+        "interfaces": [
+          {
+            "interface": 0,
+            "relative_Et_jump": 6.291685028239915e-16,
+            "relative_Ht_jump": 6.068941341534165e-16
+          },
+          {
+            "interface": 1,
+            "relative_Et_jump": 8.399993272421721e-16,
+            "relative_Ht_jump": 4.081986770061311e-16
+          }
+        ]
+      }
+    ]
+  }
+}

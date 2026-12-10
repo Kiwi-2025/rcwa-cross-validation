@@ -1,0 +1,219 @@
+{
+  "identity": {
+    "case_definition": {
+      "id": "C05",
+      "title": "Shifted dielectric bilayer",
+      "description": "Compare transmission amplitude and phase for two shallow dielectric patterns with a lateral offset.",
+      "periodic_dimensions": 2,
+      "period_nm": [
+        700,
+        700
+      ],
+      "epsilon_incident": 1.0,
+      "epsilon_exit": 2.25,
+      "layers": [
+        {
+          "thickness_nm": 60,
+          "epsilon": 1.0,
+          "shapes": [
+            {
+              "kind": "rectangle",
+              "epsilon": 1.69,
+              "width_nm": 200,
+              "length_nm": 300,
+              "shift_scan": true
+            }
+          ]
+        },
+        {
+          "thickness_nm": 80,
+          "epsilon": 1.0,
+          "shapes": []
+        },
+        {
+          "thickness_nm": 60,
+          "epsilon": 1.0,
+          "shapes": [
+            {
+              "kind": "rectangle",
+              "epsilon": 1.69,
+              "width_nm": 350,
+              "length_nm": 350
+            }
+          ]
+        }
+      ],
+      "wavelength_nm": 1550,
+      "theta_deg": 0,
+      "phi_deg": 0,
+      "scan": {
+        "wavelength_nm": {
+          "start": 1300,
+          "stop": 1800,
+          "count": 11,
+          "quick": [
+            1300,
+            1550,
+            1800
+          ]
+        }
+      },
+      "variants": {
+        "quarter_shift": {
+          "shift_nm": 175
+        },
+        "half_shift": {
+          "shift_nm": 350
+        }
+      }
+    },
+    "plan": {
+      "orders": [
+        5,
+        7,
+        9,
+        11,
+        13,
+        15,
+        17,
+        19,
+        21
+      ],
+      "grid": 768,
+      "xy": 768,
+      "nz": 48
+    },
+    "code_sha256": {
+      "nearfield_followup.py": "1a15e6aa1a56dcb6787fa6535196906adbf05365ab0fb2adf3c144a288d199c8",
+      "nearfield.py": "466b2f02031f612e05d9f05aedf6c36c0d924affb883ee47c8537ceb94abb846",
+      "nearfield_cache.py": "236ae80b473fa586788831875a8dc8f12bf9f246a2c3171fc3facb316c4811ba"
+    },
+    "numerical_mode": "native Laurent",
+    "settings": {
+      "order": 13,
+      "grid": 384,
+      "slices": 1,
+      "order_y": null
+    },
+    "xy": 768,
+    "nz": 48
+  },
+  "measurement": {
+    "settings": {
+      "order": 13,
+      "grid": 384,
+      "slices": 1,
+      "order_y": null
+    },
+    "field_grid": 768,
+    "z_nodes": 48,
+    "absorption_method": "fft_quadrature",
+    "probe_grid": 24,
+    "probe_shape": [
+      24,
+      24
+    ],
+    "polarizations": [
+      {
+        "polarization": "s",
+        "R": 0.0350337961501861,
+        "T": 0.9649662038498173,
+        "far_absorption": -3.4416913763379853e-15,
+        "volume_absorption": 0.0,
+        "absorption_error": 3.4416913763379853e-15,
+        "layers": [
+          {
+            "layer": 0,
+            "volume_absorption": 0.0,
+            "flux_absorption": -3.9968028886505635e-15,
+            "volume_flux_error": 3.9968028886505635e-15
+          },
+          {
+            "layer": 1,
+            "volume_absorption": 0.0,
+            "flux_absorption": 0.0,
+            "volume_flux_error": 0.0
+          },
+          {
+            "layer": 2,
+            "volume_absorption": 0.0,
+            "flux_absorption": -1.6653345369377348e-15,
+            "volume_flux_error": 1.6653345369377348e-15
+          }
+        ],
+        "interfaces": [
+          {
+            "interface": 0,
+            "relative_Et_jump": 3.973446081469331e-14,
+            "relative_Ht_jump": 3.861138733667838e-14
+          },
+          {
+            "interface": 1,
+            "relative_Et_jump": 1.9184609372093354e-14,
+            "relative_Ht_jump": 1.1818448411592373e-14
+          },
+          {
+            "interface": 2,
+            "relative_Et_jump": 2.1618893827625335e-14,
+            "relative_Ht_jump": 1.062202843728251e-14
+          },
+          {
+            "interface": 3,
+            "relative_Et_jump": 1.1635468905570253e-13,
+            "relative_Ht_jump": 9.159391585578415e-14
+          }
+        ]
+      },
+      {
+        "polarization": "p",
+        "R": 0.035175353183220744,
+        "T": 0.9648246468167754,
+        "far_absorption": 3.885780586188048e-15,
+        "volume_absorption": 0.0,
+        "absorption_error": 3.885780586188048e-15,
+        "layers": [
+          {
+            "layer": 0,
+            "volume_absorption": 0.0,
+            "flux_absorption": 1.7763568394002505e-15,
+            "volume_flux_error": 1.7763568394002505e-15
+          },
+          {
+            "layer": 1,
+            "volume_absorption": 0.0,
+            "flux_absorption": 2.220446049250313e-16,
+            "volume_flux_error": 2.220446049250313e-16
+          },
+          {
+            "layer": 2,
+            "volume_absorption": 0.0,
+            "flux_absorption": 4.440892098500626e-16,
+            "volume_flux_error": 4.440892098500626e-16
+          }
+        ],
+        "interfaces": [
+          {
+            "interface": 0,
+            "relative_Et_jump": 2.391113392324397e-14,
+            "relative_Ht_jump": 2.0855542457285277e-14
+          },
+          {
+            "interface": 1,
+            "relative_Et_jump": 3.840447514280803e-13,
+            "relative_Ht_jump": 1.3202842756305393e-13
+          },
+          {
+            "interface": 2,
+            "relative_Et_jump": 3.1009324423542336e-14,
+            "relative_Ht_jump": 1.7440685960845715e-14
+          },
+          {
+            "interface": 3,
+            "relative_Et_jump": 6.511601519603222e-14,
+            "relative_Ht_jump": 5.225719864052193e-14
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,155 @@
+{
+  "identity": {
+    "case_definition": {
+      "id": "B01",
+      "title": "Binary dielectric grating",
+      "description": "Compare individual propagating orders and order cutoffs. Sample both sides of Rayleigh thresholds.",
+      "periodic_dimensions": 1,
+      "period_nm": [
+        1000,
+        100
+      ],
+      "epsilon_incident": 1.0,
+      "epsilon_exit": 2.25,
+      "layers": [
+        {
+          "thickness_nm": 300,
+          "epsilon": 1.0,
+          "shapes": [
+            {
+              "kind": "rectangle",
+              "epsilon": 4,
+              "width_nm": 500,
+              "length_nm": null
+            }
+          ]
+        }
+      ],
+      "wavelength_nm": 820,
+      "theta_deg": 0,
+      "phi_deg": 0,
+      "scan": {
+        "wavelength_nm": {
+          "start": 505,
+          "stop": 1800,
+          "count": 80,
+          "extra": [
+            749.9,
+            750.1,
+            999.9,
+            1000.1,
+            1499.9,
+            1500.1
+          ],
+          "quick": [
+            620,
+            820,
+            1050,
+            1580
+          ]
+        }
+      },
+      "variants": {}
+    },
+    "plan": {
+      "orders": [
+        16,
+        24,
+        32,
+        48,
+        64,
+        96,
+        128
+      ],
+      "grid": 4096,
+      "xy": 2048,
+      "nz": 64
+    },
+    "code_sha256": {
+      "nearfield_followup.py": "c2cd1bff6c22cd4ab43a750ab02511e58465c8fb32c7e8fca8661f3a6174f93d",
+      "nearfield.py": "466b2f02031f612e05d9f05aedf6c36c0d924affb883ee47c8537ceb94abb846"
+    },
+    "settings": {
+      "order": 128,
+      "grid": 2048,
+      "slices": 1,
+      "order_y": null
+    },
+    "xy": 2048,
+    "nz": 64
+  },
+  "measurement": {
+    "settings": {
+      "order": 128,
+      "grid": 2048,
+      "slices": 1,
+      "order_y": null
+    },
+    "field_grid": 2048,
+    "z_nodes": 64,
+    "absorption_method": "fft_quadrature",
+    "probe_grid": 24,
+    "probe_shape": [
+      24,
+      1
+    ],
+    "polarizations": [
+      {
+        "polarization": "s",
+        "R": 0.1606937684546252,
+        "T": 0.8393062315455471,
+        "far_absorption": -1.723066134218243e-13,
+        "volume_absorption": 0.0,
+        "absorption_error": 1.723066134218243e-13,
+        "layers": [
+          {
+            "layer": 0,
+            "volume_absorption": 0.0,
+            "flux_absorption": -1.7197354651443675e-13,
+            "volume_flux_error": 1.7197354651443675e-13
+          }
+        ],
+        "interfaces": [
+          {
+            "interface": 0,
+            "relative_Et_jump": 3.036292139090086e-15,
+            "relative_Ht_jump": 1.5427093955761661e-15
+          },
+          {
+            "interface": 1,
+            "relative_Et_jump": 8.21291423752595e-16,
+            "relative_Ht_jump": 6.207117657486433e-16
+          }
+        ]
+      },
+      {
+        "polarization": "p",
+        "R": 0.10887120142366201,
+        "T": 0.8911287985782483,
+        "far_absorption": -1.910360758472507e-12,
+        "volume_absorption": 0.0,
+        "absorption_error": 1.910360758472507e-12,
+        "layers": [
+          {
+            "layer": 0,
+            "volume_absorption": 0.0,
+            "flux_absorption": -1.9090284908429567e-12,
+            "volume_flux_error": 1.9090284908429567e-12
+          }
+        ],
+        "interfaces": [
+          {
+            "interface": 0,
+            "relative_Et_jump": 1.1523012844972086e-14,
+            "relative_Ht_jump": 1.017979143811107e-14
+          },
+          {
+            "interface": 1,
+            "relative_Et_jump": 7.622530930787063e-15,
+            "relative_Ht_jump": 2.7293374760559163e-15
+          }
+        ]
+      }
+    ]
+  }
+}

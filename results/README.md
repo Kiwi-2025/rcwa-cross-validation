@@ -4,6 +4,9 @@ The [near-field pilot](nearfield/README.md) provides a separate server dataset
 for internal E/H, horizontal interface residuals and independent volume absorption,
 with a [grcwa CPU versus torcwa GPU comparison](nearfield/CROSS_FRAMEWORK.md).
 It includes unresolved refinements and does not change the far-field certification.
+The [higher-order follow-up](nearfield/followup/README.md) adds checkpointed
+refinement and a separate Li/continuous-Dx reconstruction mode for the metal
+grating. Results are reported by numerical mode; the original evidence is retained.
 
 [benchmark.json](benchmark.json) contains the original meent, torcwa, grcwa and Lumerical samples together with SPECTRA-RCWA GPU evidence for all 16 cases and 80 points. All 320 paired power and full comparisons pass the recorded tolerances.
 

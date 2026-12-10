@@ -1,0 +1,153 @@
+{
+  "identity": {
+    "case_definition": {
+      "id": "B05",
+      "title": "Wire-grid polarizer",
+      "description": "Compare polarized transmission, absorption and extinction for a metal wire-grid polarizer.",
+      "periodic_dimensions": 1,
+      "period_nm": [
+        200,
+        20
+      ],
+      "epsilon_incident": 1.0,
+      "epsilon_exit": 2.25,
+      "layers": [
+        {
+          "thickness_nm": 100,
+          "epsilon": 1.0,
+          "shapes": [
+            {
+              "kind": "rectangle",
+              "epsilon": [
+                -100.0,
+                10.0
+              ],
+              "width_nm": 100,
+              "length_nm": null
+            }
+          ]
+        }
+      ],
+      "wavelength_nm": 1550,
+      "theta_deg": 0,
+      "phi_deg": 0,
+      "scan": {
+        "wavelength_nm": {
+          "start": 1200,
+          "stop": 1800,
+          "count": 61,
+          "quick": [
+            1200,
+            1500,
+            1800
+          ]
+        }
+      },
+      "variants": {}
+    },
+    "plan": {
+      "orders": [
+        16,
+        24,
+        32,
+        48,
+        64,
+        96,
+        128,
+        192,
+        256,
+        384,
+        512
+      ],
+      "grid": 8192,
+      "xy": 4096,
+      "nz": 128
+    },
+    "code_sha256": {
+      "nearfield_followup.py": "c2cd1bff6c22cd4ab43a750ab02511e58465c8fb32c7e8fca8661f3a6174f93d",
+      "nearfield.py": "466b2f02031f612e05d9f05aedf6c36c0d924affb883ee47c8537ceb94abb846"
+    },
+    "settings": {
+      "order": 16,
+      "grid": 8192,
+      "slices": 1,
+      "order_y": null
+    },
+    "xy": 4096,
+    "nz": 128
+  },
+  "measurement": {
+    "settings": {
+      "order": 16,
+      "grid": 8192,
+      "slices": 1,
+      "order_y": null
+    },
+    "field_grid": 4096,
+    "z_nodes": 128,
+    "absorption_method": "fft_quadrature",
+    "probe_grid": 24,
+    "probe_shape": [
+      24,
+      1
+    ],
+    "polarizations": [
+      {
+        "polarization": "s",
+        "R": 0.9662052586459962,
+        "T": 0.0062014839935087855,
+        "far_absorption": 0.027593257360495057,
+        "volume_absorption": 0.027593254708463973,
+        "absorption_error": 2.652031084321438e-09,
+        "layers": [
+          {
+            "layer": 0,
+            "volume_absorption": 0.027593254708463973,
+            "flux_absorption": 0.027593257360494606,
+            "volume_flux_error": 2.652030633293334e-09
+          }
+        ],
+        "interfaces": [
+          {
+            "interface": 0,
+            "relative_Et_jump": 9.108869523719953e-16,
+            "relative_Ht_jump": 2.337030935318251e-16
+          },
+          {
+            "interface": 1,
+            "relative_Et_jump": 2.2463835294603033e-16,
+            "relative_Ht_jump": 3.842999725853419e-16
+          }
+        ]
+      },
+      {
+        "polarization": "p",
+        "R": 0.109582333064775,
+        "T": 0.865259097889937,
+        "far_absorption": 0.025158569045288015,
+        "volume_absorption": 0.02515781207282406,
+        "absorption_error": 7.569724639541753e-07,
+        "layers": [
+          {
+            "layer": 0,
+            "volume_absorption": 0.02515781207282406,
+            "flux_absorption": 0.02515856904528746,
+            "volume_flux_error": 7.569724633990638e-07
+          }
+        ],
+        "interfaces": [
+          {
+            "interface": 0,
+            "relative_Et_jump": 1.9257147378893936e-14,
+            "relative_Ht_jump": 2.468663544347936e-16
+          },
+          {
+            "interface": 1,
+            "relative_Et_jump": 1.6848958497264294e-14,
+            "relative_Ht_jump": 2.5388355245741284e-15
+          }
+        ]
+      }
+    ]
+  }
+}

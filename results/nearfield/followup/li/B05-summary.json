@@ -1,0 +1,1348 @@
+{
+  "case_definition": {
+    "id": "B05",
+    "title": "Wire-grid polarizer",
+    "description": "Compare polarized transmission, absorption and extinction for a metal wire-grid polarizer.",
+    "periodic_dimensions": 1,
+    "period_nm": [
+      200,
+      20
+    ],
+    "epsilon_incident": 1.0,
+    "epsilon_exit": 2.25,
+    "layers": [
+      {
+        "thickness_nm": 100,
+        "epsilon": 1.0,
+        "shapes": [
+          {
+            "kind": "rectangle",
+            "epsilon": [
+              -100.0,
+              10.0
+            ],
+            "width_nm": 100,
+            "length_nm": null
+          }
+        ]
+      }
+    ],
+    "wavelength_nm": 1550,
+    "theta_deg": 0,
+    "phi_deg": 0,
+    "scan": {
+      "wavelength_nm": {
+        "start": 1200,
+        "stop": 1800,
+        "count": 61,
+        "quick": [
+          1200,
+          1500,
+          1800
+        ]
+      }
+    },
+    "variants": {}
+  },
+  "plan": {
+    "orders": [
+      16,
+      24,
+      32,
+      48,
+      64,
+      96,
+      128,
+      192,
+      256,
+      384,
+      512,
+      768,
+      1024
+    ],
+    "grid": 8192,
+    "xy": 8192,
+    "nz": 128
+  },
+  "code_sha256": {
+    "nearfield_followup.py": "1a15e6aa1a56dcb6787fa6535196906adbf05365ab0fb2adf3c144a288d199c8",
+    "nearfield.py": "466b2f02031f612e05d9f05aedf6c36c0d924affb883ee47c8537ceb94abb846",
+    "nearfield_cache.py": "236ae80b473fa586788831875a8dc8f12bf9f246a2c3171fc3facb316c4811ba",
+    "nearfield_li.py": "b7c0207f2bcc50fd9d21d2c9c3c07c5b27e60356b3ee089718a2f73c6e2c7baf"
+  },
+  "numerical_mode": "Li with continuous-Dx reconstruction",
+  "case": "B05",
+  "host": "Linux-5.15.0-128-generic-x86_64-with-glibc2.35",
+  "created_utc": "2026-12-10T07:43:26.216795+00:00",
+  "status": "PASS",
+  "order_steps": [
+    {
+      "order": 16,
+      "measurement": {
+        "settings": {
+          "order": 16,
+          "grid": 8192,
+          "slices": 1,
+          "order_y": null
+        },
+        "field_grid": 8192,
+        "z_nodes": 128,
+        "probe_grid": 24,
+        "probe_shape": [
+          24,
+          1
+        ],
+        "polarizations": [
+          {
+            "polarization": "s",
+            "R": 0.9662052586459962,
+            "T": 0.0062014839935087855,
+            "far_absorption": 0.027593257360495057,
+            "volume_absorption": 0.02759325736049285,
+            "absorption_error": 2.2065682614424986e-15,
+            "raw_li_volume_absorption": 0.02759325736049285,
+            "raw_li_absorption_error": 2.2065682614424986e-15,
+            "layers": [
+              {
+                "layer": 0,
+                "volume_absorption": 0.02759325736049285,
+                "flux_absorption": 0.027593257360494606,
+                "volume_flux_error": 1.7555401576885288e-15
+              }
+            ],
+            "interfaces": [
+              {
+                "interface": 0,
+                "relative_Et_jump": 9.108869523719953e-16,
+                "relative_Ht_jump": 2.337030935318251e-16
+              },
+              {
+                "interface": 1,
+                "relative_Et_jump": 2.2463835294603033e-16,
+                "relative_Ht_jump": 3.842999725853419e-16
+              }
+            ]
+          },
+          {
+            "polarization": "p",
+            "R": 0.08680737309575513,
+            "T": 0.9037254498928823,
+            "far_absorption": 0.00946717701136257,
+            "volume_absorption": 0.009467177011433727,
+            "absorption_error": 7.115662226109265e-14,
+            "raw_li_volume_absorption": 0.10052382988743076,
+            "raw_li_absorption_error": 0.09105665287606819,
+            "layers": [
+              {
+                "layer": 0,
+                "volume_absorption": 0.009467177011433727,
+                "flux_absorption": 0.009467177011362127,
+                "volume_flux_error": 7.160071147094271e-14
+              }
+            ],
+            "interfaces": [
+              {
+                "interface": 0,
+                "relative_Et_jump": 1.787164508467936e-14,
+                "relative_Ht_jump": 8.586897048059951e-17
+              },
+              {
+                "interface": 1,
+                "relative_Et_jump": 2.420708450023377e-14,
+                "relative_Ht_jump": 1.0666615508157159e-15
+              }
+            ]
+          }
+        ],
+        "numerical_mode": "1D Li inverse rule with continuous-Dx reconstruction",
+        "boundary_scope": "native Fourier horizontal interface algebra"
+      }
+    },
+    {
+      "order": 24,
+      "measurement": {
+        "settings": {
+          "order": 24,
+          "grid": 8192,
+          "slices": 1,
+          "order_y": null
+        },
+        "field_grid": 8192,
+        "z_nodes": 128,
+        "probe_grid": 24,
+        "probe_shape": [
+          24,
+          1
+        ],
+        "polarizations": [
+          {
+            "polarization": "s",
+            "R": 0.9662053208359309,
+            "T": 0.006202007297177334,
+            "far_absorption": 0.027592671866891752,
+            "volume_absorption": 0.027592671866890916,
+            "absorption_error": 8.36136715420821e-16,
+            "raw_li_volume_absorption": 0.027592671866890916,
+            "raw_li_absorption_error": 8.36136715420821e-16,
+            "layers": [
+              {
+                "layer": 0,
+                "volume_absorption": 0.027592671866890916,
+                "flux_absorption": 0.027592671866891662,
+                "volume_flux_error": 7.4593109467002705e-16
+              }
+            ],
+            "interfaces": [
+              {
+                "interface": 0,
+                "relative_Et_jump": 3.0165510566067145e-16,
+                "relative_Ht_jump": 3.3661945454783113e-16
+              },
+              {
+                "interface": 1,
+                "relative_Et_jump": 4.694409814274878e-16,
+                "relative_Ht_jump": 8.565618668342572e-16
+              }
+            ]
+          },
+          {
+            "polarization": "p",
+            "R": 0.08696864775544799,
+            "T": 0.9038351827576198,
+            "far_absorption": 0.009196169486932249,
+            "volume_absorption": 0.009196169486828075,
+            "absorption_error": 1.0417361417935922e-13,
+            "raw_li_volume_absorption": 0.07860445454075608,
+            "raw_li_absorption_error": 0.06940828505382383,
+            "layers": [
+              {
+                "layer": 0,
+                "volume_absorption": 0.009196169486828075,
+                "flux_absorption": 0.009196169486931804,
+                "volume_flux_error": 1.0372952496950916e-13
+              }
+            ],
+            "interfaces": [
+              {
+                "interface": 0,
+                "relative_Et_jump": 3.469688613611237e-14,
+                "relative_Ht_jump": 1.8915160230990383e-16
+              },
+              {
+                "interface": 1,
+                "relative_Et_jump": 4.4576685680076773e-14,
+                "relative_Ht_jump": 1.2685557301947199e-15
+              }
+            ]
+          }
+        ],
+        "numerical_mode": "1D Li inverse rule with continuous-Dx reconstruction",
+        "boundary_scope": "native Fourier horizontal interface algebra"
+      },
+      "field_change": {
+        "relative_E_all": 0.2592103513248776,
+        "relative_E_bulk": 0.2510821581084359,
+        "relative_E_boundary_band": 0.2868742473274081,
+        "relative_H_all": 0.010115456418910068,
+        "relative_H_bulk": 0.007492562359071522,
+        "relative_H_boundary_band": 0.016140051980462908
+      }
+    },
+    {
+      "order": 32,
+      "measurement": {
+        "settings": {
+          "order": 32,
+          "grid": 8192,
+          "slices": 1,
+          "order_y": null
+        },
+        "field_grid": 8192,
+        "z_nodes": 128,
+        "probe_grid": 24,
+        "probe_shape": [
+          24,
+          1
+        ],
+        "polarizations": [
+          {
+            "polarization": "s",
+            "R": 0.9662053381287258,
+            "T": 0.006202136386589688,
+            "far_absorption": 0.027592525484684535,
+            "volume_absorption": 0.027592525484689313,
+            "absorption_error": 4.777428452840127e-15,
+            "raw_li_volume_absorption": 0.027592525484689313,
+            "raw_li_absorption_error": 4.777428452840127e-15,
+            "layers": [
+              {
+                "layer": 0,
+                "volume_absorption": 0.027592525484689313,
+                "flux_absorption": 0.027592525484684747,
+                "volume_flux_error": 4.565792188770956e-15
+              }
+            ],
+            "interfaces": [
+              {
+                "interface": 0,
+                "relative_Et_jump": 5.780726878200188e-16,
+                "relative_Ht_jump": 5.562838254820128e-16
+              },
+              {
+                "interface": 1,
+                "relative_Et_jump": 2.923399534836706e-16,
+                "relative_Ht_jump": 5.830865017761526e-16
+              }
+            ]
+          },
+          {
+            "polarization": "p",
+            "R": 0.08705117136393473,
+            "T": 0.9042715270901373,
+            "far_absorption": 0.008677301545928051,
+            "volume_absorption": 0.00867730154629037,
+            "absorption_error": 3.6231954936294386e-13,
+            "raw_li_volume_absorption": 0.05945372291208901,
+            "raw_li_absorption_error": 0.05077642136616096,
+            "layers": [
+              {
+                "layer": 0,
+                "volume_absorption": 0.00867730154629037,
+                "flux_absorption": 0.008677301545928162,
+                "volume_flux_error": 3.6220852706048134e-13
+              }
+            ],
+            "interfaces": [
+              {
+                "interface": 0,
+                "relative_Et_jump": 9.845772004586221e-14,
+                "relative_Ht_jump": 1.981853361162286e-16
+              },
+              {
+                "interface": 1,
+                "relative_Et_jump": 7.08690609857766e-14,
+                "relative_Ht_jump": 1.4241189198958666e-15
+              }
+            ]
+          }
+        ],
+        "numerical_mode": "1D Li inverse rule with continuous-Dx reconstruction",
+        "boundary_scope": "native Fourier horizontal interface algebra"
+      },
+      "field_change": {
+        "relative_E_all": 0.3144423090819106,
+        "relative_E_bulk": 0.20290133350637413,
+        "relative_E_boundary_band": 0.6406325571523056,
+        "relative_H_all": 0.0077503326911478035,
+        "relative_H_bulk": 0.006044436677301952,
+        "relative_H_boundary_band": 0.011869288667178322
+      }
+    },
+    {
+      "order": 48,
+      "measurement": {
+        "settings": {
+          "order": 48,
+          "grid": 8192,
+          "slices": 1,
+          "order_y": null
+        },
+        "field_grid": 8192,
+        "z_nodes": 128,
+        "probe_grid": 24,
+        "probe_shape": [
+          24,
+          1
+        ],
+        "polarizations": [
+          {
+            "polarization": "s",
+            "R": 0.966205347680541,
+            "T": 0.006202203153194645,
+            "far_absorption": 0.02759244916626435,
+            "volume_absorption": 0.027592449166266835,
+            "absorption_error": 2.4841240175987878e-15,
+            "raw_li_volume_absorption": 0.027592449166266835,
+            "raw_li_absorption_error": 2.4841240175987878e-15,
+            "layers": [
+              {
+                "layer": 0,
+                "volume_absorption": 0.027592449166266835,
+                "flux_absorption": 0.02759244916626441,
+                "volume_flux_error": 2.4251434194155763e-15
+              }
+            ],
+            "interfaces": [
+              {
+                "interface": 0,
+                "relative_Et_jump": 3.454570992118975e-16,
+                "relative_Ht_jump": 2.0653861063683967e-16
+              },
+              {
+                "interface": 1,
+                "relative_Et_jump": 4.2834874815434905e-16,
+                "relative_Ht_jump": 1.0730660693708955e-15
+              }
+            ]
+          },
+          {
+            "polarization": "p",
+            "R": 0.08699450542101354,
+            "T": 0.9050163103698687,
+            "far_absorption": 0.007989184209117761,
+            "volume_absorption": 0.007989184208472676,
+            "absorption_error": 6.450846801175913e-13,
+            "raw_li_volume_absorption": 0.035380003969342405,
+            "raw_li_absorption_error": 0.027390819760224644,
+            "layers": [
+              {
+                "layer": 0,
+                "volume_absorption": 0.007989184208472676,
+                "flux_absorption": 0.007989184209116318,
+                "volume_flux_error": 6.436413901855786e-13
+              }
+            ],
+            "interfaces": [
+              {
+                "interface": 0,
+                "relative_Et_jump": 3.5543516343540514e-13,
+                "relative_Ht_jump": 1.5821905524629338e-16
+              },
+              {
+                "interface": 1,
+                "relative_Et_jump": 3.752581040039021e-13,
+                "relative_Ht_jump": 7.406607779525124e-16
+              }
+            ]
+          }
+        ],
+        "numerical_mode": "1D Li inverse rule with continuous-Dx reconstruction",
+        "boundary_scope": "native Fourier horizontal interface algebra"
+      },
+      "field_change": {
+        "relative_E_all": 0.2192046419467828,
+        "relative_E_bulk": 0.17619186441378604,
+        "relative_E_boundary_band": 0.34939888688902926,
+        "relative_H_all": 0.0016125955247729249,
+        "relative_H_bulk": 0.0013764045319814198,
+        "relative_H_boundary_band": 0.0022419232066172206
+      }
+    },
+    {
+      "order": 64,
+      "measurement": {
+        "settings": {
+          "order": 64,
+          "grid": 8192,
+          "slices": 1,
+          "order_y": null
+        },
+        "field_grid": 8192,
+        "z_nodes": 128,
+        "probe_grid": 24,
+        "probe_shape": [
+          24,
+          1
+        ],
+        "polarizations": [
+          {
+            "polarization": "s",
+            "R": 0.9662053501357392,
+            "T": 0.006202219491764151,
+            "far_absorption": 0.027592430372496687,
+            "volume_absorption": 0.02759243037252468,
+            "absorption_error": 2.799149800836176e-14,
+            "raw_li_volume_absorption": 0.02759243037252468,
+            "raw_li_absorption_error": 2.799149800836176e-14,
+            "layers": [
+              {
+                "layer": 0,
+                "volume_absorption": 0.02759243037252468,
+                "flux_absorption": 0.027592430372496722,
+                "volume_flux_error": 2.7956803538842223e-14
+              }
+            ],
+            "interfaces": [
+              {
+                "interface": 0,
+                "relative_Et_jump": 3.7786326743418247e-16,
+                "relative_Ht_jump": 4.1369904627337205e-16
+              },
+              {
+                "interface": 1,
+                "relative_Et_jump": 5.424058081798708e-16,
+                "relative_Ht_jump": 5.82866484837785e-16
+              }
+            ]
+          },
+          {
+            "polarization": "p",
+            "R": 0.08695811842097464,
+            "T": 0.905262671990642,
+            "far_absorption": 0.007779209588383296,
+            "volume_absorption": 0.007779209586471062,
+            "absorption_error": 1.912233392464824e-12,
+            "raw_li_volume_absorption": 0.026644598578768233,
+            "raw_li_absorption_error": 0.018865388990384938,
+            "layers": [
+              {
+                "layer": 0,
+                "volume_absorption": 0.007779209586471062,
+                "flux_absorption": 0.007779209588383518,
+                "volume_flux_error": 1.912455437069749e-12
+              }
+            ],
+            "interfaces": [
+              {
+                "interface": 0,
+                "relative_Et_jump": 1.8754932353197677e-13,
+                "relative_Ht_jump": 2.3412008004881765e-16
+              },
+              {
+                "interface": 1,
+                "relative_Et_jump": 2.194512879634743e-13,
+                "relative_Ht_jump": 2.4346214818230605e-15
+              }
+            ]
+          }
+        ],
+        "numerical_mode": "1D Li inverse rule with continuous-Dx reconstruction",
+        "boundary_scope": "native Fourier horizontal interface algebra"
+      },
+      "field_change": {
+        "relative_E_all": 0.125650460696678,
+        "relative_E_bulk": 0.11257644384192193,
+        "relative_E_boundary_band": 0.17438999842848962,
+        "relative_H_all": 0.0010313127365577182,
+        "relative_H_bulk": 0.0008740527687318192,
+        "relative_H_boundary_band": 0.001446155387001077
+      }
+    },
+    {
+      "order": 96,
+      "measurement": {
+        "settings": {
+          "order": 96,
+          "grid": 8192,
+          "slices": 1,
+          "order_y": null
+        },
+        "field_grid": 8192,
+        "z_nodes": 128,
+        "probe_grid": 24,
+        "probe_shape": [
+          24,
+          1
+        ],
+        "polarizations": [
+          {
+            "polarization": "s",
+            "R": 0.9662053514375009,
+            "T": 0.006202227907906533,
+            "far_absorption": 0.02759242065459261,
+            "volume_absorption": 0.027592420654703128,
+            "absorption_error": 1.1051923265448238e-13,
+            "raw_li_volume_absorption": 0.027592420654703128,
+            "raw_li_absorption_error": 1.1051923265448238e-13,
+            "layers": [
+              {
+                "layer": 0,
+                "volume_absorption": 0.027592420654703128,
+                "flux_absorption": 0.02759242065459328,
+                "volume_flux_error": 1.0984962939275533e-13
+              }
+            ],
+            "interfaces": [
+              {
+                "interface": 0,
+                "relative_Et_jump": 1.2240292123552458e-15,
+                "relative_Ht_jump": 4.534069530908878e-16
+              },
+              {
+                "interface": 1,
+                "relative_Et_jump": 3.453530638334244e-16,
+                "relative_Ht_jump": 5.785755111642272e-16
+              }
+            ]
+          },
+          {
+            "polarization": "p",
+            "R": 0.0869413392378535,
+            "T": 0.9054421483818834,
+            "far_absorption": 0.007616512380263063,
+            "volume_absorption": 0.007616512378000822,
+            "absorption_error": 2.2622407419570223e-12,
+            "raw_li_volume_absorption": 0.020027758940478917,
+            "raw_li_absorption_error": 0.012411246560215854,
+            "layers": [
+              {
+                "layer": 0,
+                "volume_absorption": 0.007616512378000822,
+                "flux_absorption": 0.007616512380262952,
+                "volume_flux_error": 2.2621297196545598e-12
+              }
+            ],
+            "interfaces": [
+              {
+                "interface": 0,
+                "relative_Et_jump": 1.4195000806998917e-13,
+                "relative_Ht_jump": 1.878460311579364e-16
+              },
+              {
+                "interface": 1,
+                "relative_Et_jump": 1.3010668428910607e-13,
+                "relative_Ht_jump": 6.520751839154936e-16
+              }
+            ]
+          }
+        ],
+        "numerical_mode": "1D Li inverse rule with continuous-Dx reconstruction",
+        "boundary_scope": "native Fourier horizontal interface algebra"
+      },
+      "field_change": {
+        "relative_E_all": 0.06413102882749006,
+        "relative_E_bulk": 0.06528588063490501,
+        "relative_E_boundary_band": 0.05856409597984724,
+        "relative_H_all": 0.0006796789116784919,
+        "relative_H_bulk": 0.0005576724722478153,
+        "relative_H_boundary_band": 0.000990152666774519
+      }
+    },
+    {
+      "order": 128,
+      "measurement": {
+        "settings": {
+          "order": 128,
+          "grid": 8192,
+          "slices": 1,
+          "order_y": null
+        },
+        "field_grid": 8192,
+        "z_nodes": 128,
+        "probe_grid": 24,
+        "probe_shape": [
+          24,
+          1
+        ],
+        "polarizations": [
+          {
+            "polarization": "s",
+            "R": 0.9662053517624307,
+            "T": 0.006202229961748186,
+            "far_absorption": 0.027592418275821096,
+            "volume_absorption": 0.027592418275791904,
+            "absorption_error": 2.919192665373771e-14,
+            "raw_li_volume_absorption": 0.027592418275791904,
+            "raw_li_absorption_error": 2.919192665373771e-14,
+            "layers": [
+              {
+                "layer": 0,
+                "volume_absorption": 0.027592418275791904,
+                "flux_absorption": 0.027592418275821144,
+                "volume_flux_error": 2.924049891106506e-14
+              }
+            ],
+            "interfaces": [
+              {
+                "interface": 0,
+                "relative_Et_jump": 2.8761767448446234e-16,
+                "relative_Ht_jump": 2.795761338858276e-16
+              },
+              {
+                "interface": 1,
+                "relative_Et_jump": 6.512606106826937e-16,
+                "relative_Ht_jump": 1.0892044280968993e-15
+              }
+            ]
+          },
+          {
+            "polarization": "p",
+            "R": 0.08693857581935768,
+            "T": 0.905535504323452,
+            "far_absorption": 0.007525919857190311,
+            "volume_absorption": 0.007525919852987274,
+            "absorption_error": 4.203036356453804e-12,
+            "raw_li_volume_absorption": 0.016738868606044045,
+            "raw_li_absorption_error": 0.009212948748853735,
+            "layers": [
+              {
+                "layer": 0,
+                "volume_absorption": 0.007525919852987274,
+                "flux_absorption": 0.007525919857190533,
+                "volume_flux_error": 4.203258401058729e-12
+              }
+            ],
+            "interfaces": [
+              {
+                "interface": 0,
+                "relative_Et_jump": 2.0164631329843487e-13,
+                "relative_Ht_jump": 3.537718004225146e-16
+              },
+              {
+                "interface": 1,
+                "relative_Et_jump": 1.763514951473448e-13,
+                "relative_Ht_jump": 2.078997311372849e-15
+              }
+            ]
+          }
+        ],
+        "numerical_mode": "1D Li inverse rule with continuous-Dx reconstruction",
+        "boundary_scope": "native Fourier horizontal interface algebra"
+      },
+      "field_change": {
+        "relative_E_all": 0.051317691223992,
+        "relative_E_bulk": 0.03925779807738591,
+        "relative_E_boundary_band": 0.08490004707490158,
+        "relative_H_all": 0.0004356770748975329,
+        "relative_H_bulk": 0.0003309307978265507,
+        "relative_H_boundary_band": 0.0006824015114258467
+      }
+    },
+    {
+      "order": 192,
+      "measurement": {
+        "settings": {
+          "order": 192,
+          "grid": 8192,
+          "slices": 1,
+          "order_y": null
+        },
+        "field_grid": 8192,
+        "z_nodes": 128,
+        "probe_grid": 24,
+        "probe_shape": [
+          24,
+          1
+        ],
+        "polarizations": [
+          {
+            "polarization": "s",
+            "R": 0.9662053519318548,
+            "T": 0.006202231018526624,
+            "far_absorption": 0.027592417049618626,
+            "volume_absorption": 0.027592417049783824,
+            "absorption_error": 1.6519771661727134e-13,
+            "raw_li_volume_absorption": 0.027592417049783824,
+            "raw_li_absorption_error": 1.6519771661727134e-13,
+            "layers": [
+              {
+                "layer": 0,
+                "volume_absorption": 0.027592417049783824,
+                "flux_absorption": 0.02759241704961765,
+                "volume_flux_error": 1.661726312107703e-13
+              }
+            ],
+            "interfaces": [
+              {
+                "interface": 0,
+                "relative_Et_jump": 1.5707173646128713e-15,
+                "relative_Ht_jump": 5.487215744858148e-16
+              },
+              {
+                "interface": 1,
+                "relative_Et_jump": 3.526782193775019e-16,
+                "relative_Ht_jump": 6.375210485650241e-16
+              }
+            ]
+          },
+          {
+            "polarization": "p",
+            "R": 0.08693320338024188,
+            "T": 0.9056366136822082,
+            "far_absorption": 0.007430182937549934,
+            "volume_absorption": 0.007430182922817495,
+            "absorption_error": 1.4732439226894378e-11,
+            "raw_li_volume_absorption": 0.013458098353154969,
+            "raw_li_absorption_error": 0.006027915415605035,
+            "layers": [
+              {
+                "layer": 0,
+                "volume_absorption": 0.007430182922817495,
+                "flux_absorption": 0.007430182937550822,
+                "volume_flux_error": 1.4733327405314078e-11
+              }
+            ],
+            "interfaces": [
+              {
+                "interface": 0,
+                "relative_Et_jump": 4.091503347390827e-13,
+                "relative_Ht_jump": 3.0487511952359756e-16
+              },
+              {
+                "interface": 1,
+                "relative_Et_jump": 3.651066631658841e-13,
+                "relative_Ht_jump": 2.2603960877745557e-15
+              }
+            ]
+          }
+        ],
+        "numerical_mode": "1D Li inverse rule with continuous-Dx reconstruction",
+        "boundary_scope": "native Fourier horizontal interface algebra"
+      },
+      "field_change": {
+        "relative_E_all": 0.026791255659169812,
+        "relative_E_bulk": 0.021505759259057382,
+        "relative_E_boundary_band": 0.04298365337758179,
+        "relative_H_all": 0.0001719028379088391,
+        "relative_H_bulk": 0.00010640630634812491,
+        "relative_H_boundary_band": 0.00030355754539943496
+      }
+    },
+    {
+      "order": 256,
+      "measurement": {
+        "settings": {
+          "order": 256,
+          "grid": 8192,
+          "slices": 1,
+          "order_y": null
+        },
+        "field_grid": 8192,
+        "z_nodes": 128,
+        "probe_grid": 24,
+        "probe_shape": [
+          24,
+          1
+        ],
+        "polarizations": [
+          {
+            "polarization": "s",
+            "R": 0.9662053519740109,
+            "T": 0.006202231276138356,
+            "far_absorption": 0.027592416749850725,
+            "volume_absorption": 0.027592416749747228,
+            "absorption_error": 1.0349707202372826e-13,
+            "raw_li_volume_absorption": 0.027592416749747228,
+            "raw_li_absorption_error": 1.0349707202372826e-13,
+            "layers": [
+              {
+                "layer": 0,
+                "volume_absorption": 0.027592416749747228,
+                "flux_absorption": 0.027592416749850156,
+                "volume_flux_error": 1.0292808272360787e-13
+              }
+            ],
+            "interfaces": [
+              {
+                "interface": 0,
+                "relative_Et_jump": 9.744260314622792e-16,
+                "relative_Ht_jump": 4.593773197284269e-16
+              },
+              {
+                "interface": 1,
+                "relative_Et_jump": 1.0720198209064632e-15,
+                "relative_Ht_jump": 1.1239233915748944e-15
+              }
+            ]
+          },
+          {
+            "polarization": "p",
+            "R": 0.08693053908693775,
+            "T": 0.9056859391606796,
+            "far_absorption": 0.00738352175238266,
+            "volume_absorption": 0.007383521866243448,
+            "absorption_error": 1.1386078798553134e-10,
+            "raw_li_volume_absorption": 0.01185456281186777,
+            "raw_li_absorption_error": 0.00447104105948511,
+            "layers": [
+              {
+                "layer": 0,
+                "volume_absorption": 0.007383521866243448,
+                "flux_absorption": 0.007383521752383104,
+                "volume_flux_error": 1.1386034389632149e-10
+              }
+            ],
+            "interfaces": [
+              {
+                "interface": 0,
+                "relative_Et_jump": 9.687598947445974e-13,
+                "relative_Ht_jump": 1.8814503997991044e-16
+              },
+              {
+                "interface": 1,
+                "relative_Et_jump": 8.672114833618919e-13,
+                "relative_Ht_jump": 1.5324825951724234e-15
+              }
+            ]
+          }
+        ],
+        "numerical_mode": "1D Li inverse rule with continuous-Dx reconstruction",
+        "boundary_scope": "native Fourier horizontal interface algebra"
+      },
+      "field_change": {
+        "relative_E_all": 0.01509432158695755,
+        "relative_E_bulk": 0.013509925979711363,
+        "relative_E_boundary_band": 0.020694405501946712,
+        "relative_H_all": 6.659108664616592e-05,
+        "relative_H_bulk": 5.971955687801602e-05,
+        "relative_H_boundary_band": 8.610867276492802e-05
+      }
+    },
+    {
+      "order": 384,
+      "measurement": {
+        "settings": {
+          "order": 384,
+          "grid": 8192,
+          "slices": 1,
+          "order_y": null
+        },
+        "field_grid": 8192,
+        "z_nodes": 128,
+        "probe_grid": 24,
+        "probe_shape": [
+          24,
+          1
+        ],
+        "polarizations": [
+          {
+            "polarization": "s",
+            "R": 0.9662053519962991,
+            "T": 0.006202231408633196,
+            "far_absorption": 0.027592416595067715,
+            "volume_absorption": 0.027592416594968357,
+            "absorption_error": 9.93580218100476e-14,
+            "raw_li_volume_absorption": 0.027592416594968357,
+            "raw_li_absorption_error": 9.93580218100476e-14,
+            "layers": [
+              {
+                "layer": 0,
+                "volume_absorption": 0.027592416594968357,
+                "flux_absorption": 0.02759241659506829,
+                "volume_flux_error": 9.99339500040719e-14
+              }
+            ],
+            "interfaces": [
+              {
+                "interface": 0,
+                "relative_Et_jump": 1.3458981932724413e-15,
+                "relative_Ht_jump": 2.783942685008102e-16
+              },
+              {
+                "interface": 1,
+                "relative_Et_jump": 2.696517864644661e-16,
+                "relative_Ht_jump": 1.3654157533816873e-15
+              }
+            ]
+          },
+          {
+            "polarization": "p",
+            "R": 0.0869277755039056,
+            "T": 0.9057336418544433,
+            "far_absorption": 0.0073385826416511035,
+            "volume_absorption": 0.007338583038274273,
+            "absorption_error": 3.966231692034694e-10,
+            "raw_li_volume_absorption": 0.010270971348818048,
+            "raw_li_absorption_error": 0.002932388707166944,
+            "layers": [
+              {
+                "layer": 0,
+                "volume_absorption": 0.007338583038274273,
+                "flux_absorption": 0.007338582641651992,
+                "volume_flux_error": 3.966222810250497e-10
+              }
+            ],
+            "interfaces": [
+              {
+                "interface": 0,
+                "relative_Et_jump": 3.7338862758784834e-12,
+                "relative_Ht_jump": 9.045906265910699e-17
+              },
+              {
+                "interface": 1,
+                "relative_Et_jump": 3.47186540153013e-12,
+                "relative_Ht_jump": 9.953316485441184e-16
+              }
+            ]
+          }
+        ],
+        "numerical_mode": "1D Li inverse rule with continuous-Dx reconstruction",
+        "boundary_scope": "native Fourier horizontal interface algebra"
+      },
+      "field_change": {
+        "relative_E_all": 0.0050267196338085185,
+        "relative_E_bulk": 0.005353542693183832,
+        "relative_E_boundary_band": 0.003201002434524506,
+        "relative_H_all": 2.8722659912975733e-05,
+        "relative_H_bulk": 1.7575549003147207e-05,
+        "relative_H_boundary_band": 5.096342838881414e-05
+      }
+    },
+    {
+      "order": 512,
+      "measurement": {
+        "settings": {
+          "order": 512,
+          "grid": 8192,
+          "slices": 1,
+          "order_y": null
+        },
+        "field_grid": 8192,
+        "z_nodes": 128,
+        "probe_grid": 24,
+        "probe_shape": [
+          24,
+          1
+        ],
+        "polarizations": [
+          {
+            "polarization": "s",
+            "R": 0.966205352057427,
+            "T": 0.006202231427661802,
+            "far_absorption": 0.02759241651491123,
+            "volume_absorption": 0.027592416533743495,
+            "absorption_error": 1.8832265608059728e-11,
+            "raw_li_volume_absorption": 0.027592416533743495,
+            "raw_li_absorption_error": 1.8832265608059728e-11,
+            "layers": [
+              {
+                "layer": 0,
+                "volume_absorption": 0.027592416533743495,
+                "flux_absorption": 0.027592416514911542,
+                "volume_flux_error": 1.8831953357834053e-11
+              }
+            ],
+            "interfaces": [
+              {
+                "interface": 0,
+                "relative_Et_jump": 1.2134544575215438e-15,
+                "relative_Ht_jump": 1.1945911787195022e-15
+              },
+              {
+                "interface": 1,
+                "relative_Et_jump": 1.3995781849173e-15,
+                "relative_Ht_jump": 1.0939222291697484e-15
+              }
+            ]
+          },
+          {
+            "polarization": "p",
+            "R": 0.08692636867202204,
+            "T": 0.905756330175421,
+            "far_absorption": 0.00731730115255691,
+            "volume_absorption": 0.007317298193188491,
+            "absorption_error": 2.9593684187229075e-09,
+            "raw_li_volume_absorption": 0.009485668005667131,
+            "raw_li_absorption_error": 0.002168366853110221,
+            "layers": [
+              {
+                "layer": 0,
+                "volume_absorption": 0.007317298193188491,
+                "flux_absorption": 0.007317301152556244,
+                "volume_flux_error": 2.9593677525890927e-09
+              }
+            ],
+            "interfaces": [
+              {
+                "interface": 0,
+                "relative_Et_jump": 1.8301995629437737e-12,
+                "relative_Ht_jump": 1.7504279785786928e-16
+              },
+              {
+                "interface": 1,
+                "relative_Et_jump": 1.756864672843227e-12,
+                "relative_Ht_jump": 9.589885913688315e-16
+              }
+            ]
+          }
+        ],
+        "numerical_mode": "1D Li inverse rule with continuous-Dx reconstruction",
+        "boundary_scope": "native Fourier horizontal interface algebra"
+      },
+      "field_change": {
+        "relative_E_all": 0.001886954060373792,
+        "relative_E_bulk": 0.0018549428792275263,
+        "relative_E_boundary_band": 0.0020225812095082587,
+        "relative_H_all": 9.933651148480151e-06,
+        "relative_H_bulk": 6.989977277420809e-06,
+        "relative_H_boundary_band": 1.6424272784242027e-05
+      }
+    }
+  ],
+  "nearfield_order_converged": true,
+  "final_settings": {
+    "order": 512,
+    "grid": 8192,
+    "slices": 1,
+    "order_y": null
+  },
+  "refinements": [
+    {
+      "axis": "material-grid",
+      "field_change": {
+        "relative_E_all": 0.00019761655957785173,
+        "relative_E_bulk": 0.000135364734137126,
+        "relative_E_boundary_band": 0.0003616788937433948,
+        "relative_H_all": 6.779268625248154e-07,
+        "relative_H_bulk": 5.452244416601875e-07,
+        "relative_H_boundary_band": 1.0084607198195904e-06
+      },
+      "absorption_change": 7.949544452521412e-07,
+      "measurement": {
+        "settings": {
+          "order": 512,
+          "grid": 4096,
+          "slices": 1,
+          "order_y": null
+        },
+        "field_grid": 8192,
+        "z_nodes": 128,
+        "probe_grid": 24,
+        "probe_shape": [
+          24,
+          1
+        ],
+        "polarizations": [
+          {
+            "polarization": "s",
+            "R": 0.9662053511321892,
+            "T": 0.006202233364968274,
+            "far_absorption": 0.027592415502842534,
+            "volume_absorption": 0.02759241829512199,
+            "absorption_error": 2.7922794562651454e-09,
+            "raw_li_volume_absorption": 0.02759241829512199,
+            "raw_li_absorption_error": 2.7922794562651454e-09,
+            "layers": [
+              {
+                "layer": 0,
+                "volume_absorption": 0.02759241829512199,
+                "flux_absorption": 0.027592415502842298,
+                "volume_flux_error": 2.792279692187538e-09
+              }
+            ],
+            "interfaces": [
+              {
+                "interface": 0,
+                "relative_Et_jump": 3.92466651949898e-16,
+                "relative_Ht_jump": 5.120893297313826e-16
+              },
+              {
+                "interface": 1,
+                "relative_Et_jump": 3.511326797455573e-16,
+                "relative_Ht_jump": 5.796506772545565e-16
+              }
+            ]
+          },
+          {
+            "polarization": "p",
+            "R": 0.08692637644016299,
+            "T": 0.9057582011783077,
+            "far_absorption": 0.0073154223815292685,
+            "volume_absorption": 0.007316503238743239,
+            "absorption_error": 1.0808572139704709e-06,
+            "raw_li_volume_absorption": 0.009453528643044764,
+            "raw_li_absorption_error": 0.0021381062615154958,
+            "layers": [
+              {
+                "layer": 0,
+                "volume_absorption": 0.007316503238743239,
+                "flux_absorption": 0.0073154223815296016,
+                "volume_flux_error": 1.080857213637404e-06
+              }
+            ],
+            "interfaces": [
+              {
+                "interface": 0,
+                "relative_Et_jump": 3.296834570189102e-12,
+                "relative_Ht_jump": 1.8005526529068896e-16
+              },
+              {
+                "interface": 1,
+                "relative_Et_jump": 2.8560454344205107e-12,
+                "relative_Ht_jump": 8.407886507833791e-16
+              }
+            ]
+          }
+        ],
+        "numerical_mode": "1D Li inverse rule with continuous-Dx reconstruction",
+        "boundary_scope": "native Fourier horizontal interface algebra"
+      }
+    },
+    {
+      "axis": "xy-quadrature",
+      "field_change": {
+        "relative_E_all": 0.0,
+        "relative_E_bulk": 0.0,
+        "relative_E_boundary_band": 0.0,
+        "relative_H_all": 0.0,
+        "relative_H_bulk": 0.0,
+        "relative_H_boundary_band": 0.0
+      },
+      "absorption_change": 1.0616168578756607e-06,
+      "measurement": {
+        "settings": {
+          "order": 512,
+          "grid": 8192,
+          "slices": 1,
+          "order_y": null
+        },
+        "field_grid": 4096,
+        "z_nodes": 128,
+        "probe_grid": 24,
+        "probe_shape": [
+          24,
+          1
+        ],
+        "polarizations": [
+          {
+            "polarization": "s",
+            "R": 0.966205352057427,
+            "T": 0.006202231427661802,
+            "far_absorption": 0.02759241651491123,
+            "volume_absorption": 0.02759241374046676,
+            "absorption_error": 2.774444469305637e-09,
+            "raw_li_volume_absorption": 0.02759241374046676,
+            "raw_li_absorption_error": 2.774444469305637e-09,
+            "layers": [
+              {
+                "layer": 0,
+                "volume_absorption": 0.02759241374046676,
+                "flux_absorption": 0.027592416514911542,
+                "volume_flux_error": 2.7744447815558626e-09
+              }
+            ],
+            "interfaces": [
+              {
+                "interface": 0,
+                "relative_Et_jump": 1.2134544575215438e-15,
+                "relative_Ht_jump": 1.1945911787195022e-15
+              },
+              {
+                "interface": 1,
+                "relative_Et_jump": 1.3995781849173e-15,
+                "relative_Ht_jump": 1.0939222291697484e-15
+              }
+            ]
+          },
+          {
+            "polarization": "p",
+            "R": 0.08692636867202204,
+            "T": 0.905756330175421,
+            "far_absorption": 0.00731730115255691,
+            "volume_absorption": 0.0073162365763306154,
+            "absorption_error": 1.0645762262943836e-06,
+            "raw_li_volume_absorption": 0.009421966160492165,
+            "raw_li_absorption_error": 0.0021046650079352552,
+            "layers": [
+              {
+                "layer": 0,
+                "volume_absorption": 0.0073162365763306154,
+                "flux_absorption": 0.007317301152556244,
+                "volume_flux_error": 1.0645762256282498e-06
+              }
+            ],
+            "interfaces": [
+              {
+                "interface": 0,
+                "relative_Et_jump": 1.8301995629437737e-12,
+                "relative_Ht_jump": 1.7504279785786928e-16
+              },
+              {
+                "interface": 1,
+                "relative_Et_jump": 1.756864672843227e-12,
+                "relative_Ht_jump": 9.589885913688315e-16
+              }
+            ]
+          }
+        ],
+        "numerical_mode": "1D Li inverse rule with continuous-Dx reconstruction",
+        "boundary_scope": "native Fourier horizontal interface algebra"
+      }
+    },
+    {
+      "axis": "z-quadrature",
+      "field_change": {
+        "relative_E_all": 0.0,
+        "relative_E_bulk": 0.0,
+        "relative_E_boundary_band": 0.0,
+        "relative_H_all": 0.0,
+        "relative_H_bulk": 0.0,
+        "relative_H_boundary_band": 0.0
+      },
+      "absorption_change": 2.7555949803654417e-07,
+      "measurement": {
+        "settings": {
+          "order": 512,
+          "grid": 8192,
+          "slices": 1,
+          "order_y": null
+        },
+        "field_grid": 8192,
+        "z_nodes": 64,
+        "probe_grid": 24,
+        "probe_shape": [
+          24,
+          1
+        ],
+        "polarizations": [
+          {
+            "polarization": "s",
+            "R": 0.966205352057427,
+            "T": 0.006202231427661802,
+            "far_absorption": 0.02759241651491123,
+            "volume_absorption": 0.02759241653374305,
+            "absorption_error": 1.8831821518849878e-11,
+            "raw_li_volume_absorption": 0.02759241653374305,
+            "raw_li_absorption_error": 1.8831821518849878e-11,
+            "layers": [
+              {
+                "layer": 0,
+                "volume_absorption": 0.02759241653374305,
+                "flux_absorption": 0.027592416514911542,
+                "volume_flux_error": 1.8831509268624202e-11
+              }
+            ],
+            "interfaces": [
+              {
+                "interface": 0,
+                "relative_Et_jump": 1.2134544575215438e-15,
+                "relative_Ht_jump": 1.1945911787195022e-15
+              },
+              {
+                "interface": 1,
+                "relative_Et_jump": 1.3995781849173e-15,
+                "relative_Ht_jump": 1.0939222291697484e-15
+              }
+            ]
+          },
+          {
+            "polarization": "p",
+            "R": 0.08692636867202204,
+            "T": 0.905756330175421,
+            "far_absorption": 0.00731730115255691,
+            "volume_absorption": 0.007317573752686528,
+            "absorption_error": 2.7260012961782126e-07,
+            "raw_li_volume_absorption": 0.00946545299919438,
+            "raw_li_absorption_error": 0.0021481518466374694,
+            "layers": [
+              {
+                "layer": 0,
+                "volume_absorption": 0.007317573752686528,
+                "flux_absorption": 0.007317301152556244,
+                "volume_flux_error": 2.726001302839551e-07
+              }
+            ],
+            "interfaces": [
+              {
+                "interface": 0,
+                "relative_Et_jump": 1.8301995629437737e-12,
+                "relative_Ht_jump": 1.7504279785786928e-16
+              },
+              {
+                "interface": 1,
+                "relative_Et_jump": 1.756864672843227e-12,
+                "relative_Ht_jump": 9.589885913688315e-16
+              }
+            ]
+          }
+        ],
+        "numerical_mode": "1D Li inverse rule with continuous-Dx reconstruction",
+        "boundary_scope": "native Fourier horizontal interface algebra"
+      }
+    }
+  ],
+  "nearfield_mesh_converged": true,
+  "quadrature_and_mesh_converged": true,
+  "absorption_pass": true,
+  "horizontal_boundary_pass": true
+}

@@ -1,0 +1,1137 @@
+{
+  "case_definition": {
+    "id": "C05",
+    "title": "Shifted dielectric bilayer",
+    "description": "Compare transmission amplitude and phase for two shallow dielectric patterns with a lateral offset.",
+    "periodic_dimensions": 2,
+    "period_nm": [
+      700,
+      700
+    ],
+    "epsilon_incident": 1.0,
+    "epsilon_exit": 2.25,
+    "layers": [
+      {
+        "thickness_nm": 60,
+        "epsilon": 1.0,
+        "shapes": [
+          {
+            "kind": "rectangle",
+            "epsilon": 1.69,
+            "width_nm": 200,
+            "length_nm": 300,
+            "shift_scan": true
+          }
+        ]
+      },
+      {
+        "thickness_nm": 80,
+        "epsilon": 1.0,
+        "shapes": []
+      },
+      {
+        "thickness_nm": 60,
+        "epsilon": 1.0,
+        "shapes": [
+          {
+            "kind": "rectangle",
+            "epsilon": 1.69,
+            "width_nm": 350,
+            "length_nm": 350
+          }
+        ]
+      }
+    ],
+    "wavelength_nm": 1550,
+    "theta_deg": 0,
+    "phi_deg": 0,
+    "scan": {
+      "wavelength_nm": {
+        "start": 1300,
+        "stop": 1800,
+        "count": 11,
+        "quick": [
+          1300,
+          1550,
+          1800
+        ]
+      }
+    },
+    "variants": {
+      "quarter_shift": {
+        "shift_nm": 175
+      },
+      "half_shift": {
+        "shift_nm": 350
+      }
+    }
+  },
+  "plan": {
+    "orders": [
+      5,
+      7,
+      9,
+      11,
+      13,
+      15,
+      17,
+      19,
+      21
+    ],
+    "grid": 768,
+    "xy": 768,
+    "nz": 48
+  },
+  "code_sha256": {
+    "nearfield_followup.py": "1a15e6aa1a56dcb6787fa6535196906adbf05365ab0fb2adf3c144a288d199c8",
+    "nearfield.py": "466b2f02031f612e05d9f05aedf6c36c0d924affb883ee47c8537ceb94abb846",
+    "nearfield_cache.py": "236ae80b473fa586788831875a8dc8f12bf9f246a2c3171fc3facb316c4811ba"
+  },
+  "numerical_mode": "native Laurent",
+  "case": "C05",
+  "host": "Linux-5.15.0-128-generic-x86_64-with-glibc2.35",
+  "created_utc": "2026-12-10T07:43:31.332922+00:00",
+  "status": "PASS",
+  "order_steps": [
+    {
+      "order": 5,
+      "measurement": {
+        "settings": {
+          "order": 5,
+          "grid": 768,
+          "slices": 1,
+          "order_y": null
+        },
+        "field_grid": 768,
+        "z_nodes": 48,
+        "absorption_method": "fft_quadrature",
+        "probe_grid": 24,
+        "probe_shape": [
+          24,
+          24
+        ],
+        "polarizations": [
+          {
+            "polarization": "s",
+            "R": 0.03496188923622566,
+            "T": 0.9650381107637759,
+            "far_absorption": -1.5543122344752192e-15,
+            "volume_absorption": 0.0,
+            "absorption_error": 1.5543122344752192e-15,
+            "layers": [
+              {
+                "layer": 0,
+                "volume_absorption": 0.0,
+                "flux_absorption": -2.55351295663786e-15,
+                "volume_flux_error": 2.55351295663786e-15
+              },
+              {
+                "layer": 1,
+                "volume_absorption": 0.0,
+                "flux_absorption": 1.1102230246251565e-16,
+                "volume_flux_error": 1.1102230246251565e-16
+              },
+              {
+                "layer": 2,
+                "volume_absorption": 0.0,
+                "flux_absorption": 4.440892098500626e-16,
+                "volume_flux_error": 4.440892098500626e-16
+              }
+            ],
+            "interfaces": [
+              {
+                "interface": 0,
+                "relative_Et_jump": 2.8754698699983333e-14,
+                "relative_Ht_jump": 3.015793377241629e-14
+              },
+              {
+                "interface": 1,
+                "relative_Et_jump": 2.844170209439562e-14,
+                "relative_Ht_jump": 2.2860108144463987e-14
+              },
+              {
+                "interface": 2,
+                "relative_Et_jump": 2.924091293132133e-14,
+                "relative_Ht_jump": 2.0298239891935797e-14
+              },
+              {
+                "interface": 3,
+                "relative_Et_jump": 6.630290345662726e-14,
+                "relative_Ht_jump": 4.915722038167708e-14
+              }
+            ]
+          },
+          {
+            "polarization": "p",
+            "R": 0.03509683979617511,
+            "T": 0.964903160203829,
+            "far_absorption": -4.107825191113079e-15,
+            "volume_absorption": 0.0,
+            "absorption_error": 4.107825191113079e-15,
+            "layers": [
+              {
+                "layer": 0,
+                "volume_absorption": 0.0,
+                "flux_absorption": -1.5543122344752192e-15,
+                "volume_flux_error": 1.5543122344752192e-15
+              },
+              {
+                "layer": 1,
+                "volume_absorption": 0.0,
+                "flux_absorption": 1.1102230246251565e-16,
+                "volume_flux_error": 1.1102230246251565e-16
+              },
+              {
+                "layer": 2,
+                "volume_absorption": 0.0,
+                "flux_absorption": 2.220446049250313e-16,
+                "volume_flux_error": 2.220446049250313e-16
+              }
+            ],
+            "interfaces": [
+              {
+                "interface": 0,
+                "relative_Et_jump": 2.942350247661835e-14,
+                "relative_Ht_jump": 2.888169760324458e-14
+              },
+              {
+                "interface": 1,
+                "relative_Et_jump": 3.924867886561284e-13,
+                "relative_Ht_jump": 9.929392963391029e-14
+              },
+              {
+                "interface": 2,
+                "relative_Et_jump": 1.6025075815132762e-14,
+                "relative_Ht_jump": 9.159410498794405e-15
+              },
+              {
+                "interface": 3,
+                "relative_Et_jump": 4.847200141788709e-14,
+                "relative_Ht_jump": 3.16994833594412e-14
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "order": 7,
+      "measurement": {
+        "settings": {
+          "order": 7,
+          "grid": 768,
+          "slices": 1,
+          "order_y": null
+        },
+        "field_grid": 768,
+        "z_nodes": 48,
+        "absorption_method": "fft_quadrature",
+        "probe_grid": 24,
+        "probe_shape": [
+          24,
+          24
+        ],
+        "polarizations": [
+          {
+            "polarization": "s",
+            "R": 0.03498082357549957,
+            "T": 0.9650191764244798,
+            "far_absorption": 2.0650148258027912e-14,
+            "volume_absorption": 0.0,
+            "absorption_error": 2.0650148258027912e-14,
+            "layers": [
+              {
+                "layer": 0,
+                "volume_absorption": 0.0,
+                "flux_absorption": 1.1102230246251565e-16,
+                "volume_flux_error": 1.1102230246251565e-16
+              },
+              {
+                "layer": 1,
+                "volume_absorption": 0.0,
+                "flux_absorption": 0.0,
+                "volume_flux_error": 0.0
+              },
+              {
+                "layer": 2,
+                "volume_absorption": 0.0,
+                "flux_absorption": 0.0,
+                "volume_flux_error": 0.0
+              }
+            ],
+            "interfaces": [
+              {
+                "interface": 0,
+                "relative_Et_jump": 5.919114329891278e-14,
+                "relative_Ht_jump": 5.903454580682675e-14
+              },
+              {
+                "interface": 1,
+                "relative_Et_jump": 2.1674771481651584e-14,
+                "relative_Ht_jump": 1.9120322100981974e-14
+              },
+              {
+                "interface": 2,
+                "relative_Et_jump": 2.3232459152744693e-14,
+                "relative_Ht_jump": 1.5552688428141593e-14
+              },
+              {
+                "interface": 3,
+                "relative_Et_jump": 5.523330053767024e-14,
+                "relative_Ht_jump": 4.320022291602145e-14
+              }
+            ]
+          },
+          {
+            "polarization": "p",
+            "R": 0.03511331686535102,
+            "T": 0.9648866831346288,
+            "far_absorption": 2.020605904817785e-14,
+            "volume_absorption": 0.0,
+            "absorption_error": 2.020605904817785e-14,
+            "layers": [
+              {
+                "layer": 0,
+                "volume_absorption": 0.0,
+                "flux_absorption": 1.1102230246251565e-16,
+                "volume_flux_error": 1.1102230246251565e-16
+              },
+              {
+                "layer": 1,
+                "volume_absorption": 0.0,
+                "flux_absorption": 1.1102230246251565e-16,
+                "volume_flux_error": 1.1102230246251565e-16
+              },
+              {
+                "layer": 2,
+                "volume_absorption": 0.0,
+                "flux_absorption": 2.220446049250313e-16,
+                "volume_flux_error": 2.220446049250313e-16
+              }
+            ],
+            "interfaces": [
+              {
+                "interface": 0,
+                "relative_Et_jump": 1.7741304661963665e-14,
+                "relative_Ht_jump": 1.6847087773179808e-14
+              },
+              {
+                "interface": 1,
+                "relative_Et_jump": 5.207656101735008e-14,
+                "relative_Ht_jump": 4.439320898301764e-14
+              },
+              {
+                "interface": 2,
+                "relative_Et_jump": 5.761812387814403e-14,
+                "relative_Ht_jump": 3.89056702876824e-14
+              },
+              {
+                "interface": 3,
+                "relative_Et_jump": 8.747182704572273e-14,
+                "relative_Ht_jump": 6.717384099596069e-14
+              }
+            ]
+          }
+        ]
+      },
+      "field_change": {
+        "relative_E_all": 0.014069475329024462,
+        "relative_E_bulk": 0.013149404930744353,
+        "relative_E_boundary_band": 0.021924299777773625,
+        "relative_H_all": 0.000977651665269656,
+        "relative_H_bulk": 0.0009227028549522215,
+        "relative_H_boundary_band": 0.0014192914475246168
+      }
+    },
+    {
+      "order": 9,
+      "measurement": {
+        "settings": {
+          "order": 9,
+          "grid": 768,
+          "slices": 1,
+          "order_y": null
+        },
+        "field_grid": 768,
+        "z_nodes": 48,
+        "absorption_method": "fft_quadrature",
+        "probe_grid": 24,
+        "probe_shape": [
+          24,
+          24
+        ],
+        "polarizations": [
+          {
+            "polarization": "s",
+            "R": 0.034994580831870334,
+            "T": 0.9650054191681308,
+            "far_absorption": -1.1102230246251565e-15,
+            "volume_absorption": 0.0,
+            "absorption_error": 1.1102230246251565e-15,
+            "layers": [
+              {
+                "layer": 0,
+                "volume_absorption": 0.0,
+                "flux_absorption": 7.327471962526033e-15,
+                "volume_flux_error": 7.327471962526033e-15
+              },
+              {
+                "layer": 1,
+                "volume_absorption": 0.0,
+                "flux_absorption": 0.0,
+                "volume_flux_error": 0.0
+              },
+              {
+                "layer": 2,
+                "volume_absorption": 0.0,
+                "flux_absorption": 3.3306690738754696e-16,
+                "volume_flux_error": 3.3306690738754696e-16
+              }
+            ],
+            "interfaces": [
+              {
+                "interface": 0,
+                "relative_Et_jump": 2.6301273758821388e-14,
+                "relative_Ht_jump": 2.593254504018914e-14
+              },
+              {
+                "interface": 1,
+                "relative_Et_jump": 6.231724593461431e-14,
+                "relative_Ht_jump": 5.2325335814217586e-14
+              },
+              {
+                "interface": 2,
+                "relative_Et_jump": 2.699418513545538e-14,
+                "relative_Ht_jump": 1.7617186327632485e-14
+              },
+              {
+                "interface": 3,
+                "relative_Et_jump": 1.6381770763500433e-14,
+                "relative_Ht_jump": 1.488232862206083e-14
+              }
+            ]
+          },
+          {
+            "polarization": "p",
+            "R": 0.03513876990212069,
+            "T": 0.9648612300978768,
+            "far_absorption": 2.4424906541753444e-15,
+            "volume_absorption": 0.0,
+            "absorption_error": 2.4424906541753444e-15,
+            "layers": [
+              {
+                "layer": 0,
+                "volume_absorption": 0.0,
+                "flux_absorption": 2.4424906541753444e-15,
+                "volume_flux_error": 2.4424906541753444e-15
+              },
+              {
+                "layer": 1,
+                "volume_absorption": 0.0,
+                "flux_absorption": -1.1102230246251565e-16,
+                "volume_flux_error": 1.1102230246251565e-16
+              },
+              {
+                "layer": 2,
+                "volume_absorption": 0.0,
+                "flux_absorption": -3.3306690738754696e-16,
+                "volume_flux_error": 3.3306690738754696e-16
+              }
+            ],
+            "interfaces": [
+              {
+                "interface": 0,
+                "relative_Et_jump": 4.883978475723019e-14,
+                "relative_Ht_jump": 4.875622233031557e-14
+              },
+              {
+                "interface": 1,
+                "relative_Et_jump": 2.555661509217454e-14,
+                "relative_Ht_jump": 2.1342802760957564e-14
+              },
+              {
+                "interface": 2,
+                "relative_Et_jump": 2.1842018186371003e-14,
+                "relative_Ht_jump": 1.8011391618195196e-14
+              },
+              {
+                "interface": 3,
+                "relative_Et_jump": 3.620298247137467e-14,
+                "relative_Ht_jump": 3.30222063348937e-14
+              }
+            ]
+          }
+        ]
+      },
+      "field_change": {
+        "relative_E_all": 0.013653643614145342,
+        "relative_E_bulk": 0.012015528277998924,
+        "relative_E_boundary_band": 0.025738162843201857,
+        "relative_H_all": 0.0007007677937219269,
+        "relative_H_bulk": 0.0006270829620492392,
+        "relative_H_boundary_band": 0.0012177639834917606
+      }
+    },
+    {
+      "order": 11,
+      "measurement": {
+        "settings": {
+          "order": 11,
+          "grid": 768,
+          "slices": 1,
+          "order_y": null
+        },
+        "field_grid": 768,
+        "z_nodes": 48,
+        "absorption_method": "fft_quadrature",
+        "probe_grid": 24,
+        "probe_shape": [
+          24,
+          24
+        ],
+        "polarizations": [
+          {
+            "polarization": "s",
+            "R": 0.03500451621836447,
+            "T": 0.9649954837816406,
+            "far_absorption": -4.9960036108132044e-15,
+            "volume_absorption": 0.0,
+            "absorption_error": 4.9960036108132044e-15,
+            "layers": [
+              {
+                "layer": 0,
+                "volume_absorption": 0.0,
+                "flux_absorption": 1.2212453270876722e-15,
+                "volume_flux_error": 1.2212453270876722e-15
+              },
+              {
+                "layer": 1,
+                "volume_absorption": 0.0,
+                "flux_absorption": 0.0,
+                "volume_flux_error": 0.0
+              },
+              {
+                "layer": 2,
+                "volume_absorption": 0.0,
+                "flux_absorption": -3.885780586188048e-15,
+                "volume_flux_error": 3.885780586188048e-15
+              }
+            ],
+            "interfaces": [
+              {
+                "interface": 0,
+                "relative_Et_jump": 1.331961228235017e-13,
+                "relative_Ht_jump": 1.3512783996758868e-13
+              },
+              {
+                "interface": 1,
+                "relative_Et_jump": 1.0358974551380571e-13,
+                "relative_Ht_jump": 8.466963801334326e-14
+              },
+              {
+                "interface": 2,
+                "relative_Et_jump": 2.7710798762235522e-14,
+                "relative_Ht_jump": 1.6629135951403652e-14
+              },
+              {
+                "interface": 3,
+                "relative_Et_jump": 7.284023948244313e-14,
+                "relative_Ht_jump": 4.48054080382002e-14
+              }
+            ]
+          },
+          {
+            "polarization": "p",
+            "R": 0.035145513614746694,
+            "T": 0.9648544863852496,
+            "far_absorption": 3.6637359812630166e-15,
+            "volume_absorption": 0.0,
+            "absorption_error": 3.6637359812630166e-15,
+            "layers": [
+              {
+                "layer": 0,
+                "volume_absorption": 0.0,
+                "flux_absorption": 2.4424906541753444e-15,
+                "volume_flux_error": 2.4424906541753444e-15
+              },
+              {
+                "layer": 1,
+                "volume_absorption": 0.0,
+                "flux_absorption": -1.1102230246251565e-16,
+                "volume_flux_error": 1.1102230246251565e-16
+              },
+              {
+                "layer": 2,
+                "volume_absorption": 0.0,
+                "flux_absorption": -4.218847493575595e-15,
+                "volume_flux_error": 4.218847493575595e-15
+              }
+            ],
+            "interfaces": [
+              {
+                "interface": 0,
+                "relative_Et_jump": 6.567064733887867e-14,
+                "relative_Ht_jump": 6.558883178682778e-14
+              },
+              {
+                "interface": 1,
+                "relative_Et_jump": 3.1568868726918966e-14,
+                "relative_Ht_jump": 2.5056064497808426e-14
+              },
+              {
+                "interface": 2,
+                "relative_Et_jump": 5.283636315068804e-14,
+                "relative_Ht_jump": 3.028804362496778e-14
+              },
+              {
+                "interface": 3,
+                "relative_Et_jump": 1.1663543691388747e-13,
+                "relative_Ht_jump": 9.328133393859316e-14
+              }
+            ]
+          }
+        ]
+      },
+      "field_change": {
+        "relative_E_all": 0.009819142612322284,
+        "relative_E_bulk": 0.008263918796212221,
+        "relative_E_boundary_band": 0.02034503935885065,
+        "relative_H_all": 0.0003980757173206834,
+        "relative_H_bulk": 0.0003846607425820331,
+        "relative_H_boundary_band": 0.0005146971668229629
+      }
+    },
+    {
+      "order": 13,
+      "measurement": {
+        "settings": {
+          "order": 13,
+          "grid": 768,
+          "slices": 1,
+          "order_y": null
+        },
+        "field_grid": 768,
+        "z_nodes": 48,
+        "absorption_method": "fft_quadrature",
+        "probe_grid": 24,
+        "probe_shape": [
+          24,
+          24
+        ],
+        "polarizations": [
+          {
+            "polarization": "s",
+            "R": 0.03501171573220258,
+            "T": 0.9649882842677956,
+            "far_absorption": 1.7763568394002505e-15,
+            "volume_absorption": 0.0,
+            "absorption_error": 1.7763568394002505e-15,
+            "layers": [
+              {
+                "layer": 0,
+                "volume_absorption": 0.0,
+                "flux_absorption": -1.2212453270876722e-15,
+                "volume_flux_error": 1.2212453270876722e-15
+              },
+              {
+                "layer": 1,
+                "volume_absorption": 0.0,
+                "flux_absorption": -1.1102230246251565e-16,
+                "volume_flux_error": 1.1102230246251565e-16
+              },
+              {
+                "layer": 2,
+                "volume_absorption": 0.0,
+                "flux_absorption": 2.220446049250313e-15,
+                "volume_flux_error": 2.220446049250313e-15
+              }
+            ],
+            "interfaces": [
+              {
+                "interface": 0,
+                "relative_Et_jump": 2.16313946507583e-14,
+                "relative_Ht_jump": 2.1540138559534827e-14
+              },
+              {
+                "interface": 1,
+                "relative_Et_jump": 2.888803211710803e-14,
+                "relative_Ht_jump": 2.1689849716392917e-14
+              },
+              {
+                "interface": 2,
+                "relative_Et_jump": 2.860331994103665e-14,
+                "relative_Ht_jump": 1.9554904427659066e-14
+              },
+              {
+                "interface": 3,
+                "relative_Et_jump": 3.192969225147503e-14,
+                "relative_Ht_jump": 2.5281545937530673e-14
+              }
+            ]
+          },
+          {
+            "polarization": "p",
+            "R": 0.03515635117726638,
+            "T": 0.9648436488227315,
+            "far_absorption": 2.1094237467877974e-15,
+            "volume_absorption": 0.0,
+            "absorption_error": 2.1094237467877974e-15,
+            "layers": [
+              {
+                "layer": 0,
+                "volume_absorption": 0.0,
+                "flux_absorption": 1.1102230246251565e-16,
+                "volume_flux_error": 1.1102230246251565e-16
+              },
+              {
+                "layer": 1,
+                "volume_absorption": 0.0,
+                "flux_absorption": 1.1102230246251565e-16,
+                "volume_flux_error": 1.1102230246251565e-16
+              },
+              {
+                "layer": 2,
+                "volume_absorption": 0.0,
+                "flux_absorption": -4.9960036108132044e-15,
+                "volume_flux_error": 4.9960036108132044e-15
+              }
+            ],
+            "interfaces": [
+              {
+                "interface": 0,
+                "relative_Et_jump": 2.253918516751469e-14,
+                "relative_Ht_jump": 2.236245982867082e-14
+              },
+              {
+                "interface": 1,
+                "relative_Et_jump": 1.9334747376011628e-14,
+                "relative_Ht_jump": 1.5976713415493247e-14
+              },
+              {
+                "interface": 2,
+                "relative_Et_jump": 2.720501166157341e-14,
+                "relative_Ht_jump": 1.4885356026908658e-14
+              },
+              {
+                "interface": 3,
+                "relative_Et_jump": 3.5376597105100945e-14,
+                "relative_Ht_jump": 2.9852140599722516e-14
+              }
+            ]
+          }
+        ]
+      },
+      "field_change": {
+        "relative_E_all": 0.008357237118364742,
+        "relative_E_bulk": 0.006956953741078437,
+        "relative_E_boundary_band": 0.017616248818547148,
+        "relative_H_all": 0.0003990470024055466,
+        "relative_H_bulk": 0.0003522178302229271,
+        "relative_H_boundary_band": 0.000718260363399349
+      }
+    }
+  ],
+  "nearfield_order_converged": true,
+  "final_settings": {
+    "order": 13,
+    "grid": 768,
+    "slices": 1,
+    "order_y": null
+  },
+  "refinements": [
+    {
+      "axis": "material-grid",
+      "field_change": {
+        "relative_E_all": 0.0009827286715399866,
+        "relative_E_bulk": 0.0006954031216322233,
+        "relative_E_boundary_band": 0.002524502833648935,
+        "relative_H_all": 0.00010090077411599614,
+        "relative_H_bulk": 8.28528655337448e-05,
+        "relative_H_boundary_band": 0.00020928852481339822
+      },
+      "absorption_change": 0.0,
+      "measurement": {
+        "settings": {
+          "order": 13,
+          "grid": 384,
+          "slices": 1,
+          "order_y": null
+        },
+        "field_grid": 768,
+        "z_nodes": 48,
+        "absorption_method": "fft_quadrature",
+        "probe_grid": 24,
+        "probe_shape": [
+          24,
+          24
+        ],
+        "polarizations": [
+          {
+            "polarization": "s",
+            "R": 0.0350337961501861,
+            "T": 0.9649662038498173,
+            "far_absorption": -3.4416913763379853e-15,
+            "volume_absorption": 0.0,
+            "absorption_error": 3.4416913763379853e-15,
+            "layers": [
+              {
+                "layer": 0,
+                "volume_absorption": 0.0,
+                "flux_absorption": -3.9968028886505635e-15,
+                "volume_flux_error": 3.9968028886505635e-15
+              },
+              {
+                "layer": 1,
+                "volume_absorption": 0.0,
+                "flux_absorption": 0.0,
+                "volume_flux_error": 0.0
+              },
+              {
+                "layer": 2,
+                "volume_absorption": 0.0,
+                "flux_absorption": -1.6653345369377348e-15,
+                "volume_flux_error": 1.6653345369377348e-15
+              }
+            ],
+            "interfaces": [
+              {
+                "interface": 0,
+                "relative_Et_jump": 3.973446081469331e-14,
+                "relative_Ht_jump": 3.861138733667838e-14
+              },
+              {
+                "interface": 1,
+                "relative_Et_jump": 1.9184609372093354e-14,
+                "relative_Ht_jump": 1.1818448411592373e-14
+              },
+              {
+                "interface": 2,
+                "relative_Et_jump": 2.1618893827625335e-14,
+                "relative_Ht_jump": 1.062202843728251e-14
+              },
+              {
+                "interface": 3,
+                "relative_Et_jump": 1.1635468905570253e-13,
+                "relative_Ht_jump": 9.159391585578415e-14
+              }
+            ]
+          },
+          {
+            "polarization": "p",
+            "R": 0.035175353183220744,
+            "T": 0.9648246468167754,
+            "far_absorption": 3.885780586188048e-15,
+            "volume_absorption": 0.0,
+            "absorption_error": 3.885780586188048e-15,
+            "layers": [
+              {
+                "layer": 0,
+                "volume_absorption": 0.0,
+                "flux_absorption": 1.7763568394002505e-15,
+                "volume_flux_error": 1.7763568394002505e-15
+              },
+              {
+                "layer": 1,
+                "volume_absorption": 0.0,
+                "flux_absorption": 2.220446049250313e-16,
+                "volume_flux_error": 2.220446049250313e-16
+              },
+              {
+                "layer": 2,
+                "volume_absorption": 0.0,
+                "flux_absorption": 4.440892098500626e-16,
+                "volume_flux_error": 4.440892098500626e-16
+              }
+            ],
+            "interfaces": [
+              {
+                "interface": 0,
+                "relative_Et_jump": 2.391113392324397e-14,
+                "relative_Ht_jump": 2.0855542457285277e-14
+              },
+              {
+                "interface": 1,
+                "relative_Et_jump": 3.840447514280803e-13,
+                "relative_Ht_jump": 1.3202842756305393e-13
+              },
+              {
+                "interface": 2,
+                "relative_Et_jump": 3.1009324423542336e-14,
+                "relative_Ht_jump": 1.7440685960845715e-14
+              },
+              {
+                "interface": 3,
+                "relative_Et_jump": 6.511601519603222e-14,
+                "relative_Ht_jump": 5.225719864052193e-14
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "axis": "xy-quadrature",
+      "field_change": {
+        "relative_E_all": 0.0,
+        "relative_E_bulk": 0.0,
+        "relative_E_boundary_band": 0.0,
+        "relative_H_all": 0.0,
+        "relative_H_bulk": 0.0,
+        "relative_H_boundary_band": 0.0
+      },
+      "absorption_change": 0.0,
+      "measurement": {
+        "settings": {
+          "order": 13,
+          "grid": 768,
+          "slices": 1,
+          "order_y": null
+        },
+        "field_grid": 384,
+        "z_nodes": 48,
+        "absorption_method": "fft_quadrature",
+        "probe_grid": 24,
+        "probe_shape": [
+          24,
+          24
+        ],
+        "polarizations": [
+          {
+            "polarization": "s",
+            "R": 0.03501171573220258,
+            "T": 0.9649882842677956,
+            "far_absorption": 1.7763568394002505e-15,
+            "volume_absorption": 0.0,
+            "absorption_error": 1.7763568394002505e-15,
+            "layers": [
+              {
+                "layer": 0,
+                "volume_absorption": 0.0,
+                "flux_absorption": -1.2212453270876722e-15,
+                "volume_flux_error": 1.2212453270876722e-15
+              },
+              {
+                "layer": 1,
+                "volume_absorption": 0.0,
+                "flux_absorption": -1.1102230246251565e-16,
+                "volume_flux_error": 1.1102230246251565e-16
+              },
+              {
+                "layer": 2,
+                "volume_absorption": 0.0,
+                "flux_absorption": 2.220446049250313e-15,
+                "volume_flux_error": 2.220446049250313e-15
+              }
+            ],
+            "interfaces": [
+              {
+                "interface": 0,
+                "relative_Et_jump": 2.16313946507583e-14,
+                "relative_Ht_jump": 2.1540138559534827e-14
+              },
+              {
+                "interface": 1,
+                "relative_Et_jump": 2.888803211710803e-14,
+                "relative_Ht_jump": 2.1689849716392917e-14
+              },
+              {
+                "interface": 2,
+                "relative_Et_jump": 2.860331994103665e-14,
+                "relative_Ht_jump": 1.9554904427659066e-14
+              },
+              {
+                "interface": 3,
+                "relative_Et_jump": 3.192969225147503e-14,
+                "relative_Ht_jump": 2.5281545937530673e-14
+              }
+            ]
+          },
+          {
+            "polarization": "p",
+            "R": 0.03515635117726638,
+            "T": 0.9648436488227315,
+            "far_absorption": 2.1094237467877974e-15,
+            "volume_absorption": 0.0,
+            "absorption_error": 2.1094237467877974e-15,
+            "layers": [
+              {
+                "layer": 0,
+                "volume_absorption": 0.0,
+                "flux_absorption": 1.1102230246251565e-16,
+                "volume_flux_error": 1.1102230246251565e-16
+              },
+              {
+                "layer": 1,
+                "volume_absorption": 0.0,
+                "flux_absorption": 1.1102230246251565e-16,
+                "volume_flux_error": 1.1102230246251565e-16
+              },
+              {
+                "layer": 2,
+                "volume_absorption": 0.0,
+                "flux_absorption": -4.9960036108132044e-15,
+                "volume_flux_error": 4.9960036108132044e-15
+              }
+            ],
+            "interfaces": [
+              {
+                "interface": 0,
+                "relative_Et_jump": 2.253918516751469e-14,
+                "relative_Ht_jump": 2.236245982867082e-14
+              },
+              {
+                "interface": 1,
+                "relative_Et_jump": 1.9334747376011628e-14,
+                "relative_Ht_jump": 1.5976713415493247e-14
+              },
+              {
+                "interface": 2,
+                "relative_Et_jump": 2.720501166157341e-14,
+                "relative_Ht_jump": 1.4885356026908658e-14
+              },
+              {
+                "interface": 3,
+                "relative_Et_jump": 3.5376597105100945e-14,
+                "relative_Ht_jump": 2.9852140599722516e-14
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "axis": "z-quadrature",
+      "field_change": {
+        "relative_E_all": 0.0,
+        "relative_E_bulk": 0.0,
+        "relative_E_boundary_band": 0.0,
+        "relative_H_all": 0.0,
+        "relative_H_bulk": 0.0,
+        "relative_H_boundary_band": 0.0
+      },
+      "absorption_change": 0.0,
+      "measurement": {
+        "settings": {
+          "order": 13,
+          "grid": 768,
+          "slices": 1,
+          "order_y": null
+        },
+        "field_grid": 768,
+        "z_nodes": 24,
+        "absorption_method": "fft_quadrature",
+        "probe_grid": 24,
+        "probe_shape": [
+          24,
+          24
+        ],
+        "polarizations": [
+          {
+            "polarization": "s",
+            "R": 0.03501171573220258,
+            "T": 0.9649882842677956,
+            "far_absorption": 1.7763568394002505e-15,
+            "volume_absorption": 0.0,
+            "absorption_error": 1.7763568394002505e-15,
+            "layers": [
+              {
+                "layer": 0,
+                "volume_absorption": 0.0,
+                "flux_absorption": -1.2212453270876722e-15,
+                "volume_flux_error": 1.2212453270876722e-15
+              },
+              {
+                "layer": 1,
+                "volume_absorption": 0.0,
+                "flux_absorption": -1.1102230246251565e-16,
+                "volume_flux_error": 1.1102230246251565e-16
+              },
+              {
+                "layer": 2,
+                "volume_absorption": 0.0,
+                "flux_absorption": 2.220446049250313e-15,
+                "volume_flux_error": 2.220446049250313e-15
+              }
+            ],
+            "interfaces": [
+              {
+                "interface": 0,
+                "relative_Et_jump": 2.16313946507583e-14,
+                "relative_Ht_jump": 2.1540138559534827e-14
+              },
+              {
+                "interface": 1,
+                "relative_Et_jump": 2.888803211710803e-14,
+                "relative_Ht_jump": 2.1689849716392917e-14
+              },
+              {
+                "interface": 2,
+                "relative_Et_jump": 2.860331994103665e-14,
+                "relative_Ht_jump": 1.9554904427659066e-14
+              },
+              {
+                "interface": 3,
+                "relative_Et_jump": 3.192969225147503e-14,
+                "relative_Ht_jump": 2.5281545937530673e-14
+              }
+            ]
+          },
+          {
+            "polarization": "p",
+            "R": 0.03515635117726638,
+            "T": 0.9648436488227315,
+            "far_absorption": 2.1094237467877974e-15,
+            "volume_absorption": 0.0,
+            "absorption_error": 2.1094237467877974e-15,
+            "layers": [
+              {
+                "layer": 0,
+                "volume_absorption": 0.0,
+                "flux_absorption": 1.1102230246251565e-16,
+                "volume_flux_error": 1.1102230246251565e-16
+              },
+              {
+                "layer": 1,
+                "volume_absorption": 0.0,
+                "flux_absorption": 1.1102230246251565e-16,
+                "volume_flux_error": 1.1102230246251565e-16
+              },
+              {
+                "layer": 2,
+                "volume_absorption": 0.0,
+                "flux_absorption": -4.9960036108132044e-15,
+                "volume_flux_error": 4.9960036108132044e-15
+              }
+            ],
+            "interfaces": [
+              {
+                "interface": 0,
+                "relative_Et_jump": 2.253918516751469e-14,
+                "relative_Ht_jump": 2.236245982867082e-14
+              },
+              {
+                "interface": 1,
+                "relative_Et_jump": 1.9334747376011628e-14,
+                "relative_Ht_jump": 1.5976713415493247e-14
+              },
+              {
+                "interface": 2,
+                "relative_Et_jump": 2.720501166157341e-14,
+                "relative_Ht_jump": 1.4885356026908658e-14
+              },
+              {
+                "interface": 3,
+                "relative_Et_jump": 3.5376597105100945e-14,
+                "relative_Ht_jump": 2.9852140599722516e-14
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "nearfield_mesh_converged": true,
+  "quadrature_and_mesh_converged": true,
+  "absorption_pass": true,
+  "horizontal_boundary_pass": true
+}
