@@ -94,7 +94,23 @@ def synthesis(sim, case, settings, count):
     return phase, (nx, ny)
 
 
-def evaluate(case, settings, *, field_grid=64, z_nodes=12, probe_grid=24):
+def loss_quadrature_matrix(sim, case, settings, layer, count):
+    """FFT evaluation of the same real-space midpoint loss quadrature.
+
+    This integrates the sampled local loss, not the solver's material matrix.
+    It is exactly equivalent to summing loss*|E|^2 at the midpoint nodes.
+    """
+    loss = raster(layer, case, count, midpoint=True).imag
+    spectrum = np.fft.fft2(loss)/loss.size
+    difference = sim.G[:, None, :] - sim.G[None, :, :]
+    nx, ny = loss.shape
+    values = spectrum[difference[..., 0] % nx, difference[..., 1] % ny]
+    phase = np.pi*(difference.sum(axis=-1)/settings.grid
+                   - difference[..., 0]/nx - difference[..., 1]/ny)
+    return values*np.exp(1j*phase)
+
+
+def evaluate(case, settings, *, field_grid=64, z_nodes=12, probe_grid=24, absorption_method="spatial"):
     """Both incident polarizations, independently integrated Im(eps)*|E|^2.
 
     E is reconstructed directly from the native Fourier series, without the
@@ -105,7 +121,11 @@ def evaluate(case, settings, *, field_grid=64, z_nodes=12, probe_grid=24):
     theta, phi = np.deg2rad([case.theta, case.phi])
     k = np.sqrt(case.incident) * np.array([np.sin(theta)*np.cos(phi), np.sin(theta)*np.sin(phi), np.cos(theta)])
     zero = np.flatnonzero(np.all(sim.G == 0, axis=1))[0]
-    phase, shape = synthesis(sim, case, settings, field_grid)
+    if absorption_method not in ("spatial", "fft_quadrature"):
+        raise ValueError("Unknown absorption quadrature method.")
+    phase = synthesis(sim, case, settings, field_grid)[0] if absorption_method == "spatial" else None
+    loss_matrices = [loss_quadrature_matrix(sim, case, settings, layer, field_grid)
+                     for layer in case.layers] if absorption_method == "fft_quadrature" else None
     probe_phase, probe_shape = synthesis(sim, case, settings, probe_grid)
     nodes, weights = leggauss(z_nodes)
     probes, rows = [], []
@@ -132,8 +152,12 @@ def evaluate(case, settings, *, field_grid=64, z_nodes=12, probe_grid=24):
             for node, weight in zip(nodes, weights, strict=True):
                 z = (node + 1) * layer.thickness / 2
                 f = field_fourier(sim, li, z)
-                electric = phase @ f[0].T
-                integral += weight * np.mean(eps_loss * np.sum(abs(electric)**2, axis=1)) * layer.thickness / 2
+                if phase is not None:
+                    electric = phase @ f[0].T
+                    density = np.mean(eps_loss * np.sum(abs(electric)**2, axis=1))
+                else:
+                    density = np.einsum("cn,nm,cm->", f[0].conj(), loss_matrices[li-1], f[0]).real
+                integral += weight * density * layer.thickness / 2
             volume = 2*np.pi / case.wavelength / kzi * integral
             top, bottom = field_fourier(sim, li, 0), field_fourier(sim, li, layer.thickness)
             flux_loss = (flux(top) - flux(bottom)) / kzi
@@ -156,6 +180,7 @@ def evaluate(case, settings, *, field_grid=64, z_nodes=12, probe_grid=24):
                      "layers": layers, "interfaces": jumps})
         probes.append(np.asarray(pol_probes))
     return {"settings": asdict(settings), "field_grid": field_grid, "z_nodes": z_nodes,
+            "absorption_method": absorption_method,
             "probe_grid": probe_grid, "probe_shape": list(probe_shape), "polarizations": rows}, np.asarray(probes), np.asarray(boundary_masks)
 
 

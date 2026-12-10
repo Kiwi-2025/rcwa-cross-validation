@@ -50,3 +50,14 @@ def test_gpu_internal_fields_match_cpu_at_physical_probes(case_id, theta, phi):
         _, cpu, _ = evaluate(case, settings, field_grid=16, z_nodes=4)
         gpu, _ = fields(case, settings)
     assert np.allclose(cpu, gpu, atol=1e-7, rtol=1e-7)
+
+
+@pytest.mark.parametrize("case_id,order", [("B05", 4), ("C01", 2)])
+def test_fft_loss_quadrature_equals_explicit_spatial_sum(case_id, order):
+    settings = SolverSettings(order, 64, 1)
+    case = resolve(load_case(catalog(case_id)[0]), "nominal", {"theta_deg": 17, "phi_deg": 23}, settings)
+    with threadpool_limits(limits=1):
+        spatial, _, _ = evaluate(case, settings, field_grid=31, z_nodes=8)
+        spectral, _, _ = evaluate(case, settings, field_grid=31, z_nodes=8, absorption_method="fft_quadrature")
+    for left, right in zip(spatial["polarizations"], spectral["polarizations"], strict=True):
+        assert abs(left["volume_absorption"]-right["volume_absorption"]) < 1e-12
