@@ -153,16 +153,17 @@ def build_script(case, settings, output=None, *, match_fourier_order=False):
     return "\n".join(lines) + "\n"
 
 
-def lossless_script(case, settings, output):
-    """Standalone matched-order diagnostic with signed energy residuals."""
-    if case.lossy:
-        raise ValueError("Energy closure requires a lossless case.")
+def diagnostic_script(case, settings, output):
+    """Matched-order diagnostic with absorption or signed energy residuals."""
+    metric = "absorption" if case.lossy else "balance"
     script = build_script(case, settings, match_fourier_order=True)
+    for pol in "sp":
+        total = f"totals.R{pol}+totals.T{pol}"
+        expr = f"1-({total})" if case.lossy else f"{total}-1"
+        script += f"{metric}_{pol}={expr};\n"
     return script + (
-        "balance_s=totals.Rs+totals.Ts-1;\n"
-        "balance_p=totals.Rp+totals.Tp-1;\n"
         f"matlabsave({json.dumps(Path(output).as_posix())},power,amplitudes,totals,"
-        "modes,fields,balance_s,balance_p);\n"
+        f"modes,fields,{metric}_s,{metric}_p);\n"
     )
 
 
