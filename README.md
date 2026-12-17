@@ -114,6 +114,8 @@ To export a different sweep point or add a manually computed point to an individ
 & .\.venv\Scripts\rcwa-cv.exe import-lumerical --run <run_id> --point 2 --mat <path-to-rcwa_output.mat>
 ```
 
+The [B01 Rayleigh diagnostics](docs/rayleigh.md) cover cutoff sweeps, lossless energy balance and selected reciprocal diffraction channels. The default command only prepares inputs.
+
 ## License
 
 The project's original benchmark materials, including the reports, case models, figures, data, and reproduction code, are available under the [MIT License](LICENSE). Third-party software and materials retain their respective licenses.

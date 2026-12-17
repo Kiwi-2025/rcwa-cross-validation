@@ -153,6 +153,19 @@ def build_script(case, settings, output=None, *, match_fourier_order=False):
     return "\n".join(lines) + "\n"
 
 
+def lossless_script(case, settings, output):
+    """Standalone matched-order diagnostic with signed energy residuals."""
+    if case.lossy:
+        raise ValueError("Energy closure requires a lossless case.")
+    script = build_script(case, settings, match_fourier_order=True)
+    return script + (
+        "balance_s=totals.Rs+totals.Ts-1;\n"
+        "balance_p=totals.Rp+totals.Tp-1;\n"
+        f"matlabsave({json.dumps(Path(output).as_posix())},power,amplitudes,totals,"
+        "modes,fields,balance_s,balance_p);\n"
+    )
+
+
 def _dataset_orders(dataset):
     n = np.asarray(dataset["n"]).astype(int).ravel()
     m = np.asarray(dataset["m"]).astype(int).ravel()
