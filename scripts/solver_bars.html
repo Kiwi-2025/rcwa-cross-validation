@@ -1,0 +1,51 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RCWA · 求解器对比</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fff;color:#15243a;font:15px/1.5 "Segoe UI","Microsoft YaHei",sans-serif}
+main{max-width:1280px;margin:auto;padding:4vw 3vw}header,nav,.between{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+small,footer,#note{color:#516178;font-size:14px}h1{font-size:30px;margin:6px 0}h2{font-size:21px;margin:0 0 6px}
+select,button{background:#fff;color:inherit;border:1px solid #ccd6df;border-radius:8px;padding:10px;font:inherit;max-width:100%;cursor:pointer}
+button:hover,select:hover{border-color:#609ff7}nav{margin:24px 0;justify-content:start}section{border:1px solid #d5dce6;border-radius:20px;padding:2.5vw;background:#fff}
+#panels{display:grid;grid-template-columns:1fr 1fr;gap:4%;margin:36px 0 10px}svg{display:block;width:100%;font-variant-numeric:tabular-nums}
+footer{margin-top:18px}b{font-size:17px}#note{margin-top:6px}#tag{color:#2867D8;letter-spacing:2px;font-weight:bold}
+@media(max-width:800px){#panels{grid-template-columns:1fr;gap:28px}section{padding:18px}h1{font-size:23px}}
+</style>
+<main><header><div><div id="tag">RCWA / CROSS-VALIDATION</div><h1>求解器光功率对比</h1></div>
+<select id="source" aria-label="数据来源"><option>瑞利异常 · 本地 CPU · 352 点</option><option>已发布基准 · 含历史 GPU · 80 点</option></select></header>
+<nav><select id="cid" aria-label="案例"></select><select id="point" aria-label="采样点"></select>
+<select id="pol" aria-label="偏振"><option>s 偏振</option><option>p 偏振</option></select>
+<select id="mode" aria-label="图形指标"><option>功率占比</option><option>与 Lumerical 的绝对差</option></select>
+<button id="prev" aria-label="上一点">←</button><button id="next" aria-label="下一点">→</button></nav>
+<section><h2 id="title"></h2><div id="note"></div><div id="panels"></div><small id="legend"></small></section><footer id="foot"></footer></main>
+<script>
+const sets=__SETS__,names=__NAMES__,colors=__COLORS__,el=id=>document.getElementById(id);
+const [source,cid,point,pol,mode]=['source','cid','point','pol','mode'].map(el);
+let rows;
+function fill(s,a){s.replaceChildren(...a.map(x=>new Option(x,x)));s.selectedIndex=0}
+function reset(){fill(cid,[...new Set(sets[source.selectedIndex].map(x=>x.case))]);cid.value='B01';choose()}
+function choose(){rows=sets[source.selectedIndex].filter(x=>x.case===cid.value);fill(point,rows.map(x=>x.label));draw()}
+function draw(){
+const d=rows[point.selectedIndex],j=pol.selectedIndex,diff=mode.selectedIndex,old=source.selectedIndex;
+el('title').textContent=d.case+'   /   '+d.title;
+el('note').textContent=d.label+'   ·   '+pol.value+(old?'   ·   历史基准':('   ·   截止 '+Number(d.cutoff_nm.toFixed(6))+' nm   ·   '+(d.in_band?'原扫描范围内':'原扫描范围外')));
+let keys=Object.keys(names).filter(x=>!diff||x!=='lumerical');
+let vals=['R','T'].map(k=>keys.map(x=>!d.values[x]?null:100*(diff?Math.abs(d.values[x][k][j]-d.values.lumerical[k][j]):d.values[x][k][j])));
+let top=diff?Math.max(...vals.flat().filter(Number.isFinite),1e-14)*1.1:Math.max(100,...vals.flat().filter(Number.isFinite));
+function fmt(v){return (Math.abs(v)<1e-5&&v!==0?v.toExponential(2):v.toFixed(diff?6:4))+(diff?'':'%')}
+el('panels').innerHTML=vals.map((v,p)=>{
+let w=540/v.length,data=v.filter(Number.isFinite),span=Math.max(...data)-Math.min(...data);
+let bars=v.map((x,i)=>{
+const cx=10+(i+.5)*w;
+const caption='<circle cx="'+cx+'" cy="273" r="4" fill="'+colors[keys[i]]+'"/><text x="'+cx+'" y="295" font-size="13">'+names[keys[i]]+'</text>';
+if(x===null)return caption+'<text x="'+cx+'" y="244" fill="#65748a" font-size="13">未计算</text>';
+let h=Math.max(0,x/top*218);
+return '<g><title>'+names[keys[i]]+' '+x+'</title><rect x="'+(cx-w*.41)+'" y="'+(260-h)+'" width="'+w*.82+'" height="'+h+'" rx="3" fill="'+colors[keys[i]]+'" stroke="#e1e5eb"/><text x="'+cx+'" y="'+(249-h)+'">'+fmt(x)+'</text>'+caption+'</g>'}).join('');
+return '<div><div class="between"><b>'+['反射率 R','透射率 T'][p]+(diff?' 绝对差':'')+'</b><small>'+(diff?'最大差 '+fmt(Math.max(...data)):'极差 '+fmt(span).replace('%',''))+' 个百分点</small></div><svg viewBox="0 0 560 310" fill="#15243a" text-anchor="middle" font-size="14"><path d="M10 260H550" stroke="#bbb"/>'+bars+'</svg></div>'}).join('');
+el('legend').textContent=diff?'以 Lumerical 为参考，单位为百分点。两图共用从零开始的纵轴，悬停可查看原值。':'黄色为 Lumerical 参考值，未计算项不参与统计。两图统一使用 0–100% 刻度，极差为最高值与最低值之差。';
+el('foot').textContent=old?'数据来自 results/benchmark.json，含 torcwa 与 SPECTRA-RCWA 的历史 GPU 结果。各求解器使用其已发布的收敛配置。':'本地 CPU 诊断 · '+(d.case[0]==='B'?'x 半阶数 16':'x、y 半阶数各 3')+' · 网格 512。固定介电常数，未做阶数收敛验证。范围外数据仅用于数值测试。';
+}
+source.onchange=reset;cid.onchange=choose;point.onchange=pol.onchange=mode.onchange=draw;
+for(const [id,step] of [['prev',-1],['next',1]])el(id).onclick=()=>{point.selectedIndex=(point.selectedIndex+step+rows.length)%rows.length;draw()};
+reset();
+</script></html>
