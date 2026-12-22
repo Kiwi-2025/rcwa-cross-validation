@@ -2,6 +2,8 @@
 
 How closely do open-source RCWA solvers reproduce Lumerical results, and what happens when a diffraction order closes? This repository compares meent, grcwa, torcwa and SPECTRA-RCWA with Ansys Lumerical across planar films, one-dimensional gratings and two-dimensional arrays.
 
+**If you have some cases that are not included in this repository, feel free to open a PR or an issue! Any suggestion is also welcomed!!**
+
 **[Read the report](BENCHMARK_REPORT.md)** · [Browse the models](cases/README.md) · [Download 864 charts](results/rayleigh_cpu/all_points.zip) · [Open the viewer file](results/rayleigh_cpu/index.html)
 
 ## Read by question
