@@ -8,7 +8,7 @@ separately from the far-field sweep and does not expand that sweep's certificati
 See [server measurements](../results/nearfield/README.md) and
 [cross-framework internal fields](../results/nearfield/CROSS_FRAMEWORK.md).
 
-The authoritative combined view is [BENCHMARK_REPORT.md](../BENCHMARK_REPORT.md).
+The authoritative combined view is [the technical appendix](../TECHNICAL_APPENDIX.md#validation-domains).
 `results/benchmark.json` stores `validation_domains` and a `near_field` evidence
 record for each case. Missing near-field cases are `NOT_STUDIED`; combined coverage
 is `PARTIAL_SCOPE`. B05's native control remains independently visible and its

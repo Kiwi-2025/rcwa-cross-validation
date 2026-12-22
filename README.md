@@ -1,120 +1,34 @@
 # RCWA Cross-Validation
 
-Many open-source scientific computing tools have small user communities, relatively few GitHub stars, and limited public feedback. This makes it hard to tell how thoroughly a solver has been exercised, especially on edge cases that could reveal implementation errors or numerical discrepancies large enough to matter in practice.
+How closely do open-source RCWA solvers reproduce Lumerical results, and what happens when a diffraction order closes? This repository compares meent, grcwa, torcwa and SPECTRA-RCWA with Ansys Lumerical across planar films, one-dimensional gratings and two-dimensional arrays.
 
-We built this reproducible benchmark to compare meent, torcwa on CUDA, grcwa, and SPECTRA-RCWA against Lumerical RCWA across 16 optical cases, using results that have passed independent convergence checks.
+**[Read the report](BENCHMARK_REPORT.md)** · [Browse the models](cases/README.md) · [Download 864 charts](results/rayleigh_cpu/all_points.zip) · [Open the viewer file](results/rayleigh_cpu/index.html)
 
-Since personal laptop have limited memory and GPU resources, more cases are wanted to cover a wider range of physical scenarios. The benchmark is designed to be extensible, so that new cases can be added.
+## Read by question
 
-**If you have a use case that isn't covered by the current benchmark, please consider contributing a new case. Feel free to submit a pull request or open an issue.**
-
-## Conclusion
-
-**The tested far-field configurations agree with Lumerical; local-field accuracy needs independent convergence evidence.**
-
-All 320 eligible comparisons across 16 cases and 80 far-field excitation points pass the recorded tolerances. Near-field, volume-absorption and horizontal-interface checks now form a second validation domain in the same benchmark. Six selected nominal configurations pass: A02/A04 planar controls, native B01/C01/C05, and B05 with Li factorization and continuous-Dx reconstruction.
-
-The original B05 Laurent near field remains unverified even though its far-field comparison passes. Near-field evidence covers selected grcwa configurations and matched torcwa fields where available; it does not certify every solver, sweep point or local material-boundary trace.
-
-| Start here | Contents |
+| Chapter | What to look for |
 | --- | --- |
-| [Benchmark report](BENCHMARK_REPORT.md) | Convergence and paired agreement for A, B, and C, with figures, software versions, and a conclusion |
-| [Case catalog](cases/README.md) | Physical scenarios, possible applications, notebooks, and Lumerical models |
-| [Numerical dataset](results/benchmark.json) | Point coordinates, final solver settings, refinement evidence, optical samples, and eligible comparisons |
-| [Comparison conventions](docs/conventions.md) | Polarization, reference planes, tolerances, and convergence criteria |
-| [Near-field and absorption study](results/nearfield/followup/README.md) | Higher-order internal E/H, independent volume absorption, interface checks, and retained pilot evidence |
+| [1 · Computational cases](BENCHMARK_REPORT.md#1-computational-cases) | Choose a structure, check the scan bounds and open its notebook. |
+| [2 · Far-field results](BENCHMARK_REPORT.md#2-far-field-results) | All 320 solver–reference pairs across 80 excitations passed the published power and complex-field checks. |
+| [3 · Rayleigh observations](BENCHMARK_REPORT.md#3-rayleigh-observations) | Follow 44 cutoff groups across 12 periodic cases. The 352-point CPU sweep includes meent, grcwa and Lumerical. The two GPU slots are pending. |
+| [4 · Convergence analysis](BENCHMARK_REPORT.md#4-convergence-analysis) | Examine the acceptance criteria and five targeted checks of order, mesh, slicing and material treatment. |
 
-## Physical scenarios
+## Start with one case
 
-The 16 cases span planar films, one-dimensional gratings, and two-dimensional periodic structures.
+[B02, the high-contrast grating](BENCHMARK_REPORT.md#far-b02), shows why the two studies answer different questions. The original far-field points passed with the documented numerical modes. Near the [525 nm cutoff](BENCHMARK_REPORT.md#cutoff-b02), the p-polarized reflectance depends strongly on Fourier order. This cutoff is outside the original wavelength band.
 
-| Group | Scenarios covered |
-| --- | --- |
-| [A · Planar structures](cases/A/) | Fresnel reflection and transmission, total internal reflection, antireflection coatings, Bragg mirrors, and metal-film absorption. |
-| [B · One-dimensional gratings](cases/B/) | Binary and high-contrast gratings, conical incidence, trapezoidal profiles, wire-grid polarization, and volume index modulation. |
-| [C · Two-dimensional structures](cases/C/) | Perforated absorbing films and dielectric slabs, cylindrical pillar transmission phase, rotated-fin polarization response, laterally shifted bilayers, and first-order diffraction along both transverse axes. |
+![B02 at 524.999 nm with p polarization](results/rayleigh_cpu/rayleigh/B02_p.png)
 
-## Software
+The chart shows one sample. Each report entry includes s and p charts. Download the viewer HTML and open it locally to change the case, sampling point or polarization and compare absolute differences. Empty positions indicate uncomputed results.
 
-| Software or environment | Version or device |
-| --- | --- |
-| Python | 3.11.8 |
-| rcwa-cross-validation | 0.2.0 |
-| numpy | 2.4.6 |
-| scipy | 1.17.1 |
-| matplotlib | 3.10.8 |
-| PyYAML | 6.0.3 |
-| threadpoolctl | 3.8.0 |
-| meent | 0.13.2 |
-| grcwa | 0.1.2 |
-| torcwa | 0.1.4.2 |
-| SPECTRA-RCWA | 1.6.2 |
-| torch | 2.8.0+cu128 |
-| jupyterlab | 4.6.6 |
-| ipykernel | 7.4.0 |
-| torcwa CUDA runtime | 12.8 |
-| torcwa GPU | NVIDIA GeForce RTX 4060 Laptop GPU |
-| lumerical | v252 |
-| Lumerical build | 8.34.4175 |
-| Ansys | 2025 R2 |
-| OS | Windows 11 (build 22621) |
+## Data and reproduction
 
-## Run the benchmark
+- [Results index](results/README.md) links the numerical records, plots and independent near-field evidence.
+- [Technical appendix](TECHNICAL_APPENDIX.md) lists software versions, paired comparisons and solver settings.
+- [Setup and reproduction](docs/reproduction.md) covers local runs, notebooks and report generation.
+- [Comparison conventions](docs/conventions.md) and [Rayleigh sampling](docs/rayleigh.md) define the measured quantities.
 
-On Windows, install [uv](https://docs.astral.sh/uv/), use a compatible NVIDIA driver, and install and license Ansys Lumerical FDTD. Run the setup once and then run the benchmark from the repository root:
-
-```powershell
-& .\scripts\setup_windows.ps1
-& .\.venv\Scripts\rcwa-cv.exe benchmark
-```
-
-`benchmark` now runs both far-field and near-field validation domains. Use
-`benchmark --domain far-field` or `benchmark --domain near-field` to recompute
-one domain. Use `benchmark --reuse-published` to validate the saved evidence
-and rebuild the unified dataset and report without running any solver.
-Near-field checkpoints default to `.runs/nearfield-followup` and `.runs/nearfield-li`;
-`--nearfield-cache` changes their parent directory. Near-field reproduction
-requires grcwa and CUDA-enabled torcwa; the full far-field run also requires Lumerical.
-
-The benchmark verifies the planar reference, refines the periodic calculations, and updates the report, figures, and single dataset. It resumes A and C from the local convergence cache and reuses the published B evidence when the case definitions and solver versions match. To recompute all three groups from scratch, use `benchmark --fresh-b --cache .runs/full-rebuild` with a new cache directory. The setup installs CUDA PyTorch, SPECTRA-RCWA and Jupyter. Future `benchmark` runs include SPECTRA-RCWA; B evidence missing that solver is recomputed instead of being reused as a complete cohort. For a nonstandard Lumerical installation, set `lumapi_path` in `configs/local.yaml` using [the example](configs/local.example.yaml).
-
-To repeat the targeted B02, B04, and B05 refinements against the current benchmark, run the following from the repository root. The first command can resume from saved samples and supports `--case`, `--solver`, and zero-based `--point` selections.
-
-```powershell
-& .\.venv\Scripts\python.exe -m rcwa_cv.validation.b_followup
-& .\.venv\Scripts\python.exe -m rcwa_cv.validation.b_followup --publish
-```
-
-Class C uses representative two-dimensional structures with shallow patterns and moderate material contrast. Each point requires two successive Fourier checks and an independent grid check before it can enter the joint comparison for its recorded solver cohort. C06 checks the two transverse Fourier axes separately. Use the following commands to recompute or publish the class C evidence.
-
-```powershell
-& .\.venv\Scripts\python.exe -m rcwa_cv.validation.study --group C
-& .\.venv\Scripts\python.exe -m rcwa_cv.validation.study --publish
-```
-
-## Explore or reproduce a single case
-
-Each case contains `case.yaml`, a Jupyter notebook, and Lumerical `model.fsp` and `model.lsf` files. The notebook starts with the mathematical model, physical scenario, and possible applications. It displays each solver's reported settings for every point, then reruns and compares the observables supported by the convergence evidence. Open the native model to inspect the first excitation point. The class C native models use the reported Lumerical settings for that point. Run the reconstruction script in a **new unsaved FDTD document** because it clears the current layout.
-
-```powershell
-& .\.venv\Scripts\jupyter-lab.exe
-& .\.venv\Scripts\rcwa-cv.exe run B/B01
-& .\.venv\Scripts\rcwa-cv.exe converge C/C02 --profile pilot --representative
-& .\.venv\Scripts\rcwa-cv.exe report --run <run_id>
-& .\.venv\Scripts\rcwa-cv.exe report --published
-& .\.venv\Scripts\python.exe -m pytest -q
-```
-
-Individual runs, temporary files, and manually exported Lumerical scripts use the local `.runs/` directory. Use `report --published` to regenerate the unified report and figures from `results/benchmark.json`. The individual `report --run` command only compares points with recorded convergence evidence on both sides.
-
-To export a different sweep point or add a manually computed point to an individual run, use the same zero-based index:
-
-```powershell
-& .\.venv\Scripts\rcwa-cv.exe export-lumerical C/C02 --point 2
-& .\.venv\Scripts\rcwa-cv.exe import-lumerical --run <run_id> --point 2 --mat <path-to-rcwa_output.mat>
-```
-
-The [Rayleigh diagnostics](docs/rayleigh.md) cover all 12 periodic cases, with energy balance or passivity checks and selected reciprocal channels for B01, B02 and B04. The default command only prepares inputs. See the [CPU results, solver bar charts and targeted refinement](results/rayleigh_cpu/README.md) or [download all 864 point charts](results/rayleigh_cpu/all_points.zip).
+Contributions are welcome. To propose a case, include the geometry, material model, excitation range and observables in an issue or pull request.
 
 ## License
 

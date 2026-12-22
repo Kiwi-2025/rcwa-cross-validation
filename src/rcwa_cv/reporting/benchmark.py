@@ -7,6 +7,7 @@ from ..solvers import MODULES
 from ..storage import read_json, write_json
 from ..validation.compare import differences, meets
 from .tables import BASELINE, OPEN_SOLVERS, POWER_METRICS, comparison_tolerance, markdown_table, pretty
+from .reading import report_text
 from .nearfield import attach_nearfield, nearfield_conclusion, nearfield_table
 
 
@@ -113,7 +114,7 @@ def setting_rows(record):
     for name, rows in record["solvers"].items():
         settings = [row["sample"]["settings"] for row in rows if "sample" in row]
         modes = sorted({row["sample"].get("numerical_mode", "native") for row in rows if "sample" in row})
-        orders = sorted({(s["order"], s.get("order_y", s["order"])) for s in settings})
+        orders = sorted({(s["order"], s["order"] if s.get("order_y") is None else s["order_y"]) for s in settings})
         half_orders = " / ".join(str(x) if x == y else f"{x}×{y}" for x, y in orders) or "—"
         ranges = [" / ".join(map(str, sorted({s[axis] for s in settings}))) or "—" for axis in ("grid", "slices")]
         pending = []
@@ -317,7 +318,7 @@ def class_c_figures(records):
     figure.savefig(root / "class-c-responses.png", dpi=155)
 
 
-def report_text(dataset):
+def appendix_text(dataset):
     records = dataset["cases"]
     all_rows = [row for rec in records for rows in rec["comparisons"].values() for row in rows]
     total = sum(len(rec["points"]) for rec in records)
@@ -359,7 +360,9 @@ def report_text(dataset):
             joint_settings = joint_settings_table(rec) if rec.get("joint_convergence") else ""
             details += [
                 f"### {case_id}", f"**{rec['title']}**",
-                f"[Notebook and physical model](cases/{group}/{case_id}/{case_id}.ipynb)",
+                f"[Notebook and physical model](cases/{group}/{case_id}/{case_id}.ipynb) · "
+                f"[Far-field charts](BENCHMARK_REPORT.md#far-{case_id.lower()})"
+                + (f" · [Cutoff charts](BENCHMARK_REPORT.md#cutoff-{case_id.lower()})" if group != "A" else ""),
                 case_table(pairs, count, rec),
                 "Near-field evidence: " + rec.get("near_field", {}).get("status", "NOT_STUDIED")
                 + (" at the nominal excitation only; see the integrated near-field table."
@@ -413,8 +416,9 @@ def report_text(dataset):
                                 markdown_table(("Solver", "Point", "Coarse half-order", "Fine half-order", "Grid",
                                                 "Max power change", "Max amplitude change"), native_checks)]
     notes = [
-        "# RCWA Cross-Validation Benchmark",
-        f"**Far field: {len(records)} cases · {total} excitation points · s and p incidence.** "
+        "# Technical appendix",
+        "[Return to the four-chapter report](BENCHMARK_REPORT.md) · [Convergence analysis](BENCHMARK_REPORT.md#4-convergence-analysis)\n\n"
+        f"**Far field · {len(records)} cases · {total} excitation points · s and p incidence.** "
         "[Numerical data and refinement evidence](results/benchmark.json) · [Conclusion](#conclusion)",
         "An agreement row uses only common points with matching propagating orders and convergence "
         "evidence from both solvers. Power-only pairs contribute power metrics. Full pairs also "
@@ -597,5 +601,6 @@ def refresh_published_report(data=None):
     agreement_figure(data["cases"])
     class_c_figures(data["cases"])
     report = report_text(data)
+    (ROOT / "TECHNICAL_APPENDIX.md").write_text(appendix_text(data), encoding="utf-8", newline="\n")
     write_json(DATASET, data)
     (ROOT / "BENCHMARK_REPORT.md").write_text(report, encoding="utf-8", newline="\n")

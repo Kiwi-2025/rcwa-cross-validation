@@ -1,20 +1,14 @@
-# Numerical results
+# Results and data files
 
-The [near-field pilot](nearfield/README.md) and its follow-up provide server evidence
-for internal E/H, horizontal interface residuals and independent volume absorption,
-with a [grcwa CPU versus torcwa GPU comparison](nearfield/CROSS_FRAMEWORK.md).
-The unified `benchmark.json` records this as a second validation domain and adds
-per-case `near_field` evidence. The [main benchmark report](../BENCHMARK_REPORT.md)
-shows both domains, including ten cases whose near fields remain `NOT_STUDIED`.
-Near-field point counts do not extend the 80-point far-field sweep.
-The [higher-order follow-up](nearfield/followup/README.md) adds checkpointed
-refinement and a separate Li/continuous-Dx reconstruction mode for the metal
-grating. Results are reported by numerical mode; the original evidence is retained.
+[Main report](../BENCHMARK_REPORT.md) · [Cases](../cases/README.md) · [Reproduction](../docs/reproduction.md)
 
-[benchmark.json](benchmark.json) contains the original meent, torcwa, grcwa and Lumerical samples together with SPECTRA-RCWA GPU evidence for all 16 cases and 80 points. All 320 paired power and full comparisons pass the recorded tolerances.
+| Study | What the files contain |
+| --- | --- |
+| [Far field](../BENCHMARK_REPORT.md#2-far-field-results) | [Benchmark JSON](benchmark.json) contains the 80 excitation points, solver modes, R/T by order, complex amplitudes and refinement records. [Validation JSON](benchmark_validation.json) records the benchmark checks. |
+| [Rayleigh observations](../BENCHMARK_REPORT.md#3-rayleigh-observations) | [CPU data guide](rayleigh_cpu/README.md) covers 352 forward points and 108 Lumerical reverse jobs. The sweep uses separate settings and has its own coverage. |
+| [Convergence](../BENCHMARK_REPORT.md#4-convergence-analysis) | [Per-solver settings](../TECHNICAL_APPENDIX.md#case-overview) and [targeted checks](rayleigh_cpu/refinement.csv) document different levels of evidence. |
+| [Charts](rayleigh_cpu/all_points.zip) | 160 published and 704 cutoff PNGs. Download the [viewer](rayleigh_cpu/index.html) to inspect the same points offline. |
 
-SPECTRA-RCWA 1.6.2 runs used an RTX 3090, complex128, PyTorch 2.8.0+cu126 and CUDA 12.6. The original solver cohort and its environment are preserved. `validation_runs.spectra` records the separate GPU environment. Each sample retains settings, convergence checks, optical outputs and wall time; GPU memory is included where measured.
+## Supporting near-field evidence
 
-B02/B05 primary SPECTRA rows use Li factorization. Their original Laurent rows remain under `native_solvers.spectra`, including unresolved convergence limits. B04 includes additional Fourier and slice checks. Figures include all four open-source solvers. There are no pending frameworks in this release.
-
-See the [report](../BENCHMARK_REPORT.md) and [GPU reproduction instructions](../docs/spectra_rcwa.md).
+Six nominal configurations have separate local-field, absorption and interface tests. The [pilot](nearfield/README.md), [framework comparison](nearfield/CROSS_FRAMEWORK.md) and [higher-order study](nearfield/followup/README.md) retain the native B05 control and the Li/continuous-Dx reconstruction. The native B05 result remains unverified. The [method](../docs/nearfield.md) explains why these checks have their own scope.

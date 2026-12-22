@@ -1,5 +1,9 @@
 # SPECTRA-RCWA integration
 
+[Far-field results](../BENCHMARK_REPORT.md#2-far-field-results) · [Settings](../TECHNICAL_APPENDIX.md#spectra-rcwa-gpu-validation)
+
+Coverage here refers to the original far-field study. The Rayleigh GPU slots remain open.
+
 **GPU validation completed on 2026-12-09: 16 cases, 80/80 fully converged points and 80/80 passing comparisons against Lumerical.**
 
 Runs used SPECTRA-RCWA 1.6.2, Python 3.11.18, PyTorch 2.8.0+cu126 and CUDA 12.6 on an NVIDIA GeForce RTX 3090 under Linux. Calculations used complex128 with TF32 disabled. All 45 repository tests passed after adding Li-operator, grid-policy and publication checks.

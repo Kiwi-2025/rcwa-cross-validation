@@ -1,6 +1,10 @@
 # Rayleigh diagnostics for periodic structures
 
-This optional suite extends the published wavelength ranges using the fixed permittivities in the case files. It probes numerical behavior near channel cutoffs. Outside the original ranges, especially for the B05 metal model, these samples cannot establish the spectral response of a real material. The planar A cases have no patterned diffraction orders.
+[Observed values](../BENCHMARK_REPORT.md#3-rayleigh-observations) · [Published CPU workflow](../results/rayleigh_cpu/README.md) · [Targeted refinements](../BENCHMARK_REPORT.md#4-convergence-analysis)
+
+The published CPU sweep uses meent, grcwa and Lumerical. The SPECTRA commands below are for a separate follow-up. No GPU cutoff results are included.
+
+This suite extends the published wavelength ranges using the fixed permittivities in the case files. It probes numerical behavior near channel cutoffs. Outside the original ranges, especially for the B05 metal model, these samples cannot establish the spectral response of a real material. The planar A cases have no patterned diffraction orders.
 
 ## Prepare inputs
 
@@ -41,7 +45,7 @@ Point JSON uses [s, p] polarization pairs and ports 0 (R) and 1 (T). Inspect `th
 
 Reciprocity checks are limited to B01, B02 and B04 with decoupled polarizations at normal incidence. Compare T0 at every wavelength and the negative threshold order m on the propagating side. Launch with transverse wavevector −mG so order m returns to normal. Mirror the stack in z and swap half-spaces for transmission. Reflection uses the original stack. Empty reciprocity results indicate no available pair. Finite truncation may sample different physical wavevector ranges in the two directions.
 
-## Future calculations
+## Optional SPECTRA comparison
 
 Install the spectra extra and configure LUMAPI_PATH. Add `--run` to prepare and execute both solvers. Alternatively execute all scripts in each selected plan manually and add `--import-mat` to load Lumerical data via lumapi and run SPECTRA. Keep the same case selection, order, grid, slices and output folder for export and import.
 
